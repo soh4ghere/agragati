@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>অগ্রগতি কোচিং সেন্টার</title>
-<meta name="description" content="অগ্রগতি কোচিং সেন্টার — ১ম থেকে ১২ম শ্রেণি পর্যন্ত নিয়মিত পাঠদান, অধ্যায়ভিত্তিক পরীক্ষা ও আদর্শ শিক্ষার্থী তৈরির বিশ্বস্ত প্রতিষ্ঠান।">
+<meta name="description" content="অগ্রগতি কোচিং সেন্টার — ১ম থেকে ১২শ শ্রেণি পর্যন্ত নিয়মিত পাঠদান, অধ্যায়ভিত্তিক পরীক্ষা ও আদর্শ শিক্ষার্থী তৈরির বিশ্বস্ত প্রতিষ্ঠান।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -66,1486 +66,403 @@ button,input,select{font:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* Top Utility Info Strip */
-.utility-bar{
-  background:var(--navy-deep);
-  color:rgba(255,255,255,.86);
-  font-size:13.5px;
-  border-bottom:1px solid rgba(255,255,255,.08);
-}
-.utility-inner{
-  max-width:1140px;
-  margin:0 auto;
-  padding:7px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.utility-left,.utility-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.utility-bar{background:var(--navy-deep);color:rgba(255,255,255,.86);font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.08)}
+.utility-inner{max-width:1140px;margin:0 auto;padding:7px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.utility-left,.utility-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .utility-item{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.86)}
 .utility-item a{color:#fde047;font-weight:600}
 .utility-item a:hover{text-decoration:underline}
-.admit-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  background:rgba(234,179,8,.16);
-  color:#fde047;
-  border:1px solid rgba(234,179,8,.35);
-  padding:1px 10px;
-  border-radius:999px;
-  font-size:12.5px;
-  font-weight:600;
-}
-.status-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:1px 10px;
-  border-radius:999px;
-  font-size:12.5px;
-  font-weight:600;
-  background:rgba(34,197,94,.16);
-  color:#86efac;
-  border:1px solid rgba(34,197,94,.35);
-}
-.status-pill.closed{
-  background:rgba(248,113,113,.15);
-  color:#fecaca;
-  border-color:rgba(248,113,113,.35);
-}
-.status-dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:currentColor;
-  display:inline-block;
-}
-.pulse-dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#fde047;
-  display:inline-block;
-}
+.admit-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(234,179,8,.16);color:#fde047;border:1px solid rgba(234,179,8,.35);padding:1px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:1px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.35)}
+.status-pill.closed{background:rgba(248,113,113,.15);color:#fecaca;border-color:rgba(248,113,113,.35)}
+.status-dot,.pulse-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.status-dot{background:currentColor}
+.pulse-dot{background:#fde047}
 
-/* Live Notice Ticker Strip */
-.ticker-bar{
-  background:linear-gradient(90deg,#fef9e7,#fffbeb,#fef9e7);
-  border-bottom:1px solid #fde68a;
-  color:var(--navy);
-  font-size:14px;
-}
-.ticker-inner{
-  max-width:1140px;
-  margin:0 auto;
-  padding:7px 20px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  overflow:hidden;
-}
-.ticker-label{
-  flex:0 0 auto;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  background:var(--navy);
-  color:#fde047;
-  font-size:12.5px;
-  font-weight:700;
-  padding:2px 11px;
-  border-radius:999px;
-}
-.ticker-viewport{
-  overflow:hidden;
-  flex:1;
-  min-width:0;
-  mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
-}
-.ticker-track{
-  display:inline-flex;
-  align-items:center;
-  gap:36px;
-  white-space:nowrap;
-  animation:tickerMove 30s linear infinite;
-}
+/* Live Notice Ticker */
+.ticker-bar{background:linear-gradient(90deg,#fef9e7,#fffbeb,#fef9e7);border-bottom:1px solid #fde68a;color:var(--navy);font-size:14px}
+.ticker-inner{max-width:1140px;margin:0 auto;padding:7px 20px;display:flex;align-items:center;gap:12px;overflow:hidden}
+.ticker-label{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fde047;font-size:12.5px;font-weight:700;padding:2px 11px;border-radius:999px}
+.ticker-viewport{overflow:hidden;flex:1;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.ticker-track{display:inline-flex;align-items:center;gap:32px;white-space:nowrap;animation:tickerMove 30s linear infinite}
 .ticker-bar:hover .ticker-track{animation-play-state:paused}
-.ticker-item{
-  color:var(--navy);
-  font-weight:600;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-}
-.ticker-item:hover{color:var(--navy-soft);text-decoration:underline}
+.ticker-item{color:var(--navy);font-weight:600}
+.ticker-item:hover{text-decoration:underline}
 .ticker-sep{color:var(--gold-hover);font-weight:700}
-@keyframes tickerMove{
-  0%{transform:translateX(0)}
-  100%{transform:translateX(-50%)}
-}
+@keyframes tickerMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
 /* Header */
-.site-header{
-  position:sticky;
-  top:0;
-  z-index:50;
-  background:rgba(255,255,255,.94);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
-  transition:box-shadow .2s ease,background .2s ease;
-}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:box-shadow .2s ease}
 [data-theme="dark"] .site-header{background:rgba(11,19,36,.92)}
 .site-header.scrolled{box-shadow:0 8px 28px rgba(11,37,69,.08)}
-.scroll-progress{
-  position:absolute;
-  left:0;
-  bottom:-1px;
-  height:3px;
-  width:0%;
-  background:linear-gradient(90deg,var(--gold),#facc15,#38bdf8);
-  transition:width .08s linear;
-  pointer-events:none;
-}
-.header-inner{
-  max-width:1140px;
-  margin:0 auto;
-  padding:11px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:var(--navy);
-  min-width:0;
-}
-.brand svg{flex:0 0 44px;filter:drop-shadow(0 3px 8px rgba(11,37,69,.16))}
+.scroll-progress{position:absolute;left:0;bottom:-1px;height:3px;width:0%;background:linear-gradient(90deg,var(--gold),#facc15,#38bdf8);transition:width .08s linear;pointer-events:none}
+.header-inner{max-width:1140px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--navy);min-width:0}
+.brand svg{flex:0 0 42px;filter:drop-shadow(0 3px 8px rgba(11,37,69,.16))}
 .brand-text{display:flex;flex-direction:column;line-height:1.2}
-.brand-name{font-size:20px;font-weight:700;letter-spacing:-.2px;color:var(--navy)}
-.brand-sub{font-size:12.5px;color:var(--muted);font-weight:500}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:4px;
-}
-.nav-links a{
-  color:var(--text);
-  font-weight:600;
-  font-size:15px;
-  padding:7px 13px;
-  border-radius:10px;
-  transition:background .16s ease,color .16s ease;
-}
+.brand-name{font-size:19.5px;font-weight:700;letter-spacing:-.2px;color:var(--navy)}
+.brand-sub{font-size:12px;color:var(--muted);font-weight:500}
+.nav-links{display:flex;align-items:center;gap:3px}
+.nav-links a{color:var(--text);font-weight:600;font-size:14.5px;padding:7px 11px;border-radius:10px;transition:background .16s ease,color .16s ease}
 .nav-links a:hover,.nav-links a.active{background:#eff6ff;color:var(--navy)}
-.nav-links a.nav-admin{
-  border:1px solid var(--border);
-  margin-left:6px;
-  font-size:14px;
-  color:var(--muted);
-}
-.nav-links a.nav-admin:hover{border-color:var(--navy);color:var(--navy);background:#fff}
-.nav-links a.nav-cta{
-  background:var(--navy);
-  color:#fff;
-  margin-left:4px;
-  padding:8px 17px;
-  box-shadow:0 4px 12px rgba(11,37,69,.18);
-}
+.nav-links a.nav-admin{border:1px solid var(--border);margin-left:4px;font-size:13.5px;color:var(--muted)}
+.nav-links a.nav-cta{background:var(--navy);color:#fff;margin-left:4px;padding:7px 15px;box-shadow:0 4px 12px rgba(11,37,69,.18)}
 .nav-links a.nav-cta:hover{background:var(--navy-soft);color:#fff}
-[data-theme="dark"] .nav-links a.nav-cta{background:var(--gold);color:#06172e}
-[data-theme="dark"] .nav-links a.nav-cta:hover{background:#facc15;color:#06172e}
-[data-theme="dark"] .nav-links a:hover,[data-theme="dark"] .nav-links a.active{background:rgba(147,197,253,.14);color:#fff}
-[data-theme="dark"] .nav-links a.nav-admin:hover{background:var(--surface-alt);color:#fff;border-color:var(--gold)}
-
 .header-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.theme-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:40px;
-  height:40px;
-  border-radius:11px;
-  border:1px solid var(--border);
-  background:var(--surface);
-  color:var(--navy);
-  cursor:pointer;
-  transition:all .16s ease;
-}
+.theme-btn,.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--navy);cursor:pointer;transition:all .16s ease}
 .theme-btn:hover{border-color:var(--gold);background:var(--gold-tint)}
+.menu-btn{display:none}
 
-.menu-btn{
-  display:none;
-  align-items:center;
-  justify-content:center;
-  width:42px;
-  height:42px;
-  border-radius:11px;
-  border:1px solid var(--border);
-  background:var(--surface);
-  color:var(--navy);
-  cursor:pointer;
-}
-
-/* Main Container */
 main{max-width:1140px;margin:0 auto;padding:24px 20px 44px}
 
-/* Editorial Hero Section */
+/* Hero */
 .hero{
-  position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(circle at 88% 12%,rgba(37,99,235,.32),transparent 46%),
-    radial-gradient(circle at 12% 90%,rgba(234,179,8,.14),transparent 42%),
-    linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 58%,#133b6e 100%);
-  color:#fff;
-  border-radius:26px;
-  padding:52px 44px 68px;
-  box-shadow:var(--shadow-lg);
-  border-bottom:5px solid var(--gold);
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 88% 12%,rgba(37,99,235,.32),transparent 46%),radial-gradient(circle at 12% 90%,rgba(234,179,8,.14),transparent 42%),linear-gradient(135deg,#06172e 0%,#0b2545 58%,#133b6e 100%);
+  color:#fff;border-radius:26px;padding:48px 42px 66px;box-shadow:var(--shadow-lg);border-bottom:5px solid var(--gold);
 }
-.hero::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
-  background-size:24px 24px;
-  pointer-events:none;
-}
-.hero-grid{
-  position:relative;
-  z-index:1;
-  display:grid;
-  grid-template-columns:1.25fr .9fr;
-  gap:36px;
-  align-items:center;
-}
-.bismillah{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  background:rgba(234,179,8,.14);
-  border:1px solid rgba(234,179,8,.42);
-  color:#fef08a;
-  padding:5px 15px;
-  border-radius:999px;
-  font-size:14px;
-  font-weight:600;
-  margin-bottom:16px;
-}
-.hero h1{
-  font-size:clamp(34px,4.8vw,52px);
-  line-height:1.2;
-  margin:0 0 14px;
-  font-weight:700;
-  letter-spacing:-.5px;
-}
-.hero-accent{
-  background:linear-gradient(90deg,#fde047,#fef08a,#ffffff);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-[data-theme="dark"] .hero{
-  background:
-    radial-gradient(circle at 88% 12%,rgba(37,99,235,.32),transparent 46%),
-    radial-gradient(circle at 12% 90%,rgba(234,179,8,.14),transparent 42%),
-    linear-gradient(135deg,#040d1c 0%,#0b2545 58%,#133b6e 100%);
-}
-.hero p.lead{
-  font-size:clamp(16.5px,1.8vw,19px);
-  color:rgba(255,255,255,.88);
-  margin:0 0 26px;
-  max-width:520px;
-}
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:24px;
-}
-.hero-trust{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px 20px;
-  padding-top:18px;
-  border-top:1px solid rgba(255,255,255,.14);
-  font-size:14px;
-  color:rgba(255,255,255,.82);
-}
-.hero-trust span{display:inline-flex;align-items:center;gap:7px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:34px;align-items:center}
+.bismillah{display:inline-flex;align-items:center;gap:8px;background:rgba(234,179,8,.14);border:1px solid rgba(234,179,8,.42);color:#fef08a;padding:5px 15px;border-radius:999px;font-size:13.5px;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.2;margin:0 0 14px;font-weight:700;letter-spacing:-.4px}
+.hero-accent{background:linear-gradient(90deg,#fde047,#fef08a,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(16px,1.8vw,18.5px);color:rgba(255,255,255,.88);margin:0 0 24px;max-width:520px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px 20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(255,255,255,.84)}
+.hero-trust span{display:inline-flex;align-items:center;gap:6px}
 .hero-trust svg{color:#fde047}
-
-/* Hero Right Panel (Academic Tracks Summary) */
-.hero-panel{
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.16);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-radius:20px;
-  padding:22px;
-}
-.hero-panel-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding-bottom:12px;
-  margin-bottom:14px;
-  border-bottom:1px solid rgba(255,255,255,.14);
-}
-.hero-panel-head b{font-size:16.5px;color:#fff}
+.hero-panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);border-radius:20px;padding:20px}
+.hero-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14)}
+.hero-panel-head b{font-size:16px;color:#fff}
 .hero-panel-head span{font-size:12.5px;color:#fde047;font-weight:600}
 .track-list{display:grid;gap:10px}
-.track-item{
-  background:rgba(6,23,46,.42);
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:13px;
-  padding:12px 14px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-.track-item strong{display:block;font-size:15.5px;color:#fff;line-height:1.3}
-.track-item small{display:block;font-size:13px;color:rgba(255,255,255,.76)}
-.track-tag{
-  flex:0 0 auto;
-  font-size:12px;
-  font-weight:700;
-  color:var(--navy-deep);
-  background:#fde047;
-  padding:3px 10px;
-  border-radius:999px;
-}
+.track-item{background:rgba(6,23,46,.44);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.track-item strong{display:block;font-size:15px;color:#fff;line-height:1.3}
+.track-item small{display:block;font-size:12.5px;color:rgba(255,255,255,.76)}
+.track-tag{flex:0 0 auto;font-size:12px;font-weight:700;color:#06172e;background:#fde047;padding:3px 10px;border-radius:999px}
 
 /* Buttons */
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  border:0;
-  border-radius:12px;
-  padding:12px 24px;
-  font-size:16px;
-  font-weight:700;
-  cursor:pointer;
-  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 22px;font-size:15.5px;font-weight:700;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
 .btn:active{transform:scale(.98)}
-.btn-primary{
-  background:var(--gold);
-  color:var(--navy-deep);
-  box-shadow:0 8px 22px rgba(234,179,8,.3);
-}
+.btn-primary{background:var(--gold);color:#06172e;box-shadow:0 8px 22px rgba(234,179,8,.3)}
 .btn-primary:hover{background:#facc15;transform:translateY(-2px)}
-.btn-outline-light{
-  background:rgba(255,255,255,.1);
-  color:#fff;
-  border:1.5px solid rgba(255,255,255,.32);
-}
+.btn-outline-light{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.32)}
 .btn-outline-light:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
-.btn-navy{
-  background:var(--navy);
-  color:#fff;
-  box-shadow:0 8px 18px rgba(11,37,69,.18);
-}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(11,37,69,.18)}
 .btn-navy:hover{background:var(--navy-soft);transform:translateY(-1px)}
-.btn-soft{
-  background:var(--surface-alt);
-  color:var(--navy);
-  border:1px solid var(--border);
-}
+.btn-soft{background:var(--surface-alt);color:var(--navy);border:1px solid var(--border)}
 .btn-soft:hover{background:#e2e8f0}
 
 /* Stats Strip */
-.stats{
-  position:relative;
-  z-index:2;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-  max-width:980px;
-  margin:-38px auto 0;
-  padding:0 16px;
-}
-.stat-card{
-  background:var(--surface);
-  border-radius:var(--radius);
-  padding:20px 22px;
-  box-shadow:var(--shadow-md);
-  border:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  gap:15px;
-  transition:transform .2s ease;
-}
+.stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:-36px auto 0;padding:0 16px}
+.stat-card{background:var(--surface);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-md);border:1px solid var(--border);display:flex;align-items:center;gap:14px;transition:transform .2s ease}
 .stat-card:hover{transform:translateY(-3px)}
-.stat-icon{
-  flex:0 0 50px;
-  height:50px;
-  border-radius:14px;
-  background:linear-gradient(135deg,#fef9e7,#fef08a80);
-  color:var(--navy);
-  border:1px solid #fde68a;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.stat-card b{display:block;font-size:21px;line-height:1.25;color:var(--navy)}
-.stat-card span{font-size:14.5px;color:var(--muted)}
+.stat-icon{flex:0 0 48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#fef9e7,#fef08a80);color:var(--navy);border:1px solid #fde68a;display:flex;align-items:center;justify-content:center}
+.stat-card b{display:block;font-size:20px;line-height:1.25;color:var(--navy)}
+.stat-card span{font-size:14px;color:var(--muted)}
 
-/* Section Headings */
-.section{margin-top:72px}
-.section-head{text-align:center;max-width:650px;margin:0 auto 32px}
-.section-tag{
-  display:inline-block;
-  font-size:13px;
-  font-weight:700;
-  color:var(--navy-soft);
-  background:#e8f0fe;
-  border:1px solid #d2e3fc;
-  padding:3px 13px;
-  border-radius:999px;
-  margin-bottom:9px;
-}
-.section-head h2{
-  font-size:clamp(26px,3.4vw,34px);
-  color:var(--navy);
-  margin:0;
-  line-height:1.28;
-  letter-spacing:-.2px;
-}
-.section-head h2::after{
-  content:"";
-  display:block;
-  width:52px;
-  height:4px;
-  background:var(--gold);
-  border-radius:4px;
-  margin:11px auto 0;
-}
-.section-head p{margin:11px 0 0;color:var(--muted);font-size:16px}
+/* Sections */
+.section{margin-top:64px}
+.section-head{text-align:center;max-width:650px;margin:0 auto 28px}
+.section-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--navy-soft);background:#e8f0fe;border:1px solid #d2e3fc;padding:3px 13px;border-radius:999px;margin-bottom:8px}
+.section-head h2{font-size:clamp(25px,3.3vw,33px);color:var(--navy);margin:0;line-height:1.28}
+.section-head h2::after{content:"";display:block;width:52px;height:4px;background:var(--gold);border-radius:4px;margin:10px auto 0}
+.section-head p{margin:10px 0 0;color:var(--muted);font-size:15.5px}
 
-/* Founder Card */
-.founder-card{
-  max-width:860px;
-  margin:0 auto;
-  background:var(--surface);
-  border-radius:24px;
-  padding:34px;
-  box-shadow:var(--shadow-md);
-  border:1px solid var(--border);
-  border-left:5px solid var(--navy);
-  display:flex;
-  align-items:center;
-  gap:32px;
-}
-.founder-media{position:relative;flex:0 0 156px;height:156px}
-.founder-media img{
-  width:156px;
-  height:156px;
-  object-fit:cover;
-  object-position:center 20%;
-  border-radius:50%;
-  border:5px solid var(--gold);
-  box-shadow:0 12px 28px rgba(11,37,69,.16);
-  display:block;
-  background:var(--navy);
-}
-.founder-info{flex:1}
-.founder-role{
-  display:inline-block;
-  font-size:13px;
-  font-weight:700;
-  color:#854d0e;
-  background:var(--gold-tint);
-  border:1px solid #fde68a;
-  padding:3px 12px;
-  border-radius:999px;
-  margin-bottom:8px;
-}
-.founder-info h3{margin:0 0 6px;font-size:26px;color:var(--navy);line-height:1.25}
-.founder-cred{margin:0 0 12px;color:var(--muted);font-size:15.5px}
-.founder-quote{
-  margin:0 0 16px;
-  padding:10px 14px;
-  background:#f8fafc;
-  border-left:3px solid var(--gold);
-  border-radius:0 10px 10px 0;
-  color:var(--navy);
-  font-size:15px;
-  font-weight:500;
-}
-.phone-chip{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  background:#eef4fc;
-  border:1px solid #d5e4f7;
-  color:var(--navy);
-  font-weight:700;
-  padding:8px 16px;
-  border-radius:10px;
-  font-size:15px;
-  transition:all .16s ease;
-}
-.phone-chip:hover{background:#dce8fa;border-color:#b8d1f2}
-
-/* Rules & Features Grids */
-.card-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-  gap:16px;
-  padding:0;
-  margin:0;
-  list-style:none;
-}
-.rule-item,.feature-item{
-  background:var(--surface);
-  border-radius:16px;
-  padding:22px;
-  box-shadow:var(--shadow-xs);
-  border:1px solid var(--border);
-  display:flex;
-  align-items:flex-start;
-  gap:15px;
-  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
-}
-.rule-item:hover,.feature-item:hover{
-  transform:translateY(-3px);
-  box-shadow:var(--shadow-md);
-  border-color:#cbd5e1;
-}
-.rule-badge{
-  flex:0 0 38px;
-  height:38px;
-  border-radius:11px;
-  background:var(--gold-tint);
-  border:1px solid #fde68a;
-  color:var(--navy);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-top:2px;
-}
-.feature-num{
-  flex:0 0 38px;
-  height:38px;
-  border-radius:11px;
-  background:var(--navy);
-  color:#fde047;
-  font-weight:700;
-  font-size:15px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-top:2px;
-}
-.rule-item p,.feature-item p{margin:0;color:var(--text);font-size:15.5px;line-height:1.7}
-
-/* Dual Interactive Tools Section */
-.tools-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:24px;
-  align-items:start;
-}
-.panel{
-  background:var(--surface);
-  border-radius:22px;
-  padding:30px;
-  box-shadow:var(--shadow-md);
-  border:1px solid var(--border);
-}
-.panel-head{margin-bottom:22px}
-.panel-head h2{
-  margin:0 0 6px;
-  font-size:23px;
-  color:var(--navy);
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-.panel-head p{margin:0;color:var(--muted);font-size:15px}
-.panel-admit{border-top:5px solid var(--gold)}
-.panel-gpa{border-top:5px solid var(--navy)}
-
-.form-stack{display:grid;gap:15px}
-.field label{
-  display:block;
-  font-size:14.5px;
-  font-weight:600;
-  color:var(--navy);
-  margin-bottom:5px;
-}
-.field input,.field select{
-  width:100%;
-  padding:12px 14px;
-  border:1.5px solid var(--border);
-  border-radius:11px;
-  background:#f8fafc;
-  color:var(--text);
-  font-size:16px;
-  transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;
-}
-.field input:focus,.field select:focus{
-  outline:none;
-  border-color:var(--navy);
-  background:#fff;
-  box-shadow:0 0 0 4px rgba(11,37,69,.09);
-}
-.field-hint{font-size:13px;color:var(--muted);margin-top:5px;display:block}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap}
-.btn-row .btn{flex:1}
-.sample-link{
-  border:0;
-  background:transparent;
-  color:var(--navy-soft);
-  font-size:13.5px;
-  font-weight:600;
-  padding:0;
-  cursor:pointer;
-  text-decoration:underline;
-  margin-top:4px;
-  display:inline-block;
-}
-.sample-link:hover{color:var(--navy)}
-
-/* GPA Result & Scale */
-.gpa-output{
-  margin-top:4px;
-  border-radius:14px;
-  padding:16px;
-  display:none;
-}
-.gpa-output.show{display:block}
-.gpa-output.pass{background:var(--green-bg);border:1px solid #a7f3d0;color:var(--green)}
-.gpa-output.fail{background:var(--red-bg);border:1px solid #fecdd3;color:var(--red)}
-.gpa-output.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
-.gpa-score-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.gpa-big{font-size:26px;font-weight:700;line-height:1.2}
-.gpa-grade-pill{
-  padding:4px 12px;
-  border-radius:999px;
-  font-weight:700;
-  font-size:13.5px;
-  background:rgba(255,255,255,.9);
-}
-.gpa-bar{height:7px;border-radius:999px;background:rgba(15,23,42,.1);margin-top:10px;overflow:hidden}
-.gpa-bar span{display:block;height:100%;background:currentColor;border-radius:999px}
-.gpa-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.gpa-chip{
-  font-size:13px;
-  font-weight:600;
-  padding:3px 9px;
-  border-radius:8px;
-  background:rgba(255,255,255,.9);
-  color:var(--navy);
-  border:1px solid rgba(11,37,69,.08);
-}
-.gpa-chip.is-f{color:var(--red);border-color:#fecdd3}
-.grade-legend{
-  margin-top:18px;
-  padding-top:14px;
-  border-top:1px dashed var(--border);
-  font-size:12.5px;
-  color:var(--muted);
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px 8px;
-}
-.grade-legend span{background:var(--surface-alt);padding:2px 8px;border-radius:6px}
-
-/* Admission Status & Trust Strip */
-.admit-note{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-size:13.5px;
-  color:var(--muted);
-  background:#f8fafc;
-  border:1px solid var(--border);
-  padding:10px 13px;
-  border-radius:11px;
-}
-.form-status{
-  display:none;
-  padding:13px 15px;
-  border-radius:12px;
-  font-weight:600;
-  font-size:15px;
-  line-height:1.5;
-}
-.form-status.show{display:block}
-.form-status.loading{background:#eff6ff;color:var(--navy);border:1px solid #bfdbfe}
-.form-status.success{background:var(--green-bg);color:var(--green);border:1px solid #a7f3d0}
-.form-status.error{background:var(--red-bg);color:var(--red);border:1px solid #fecdd3}
-
-/* Contact Section */
-.contact-grid{
-  display:grid;
-  grid-template-columns:1.25fr 1fr;
-  gap:18px;
-  max-width:960px;
-  margin:0 auto;
-}
-.contact-card{
-  background:var(--surface);
-  border-radius:20px;
-  padding:26px;
-  box-shadow:var(--shadow-sm);
-  border:1px solid var(--border);
-  display:flex;
-  align-items:flex-start;
-  gap:16px;
-}
-.contact-icon{
-  flex:0 0 48px;
-  height:48px;
-  border-radius:14px;
-  background:var(--navy);
-  color:#fde047;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.contact-card h3{margin:0 0 6px;font-size:19px;color:var(--navy)}
-.contact-card p{margin:0;color:var(--muted)}
-.phone-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-
-/* Live Notice Board */
-.notice-board{
-  background:var(--surface);
-  border-radius:20px;
-  border:1px solid var(--border);
-  border-top:4px solid var(--gold);
-  box-shadow:var(--shadow-sm);
-  padding:22px 24px;
-}
-.notice-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:14px;
-}
-.notice-title{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  font-size:19px;
-  font-weight:700;
-  color:var(--navy);
-  margin:0;
-}
-.live-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-size:12.5px;
-  font-weight:700;
-  color:var(--green);
-  background:var(--green-bg);
-  border:1px solid #a7f3d0;
-  padding:2px 10px;
-  border-radius:999px;
-}
+/* Notice Board */
+.notice-board{background:var(--surface);border-radius:20px;border:1px solid var(--border);border-top:4px solid var(--gold);box-shadow:var(--shadow-sm);padding:22px 24px}
+.notice-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.notice-title{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700;color:var(--navy);margin:0}
+.live-pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-bg);border:1px solid #a7f3d0;padding:2px 10px;border-radius:999px}
 .live-pill i{width:7px;height:7px;border-radius:50%;background:#16a34a;display:inline-block}
 .notice-list{display:grid;gap:10px}
-.notice-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  flex-wrap:wrap;
-  padding:12px 15px;
-  border-radius:12px;
-  background:#f8fafc;
-  border:1px solid var(--border);
-  border-left:4px solid var(--navy);
-}
+.notice-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 15px;border-radius:12px;background:#f8fafc;border:1px solid var(--border);border-left:4px solid var(--navy)}
 .notice-row.urgent{border-left-color:var(--red);background:#fff5f6}
 .notice-row.exam{border-left-color:#2563eb;background:#f5f9ff}
 .notice-row.holiday{border-left-color:var(--gold-hover);background:#fffdf2}
 .notice-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;min-width:200px}
-.notice-tag{
-  font-size:12px;
-  font-weight:700;
-  padding:2px 9px;
-  border-radius:999px;
-  background:#e2e8f0;
-  color:var(--navy);
-  white-space:nowrap;
-}
+.notice-tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#e2e8f0;color:var(--navy);white-space:nowrap}
 .notice-row.urgent .notice-tag{background:#ffe4e6;color:var(--red)}
 .notice-row.exam .notice-tag{background:#dbeafe;color:#1d4ed8}
 .notice-row.holiday .notice-tag{background:#fef3c7;color:#92400e}
-.notice-text{font-weight:600;color:var(--text);font-size:15.5px}
+.notice-text{font-weight:600;color:var(--text);font-size:15px}
 .notice-date{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:600}
 
-/* Class Routine Table */
-.routine-wrap{
-  background:var(--surface);
-  border-radius:20px;
-  border:1px solid var(--border);
-  box-shadow:var(--shadow-sm);
-  overflow:hidden;
-}
-.routine-scroll{overflow-x:auto}
-.routine-table{width:100%;border-collapse:collapse;min-width:640px}
-.routine-table th{
-  background:var(--navy);
-  color:#fff;
-  text-align:left;
-  padding:13px 16px;
-  font-size:14.5px;
-  font-weight:700;
-}
-.routine-table td{
-  padding:14px 16px;
-  border-bottom:1px solid var(--border);
-  font-size:15px;
-  color:var(--text);
-}
-.routine-table tbody tr:last-child td{border-bottom:0}
-.routine-table tbody tr:hover{background:#f8fbff}
-.routine-cls{
-  display:inline-block;
-  background:#eef4fc;
-  color:var(--navy);
-  font-weight:700;
-  font-size:13.5px;
-  padding:3px 11px;
-  border-radius:999px;
-}
-.routine-time{font-weight:700;color:var(--navy-soft)}
+/* Countdown & Study Tip Hub */
+.exam-hub{display:grid;grid-template-columns:1.25fr .95fr;gap:18px;align-items:stretch}
+.countdown-card,.tip-card{background:var(--surface);border-radius:22px;padding:24px;border:1px solid var(--border);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.countdown-card{background:linear-gradient(135deg,#06172e 0%,#0b2545 62%,#163d6e 100%);color:#fff;border-color:rgba(234,179,8,.35);box-shadow:var(--shadow-md)}
+.cd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cd-title{margin:0;font-size:18.5px;font-weight:700;color:#fff}
+.cd-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.cd-tab{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:rgba(255,255,255,.86);padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer}
+.cd-tab.active{background:var(--gold);color:#06172e;border-color:var(--gold)}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cd-box{background:rgba(6,23,46,.52);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 8px;text-align:center}
+.cd-box b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.15;color:#fde047}
+.cd-box span{font-size:12.5px;color:rgba(255,255,255,.78)}
+.cd-sub{margin:0;font-size:13.5px;color:rgba(255,255,255,.82)}
+.tip-card{border-top:4px solid var(--gold)}
+.tip-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tip-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#854d0e;background:var(--gold-tint);border:1px solid #fde68a;padding:3px 11px;border-radius:999px}
+.tip-quote{margin:0;font-size:16.5px;line-height:1.7;font-weight:600;color:var(--navy)}
+.tip-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tip-author{font-size:13.5px;color:var(--muted)}
+.tip-next{border:1px solid var(--border);background:var(--surface-alt);color:var(--navy);padding:6px 13px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
 
-/* Interactive Academic Program Explorer */
-.prog-tabs{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-bottom:20px;
-}
-.prog-tab{
-  border:1.5px solid var(--border);
-  background:var(--surface);
-  color:var(--muted);
-  padding:9px 18px;
-  border-radius:999px;
-  font-size:14.5px;
-  font-weight:700;
-  cursor:pointer;
-  transition:all .18s ease;
-  box-shadow:var(--shadow-xs);
-}
-.prog-tab:hover{border-color:var(--navy-soft);color:var(--navy)}
-.prog-tab.active{
-  background:var(--navy);
-  color:#fff;
-  border-color:var(--navy);
-  box-shadow:0 8px 20px rgba(11,37,69,.2);
-}
-.prog-card{
-  background:var(--surface);
-  border-radius:24px;
-  border:1px solid var(--border);
-  border-top:5px solid var(--gold);
-  box-shadow:var(--shadow-md);
-  padding:28px;
-  display:grid;
-  grid-template-columns:1.25fr .95fr;
-  gap:26px;
-  align-items:center;
-}
-.prog-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-size:12.5px;
-  font-weight:700;
-  color:#854d0e;
-  background:var(--gold-tint);
-  border:1px solid #fde68a;
-  padding:3px 12px;
-  border-radius:999px;
-  margin-bottom:10px;
-}
-.prog-card h3{margin:0 0 8px;font-size:24px;color:var(--navy);line-height:1.25}
-.prog-desc{margin:0 0 16px;color:var(--muted);font-size:15.5px}
-.prog-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.prog-chip{
-  font-size:13.5px;
-  font-weight:600;
-  color:var(--navy);
-  background:#eef4fc;
-  border:1px solid #d5e4f7;
-  padding:4px 12px;
-  border-radius:999px;
-}
-.prog-box{
-  background:var(--surface-alt);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:20px;
-  display:grid;
-  gap:12px;
-}
-.prog-meta-row{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding-bottom:10px;
-  border-bottom:1px dashed var(--border);
-  font-size:14.5px;
-}
-.prog-meta-row:last-of-type{border-bottom:0;padding-bottom:0}
+/* Program Explorer */
+.prog-tabs,.res-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.prog-tab,.res-tab{border:1.5px solid var(--border);background:var(--surface);color:var(--muted);padding:8px 17px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;transition:all .16s ease}
+.prog-tab.active,.res-tab.active{background:var(--navy);color:#fde047;border-color:var(--navy)}
+.prog-card{background:var(--surface);border-radius:24px;border:1px solid var(--border);border-top:5px solid var(--gold);box-shadow:var(--shadow-md);padding:26px;display:grid;grid-template-columns:1.25fr .95fr;gap:24px;align-items:center}
+.prog-badge{display:inline-block;font-size:12.5px;font-weight:700;color:#854d0e;background:var(--gold-tint);border:1px solid #fde68a;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.prog-card h3{margin:0 0 8px;font-size:23px;color:var(--navy)}
+.prog-desc{margin:0 0 14px;color:var(--muted);font-size:15px}
+.prog-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.prog-chip{font-size:13.5px;font-weight:600;color:var(--navy);background:#eef4fc;border:1px solid #d5e4f7;padding:4px 12px;border-radius:999px}
+.prog-box{background:var(--surface-alt);border:1px solid var(--border);border-radius:18px;padding:18px;display:grid;gap:11px}
+.prog-meta-row{display:flex;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px dashed var(--border);font-size:14px}
+.prog-meta-row:last-child{border-bottom:0;padding-bottom:0}
 .prog-meta-row span{color:var(--muted)}
 .prog-meta-row b{color:var(--navy);text-align:right}
 
-/* GPA Mode Switch & Detailed Rows */
-.gpa-mode-tabs{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6px;
-  padding:4px;
-  background:var(--surface-alt);
-  border:1px solid var(--border);
-  border-radius:12px;
-  margin-bottom:16px;
-}
-.gpa-mode-btn{
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  font-size:13.5px;
-  font-weight:700;
-  padding:8px 10px;
-  border-radius:9px;
-  cursor:pointer;
-  transition:all .16s ease;
-}
-.gpa-mode-btn.active{
-  background:#fff;
-  color:var(--navy);
-  box-shadow:var(--shadow-xs);
-}
+/* Routine Table */
+.routine-wrap{background:var(--surface);border-radius:20px;border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden}
+.routine-scroll{overflow-x:auto}
+.routine-table{width:100%;border-collapse:collapse;min-width:640px}
+.routine-table th{background:#0b2545;color:#fff;text-align:left;padding:13px 16px;font-size:14.5px;font-weight:700}
+.routine-table td{padding:13px 16px;border-bottom:1px solid var(--border);font-size:15px;color:var(--text)}
+.routine-table tbody tr:last-child td{border-bottom:0}
+.routine-cls{display:inline-block;background:#eef4fc;color:var(--navy);font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px}
+.routine-time{font-weight:700;color:var(--navy-soft)}
+
+/* Founder & Faculty */
+.founder-card{max-width:880px;margin:0 auto;background:var(--surface);border-radius:24px;padding:30px;box-shadow:var(--shadow-md);border:1px solid var(--border);border-left:5px solid var(--navy);display:flex;align-items:center;gap:28px}
+.founder-media{position:relative;flex:0 0 150px;height:150px}
+.founder-media img{width:150px;height:150px;object-fit:cover;object-position:center 20%;border-radius:50%;border:5px solid var(--gold);box-shadow:0 12px 28px rgba(11,37,69,.16);display:block;background:#0b2545}
+.founder-info{flex:1}
+.founder-role{display:inline-block;font-size:13px;font-weight:700;color:#854d0e;background:var(--gold-tint);border:1px solid #fde68a;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.founder-info h3{margin:0 0 6px;font-size:25px;color:var(--navy)}
+.founder-cred{margin:0 0 12px;color:var(--muted);font-size:15px}
+.founder-quote{margin:0 0 15px;padding:10px 14px;background:var(--surface-alt);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;color:var(--text);font-size:15px;font-weight:500}
+.phone-chip{display:inline-flex;align-items:center;gap:7px;background:#eef4fc;border:1px solid #d5e4f7;color:var(--navy);font-weight:700;padding:8px 15px;border-radius:10px;font-size:14.5px;transition:all .16s ease}
+.phone-chip:hover{background:#dce8fa}
+.faculty-grid,.achiever-grid,.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px;margin-top:20px}
+.faculty-card,.achiever-card,.res-card{background:var(--surface);border-radius:18px;padding:20px;border:1px solid var(--border);box-shadow:var(--shadow-xs);transition:transform .18s ease,box-shadow .18s ease}
+.faculty-card:hover,.achiever-card:hover,.res-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.faculty-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.faculty-avatar{flex:0 0 44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#0b2545,#163d6e);color:#fde047;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.faculty-card h4,.achiever-card h4{margin:0;font-size:17px;color:var(--navy)}
+.faculty-role{font-size:13px;color:var(--gold-hover);font-weight:700}
+.faculty-sub,.achiever-exam,.res-note{margin:6px 0 0;font-size:14.5px;color:var(--muted);line-height:1.6}
+.achiever-card{border-top:4px solid var(--gold);display:flex;flex-direction:column;gap:8px}
+.achiever-top,.res-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.achiever-badge{background:var(--green-bg);color:var(--green);border:1px solid #a7f3d0;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.achiever-year,.res-date{font-size:12.5px;color:var(--muted);font-weight:600}
+.res-card{border-left:4px solid var(--gold);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.res-type{font-size:12px;font-weight:700;background:#eef4fc;color:var(--navy);border:1px solid #d5e4f7;padding:2px 10px;border-radius:999px}
+.res-card h3{margin:6px 0 4px;font-size:17px;color:var(--navy)}
+.res-meta{font-size:13px;font-weight:600;color:var(--gold-hover)}
+
+/* Fee Structure & Estimator */
+.fee-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
+.fee-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:space-between;gap:15px;transition:transform .2s ease}
+.fee-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.fee-card.featured{border:2px solid var(--gold);background:linear-gradient(180deg,var(--surface) 0%,var(--gold-tint) 160%)}
+.fee-ribbon{position:absolute;top:-12px;right:16px;background:linear-gradient(90deg,#0b2545,#163d6e);color:#fde047;font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid rgba(234,179,8,.5)}
+.fee-cls-tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--navy);background:#eef4fc;border:1px solid #d5e4f7;padding:3px 11px;border-radius:999px;margin-bottom:8px}
+.fee-card h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.fee-price-row{display:flex;align-items:baseline;gap:6px;margin:8px 0 4px}
+.fee-amount{font-size:30px;font-weight:700;color:var(--navy);line-height:1.1}
+.fee-per{font-size:14px;color:var(--muted);font-weight:600}
+.fee-admit{display:inline-block;font-size:12.5px;font-weight:600;color:var(--green);background:var(--green-bg);border:1px solid #a7f3d0;padding:2px 10px;border-radius:8px;margin-bottom:8px}
+.fee-note{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+.fee-estimator{margin-top:22px;background:linear-gradient(135deg,#06172e 0%,#0b2545 65%,#163d6e 100%);color:#fff;border-radius:22px;padding:22px 24px;border:1px solid rgba(234,179,8,.35);box-shadow:var(--shadow-md);display:grid;grid-template-columns:1.25fr 1fr auto;gap:18px;align-items:center}
+.est-head h3{margin:0 0 4px;font-size:18.5px;color:#fff}
+.est-head p{margin:0;font-size:13.5px;color:rgba(255,255,255,.78)}
+.est-controls{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.est-controls select{padding:10px 13px;border-radius:11px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.est-controls select option{color:#0f172a;background:#fff}
+.est-check{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:#fde047;font-weight:600;white-space:nowrap;cursor:pointer}
+.est-check input{width:16px;height:16px;accent-color:#eab308}
+.est-output{background:rgba(6,23,46,.52);border:1px solid rgba(234,179,8,.35);border-radius:14px;padding:12px 18px;text-align:center;min-width:185px}
+.est-output small{display:block;font-size:12px;color:rgba(255,255,255,.76)}
+.est-output b{display:block;font-size:24px;color:#fde047;line-height:1.2}
+.est-output span{font-size:12.5px;color:#86efac}
+.fee-disclaimer{text-align:center;margin:14px 0 0;font-size:14px;color:var(--muted)}
+
+/* Rules, Features, Steps & Reviews */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;padding:0;margin:0;list-style:none}
+.rule-item,.feature-item{background:var(--surface);border-radius:16px;padding:20px;box-shadow:var(--shadow-xs);border:1px solid var(--border);display:flex;align-items:flex-start;gap:14px;transition:transform .18s ease}
+.rule-item:hover,.feature-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.rule-badge{flex:0 0 36px;height:36px;border-radius:11px;background:var(--gold-tint);border:1px solid #fde68a;color:var(--navy);display:flex;align-items:center;justify-content:center}
+.feature-num{flex:0 0 36px;height:36px;border-radius:11px;background:#0b2545;color:#fde047;font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center}
+.rule-item p,.feature-item p{margin:0;color:var(--text);font-size:15px;line-height:1.68}
+.steps-grid,.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step-card,.review-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow-xs)}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0b2545,#163d6e);color:#fde047;font-weight:700;margin-bottom:10px}
+.step-card h3{margin:0 0 6px;font-size:17.5px;color:var(--navy)}
+.step-card p{margin:0;font-size:14.5px;color:var(--muted)}
+.review-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.review-stars{color:#eab308;font-size:15px;letter-spacing:2px}
+.review-text{margin:0;color:var(--text);font-size:14.5px;line-height:1.7}
+.review-meta{display:flex;align-items:center;gap:10px;padding-top:11px;border-top:1px dashed var(--border)}
+.review-avatar{flex:0 0 38px;height:38px;border-radius:11px;background:#0b2545;color:#fde047;font-weight:700;display:flex;align-items:center;justify-content:center}
+.review-meta b{display:block;font-size:14.5px;color:var(--navy)}
+.review-meta small{color:var(--muted);font-size:12.5px}
+
+/* Student Hub: Quiz & Pomodoro */
+.hub-grid,.tools-grid{display:grid;grid-template-columns:1.15fr .95fr;gap:22px;align-items:stretch}
+.tools-grid{grid-template-columns:1fr 1fr;align-items:start}
+.quiz-card,.pomo-card,.panel{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:26px;box-shadow:var(--shadow-md)}
+.quiz-card,.pomo-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.quiz-card{border-top:5px solid var(--navy)}
+.pomo-card{border-top:5px solid var(--gold);background:linear-gradient(155deg,#06172e 0%,#0b2545 65%,#163d6e 100%);color:#fff;text-align:center}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.quiz-prog-track{height:7px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--border);overflow:hidden}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,#0b2545,var(--gold));border-radius:999px;transition:width .25s ease}
+.quiz-q{margin:4px 0 8px;font-size:18px;font-weight:700;color:var(--navy);line-height:1.5}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz-opt{border:1.5px solid var(--border);background:var(--surface-alt);color:var(--text);padding:10px 12px;border-radius:12px;font-size:14.5px;font-weight:600;text-align:left;cursor:pointer;transition:all .15s ease}
+.quiz-opt:hover:not(:disabled){border-color:var(--navy);background:#eef4fc}
+.quiz-opt.correct{background:var(--green-bg);border-color:#22c55e;color:var(--green)}
+.quiz-opt.wrong{background:var(--red-bg);border-color:#f43f5e;color:var(--red)}
+.quiz-exp{padding:10px 13px;border-radius:11px;background:var(--gold-tint);border:1px solid #fde68a;color:var(--navy);font-size:13.5px;font-weight:600}
+.quiz-score-box{text-align:center;padding:16px 8px}
+.quiz-score-box b{display:block;font-size:34px;color:var(--navy)}
+.pomo-modes{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.pomo-mode{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer}
+.pomo-mode.active{background:var(--gold);color:#06172e;border-color:var(--gold)}
+.pomo-ring-wrap{position:relative;width:164px;height:164px;margin:4px auto}
+.pomo-ring-wrap svg{width:164px;height:164px;transform:rotate(-90deg)}
+.pomo-time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#fde047;line-height:1}
+.pomo-time small{font-size:12.5px;color:rgba(255,255,255,.78);margin-top:6px;font-weight:600}
+.pomo-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+/* GPA & Admission Forms */
+.panel-head{margin-bottom:20px}
+.panel-head h2{margin:0 0 6px;font-size:22px;color:var(--navy);display:flex;align-items:center;gap:9px}
+.panel-head p{margin:0;color:var(--muted);font-size:14.5px}
+.panel-admit{border-top:5px solid var(--gold)}
+.panel-gpa{border-top:5px solid var(--navy)}
+.form-stack{display:grid;gap:14px}
+.field label{display:block;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:5px}
+.field input,.field select{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:11px;background:var(--surface-alt);color:var(--text);font-size:15.5px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--navy);background:var(--surface)}
+.field-hint{font-size:12.5px;color:var(--muted);margin-top:4px;display:block}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-row .btn{flex:1}
+.sample-link{border:0;background:transparent;color:var(--navy-soft);font-size:13px;font-weight:600;padding:0;cursor:pointer;text-decoration:underline;margin-top:4px;display:inline-block}
+.gpa-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;margin-bottom:14px}
+.gpa-mode-btn{border:0;background:transparent;color:var(--muted);font-size:13.5px;font-weight:700;padding:8px;border-radius:9px;cursor:pointer}
+.gpa-mode-btn.active{background:var(--surface);color:var(--navy);box-shadow:var(--shadow-xs)}
 .sub-rows{display:grid;gap:8px;margin-bottom:10px}
-.sub-row{
-  display:grid;
-  grid-template-columns:1.3fr .85fr auto;
-  gap:8px;
-  align-items:center;
-}
-.sub-row input{padding:9px 11px;font-size:14.5px}
-.sub-del{
-  border:1px solid var(--border);
-  background:#fff;
-  color:var(--red);
-  width:38px;
-  height:38px;
-  border-radius:10px;
-  cursor:pointer;
-  font-weight:700;
-}
-.sub-del:hover{background:var(--red-bg);border-color:#fecdd3}
-.fourth-box{
-  background:#fef9e7;
-  border:1px dashed #eab308;
-  border-radius:12px;
-  padding:12px;
-  margin:10px 0 4px;
-}
-.fourth-box label{margin-bottom:6px;color:#854d0e}
+.sub-row{display:grid;grid-template-columns:1.3fr .85fr auto;gap:8px;align-items:center}
+.sub-row input{padding:9px 11px;font-size:14.5px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface-alt);color:var(--text)}
+.sub-del{border:1px solid var(--border);background:var(--surface);color:var(--red);width:36px;height:36px;border-radius:10px;cursor:pointer;font-weight:700}
+.fourth-box{background:var(--gold-tint);border:1px dashed var(--gold);border-radius:12px;padding:12px;margin:8px 0 4px}
+.gpa-output{margin-top:4px;border-radius:14px;padding:15px;display:none}
+.gpa-output.show{display:block}
+.gpa-output.pass{background:var(--green-bg);border:1px solid #a7f3d0;color:var(--green)}
+.gpa-output.fail{background:var(--red-bg);border:1px solid #fecdd3;color:var(--red)}
+.gpa-output.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.gpa-score-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gpa-big{font-size:24px;font-weight:700}
+.gpa-grade-pill{padding:3px 11px;border-radius:999px;font-weight:700;font-size:13px;background:rgba(255,255,255,.9);color:var(--navy)}
+.gpa-bar{height:7px;border-radius:999px;background:rgba(15,23,42,.12);margin-top:9px;overflow:hidden}
+.gpa-bar span{display:block;height:100%;background:currentColor;border-radius:999px}
+.gpa-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gpa-chip{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.9);color:#0b2545;border:1px solid rgba(11,37,69,.08)}
+.gpa-chip.is-f{color:var(--red);border-color:#fecdd3}
+.grade-legend{margin-top:16px;padding-top:12px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
+.grade-legend span{background:var(--surface-alt);padding:2px 8px;border-radius:6px}
+.admit-note{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);background:var(--surface-alt);border:1px solid var(--border);padding:10px 12px;border-radius:11px}
+.form-status{display:none;padding:12px 14px;border-radius:12px;font-weight:600;font-size:14.5px}
+.form-status.show{display:block}
+.form-status.loading{background:#eff6ff;color:#0b2545;border:1px solid #bfdbfe}
+.form-status.success{background:var(--green-bg);color:var(--green);border:1px solid #a7f3d0}
+.form-status.error{background:var(--red-bg);color:var(--red);border:1px solid #fecdd3}
 
-/* FAQ Accordion */
-.faq-list{
-  max-width:860px;
-  margin:0 auto;
-  display:grid;
-  gap:12px;
-}
-.faq-item{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:16px;
-  box-shadow:var(--shadow-xs);
-  overflow:hidden;
-  transition:border-color .18s ease,box-shadow .18s ease;
-}
-.faq-item.open{
-  border-color:var(--navy-soft);
-  box-shadow:var(--shadow-sm);
-}
-.faq-q{
-  width:100%;
-  border:0;
-  background:transparent;
-  color:var(--navy);
-  font-size:16px;
-  font-weight:700;
-  padding:17px 20px;
-  text-align:left;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-}
-.faq-icon{
-  flex:0 0 28px;
-  height:28px;
-  border-radius:999px;
-  background:#eef4fc;
-  color:var(--navy);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  transition:transform .2s ease,background .2s ease;
-}
-.faq-item.open .faq-icon{
-  transform:rotate(45deg);
-  background:var(--gold);
-  color:var(--navy-deep);
-}
-.faq-a{
-  display:none;
-  padding:0 20px 18px;
-  color:var(--muted);
-  font-size:15px;
-  line-height:1.75;
-  border-top:1px dashed var(--border);
-  padding-top:13px;
-}
+/* FAQ & Contact */
+.faq-list{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.faq-item.open{border-color:var(--navy-soft);box-shadow:var(--shadow-sm)}
+.faq-q{width:100%;border:0;background:transparent;color:var(--navy);font-size:15.5px;font-weight:700;padding:16px 18px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq-icon{flex:0 0 28px;height:28px;border-radius:999px;background:#eef4fc;color:var(--navy);display:flex;align-items:center;justify-content:center;transition:transform .2s ease}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--gold);color:#06172e}
+.faq-a{display:none;padding:12px 18px 16px;color:var(--muted);font-size:14.5px;line-height:1.7;border-top:1px dashed var(--border)}
 .faq-item.open .faq-a{display:block}
+.contact-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;max-width:960px;margin:0 auto}
+.contact-card{background:var(--surface);border-radius:20px;padding:24px;box-shadow:var(--shadow-sm);border:1px solid var(--border);display:flex;align-items:flex-start;gap:15px}
+.contact-icon{flex:0 0 46px;height:46px;border-radius:13px;background:#0b2545;color:#fde047;display:flex;align-items:center;justify-content:center}
+.contact-card h3{margin:0 0 6px;font-size:18.5px;color:var(--navy)}
+.contact-card p{margin:0;color:var(--muted)}
+.phone-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.map-card{max-width:960px;margin:18px auto 0;background:var(--surface);border-radius:20px;padding:16px;border:1px solid var(--border);box-shadow:var(--shadow-sm)}
+.map-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.map-head h3{margin:0;font-size:17px;color:var(--navy)}
+.map-frame{width:100%;height:280px;border:0;border-radius:14px;display:block;background:#e2e8f0}
 
-/* Floating Quick Contact Dock & Toast */
-.quick-dock{
-  position:fixed;
-  left:18px;
-  bottom:18px;
-  z-index:45;
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.dock-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:10px 15px;
-  border-radius:999px;
-  font-size:14px;
-  font-weight:700;
-  box-shadow:0 10px 26px rgba(6,23,46,.24);
-  transition:transform .16s ease,box-shadow .16s ease;
-}
-.dock-btn:hover{transform:translateY(-2px)}
+/* Footer & Floating Dock */
+footer{background:var(--navy-deep);color:rgba(255,255,255,.82);margin-top:72px;padding:44px 20px 28px;border-top:5px solid var(--gold)}
+.footer-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1.1fr;gap:30px;padding-bottom:26px}
+.footer-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:18.5px;margin-bottom:10px}
+.footer-desc{margin:0;font-size:14px;color:rgba(255,255,255,.72);max-width:340px}
+.footer-col h4{margin:0 0 11px;color:#fde047;font-size:15px}
+.footer-col ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:14px}
+.footer-col a{color:rgba(255,255,255,.8)}
+.footer-col a:hover{color:#fde047}
+.footer-copy{max-width:1140px;margin:0 auto;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.68)}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:45;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0b2545;color:#fde047;box-shadow:0 10px 24px rgba(6,23,46,.24);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:all .2s ease}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.quick-dock{position:fixed;left:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:8px}
+.dock-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 10px 26px rgba(6,23,46,.24)}
 .dock-wa{background:#16a34a;color:#fff}
-.dock-call{background:var(--navy);color:#fde047;border:1px solid rgba(255,255,255,.18)}
-.site-toast{
-  position:fixed;
-  left:50%;
-  bottom:24px;
-  transform:translate(-50%,16px);
-  z-index:90;
-  background:var(--navy-deep);
-  color:#fff;
-  padding:10px 18px;
-  border-radius:999px;
-  font-size:14px;
-  font-weight:600;
-  border:1px solid rgba(234,179,8,.5);
-  box-shadow:0 12px 28px rgba(6,23,46,.3);
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .2s ease,transform .2s ease;
-}
+.dock-call{background:#0b2545;color:#fde047;border:1px solid rgba(255,255,255,.18)}
+.site-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:90;background:#06172e;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid rgba(234,179,8,.5);box-shadow:0 12px 28px rgba(6,23,46,.3);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
 .site-toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* Faculty & Achievers Grids */
-.faculty-grid,.achiever-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
-  gap:16px;
-  margin-top:24px;
-}
-.faculty-card,.achiever-card{
-  background:var(--surface);
-  border-radius:18px;
-  padding:20px;
-  border:1px solid var(--border);
-  box-shadow:var(--shadow-xs);
-  transition:transform .18s ease,box-shadow .18s ease;
-}
-.faculty-card:hover,.achiever-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
-.faculty-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.faculty-avatar{
-  flex:0 0 46px;
-  height:46px;
-  border-radius:14px;
-  background:linear-gradient(135deg,var(--navy),var(--navy-soft));
-  color:#fde047;
-  font-weight:700;
-  font-size:19px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.faculty-card h4{margin:0;font-size:17px;color:var(--navy);line-height:1.25}
-.faculty-role{font-size:13px;color:var(--gold-hover);font-weight:700}
-.faculty-sub{margin:6px 0 0;font-size:14.5px;color:var(--muted);line-height:1.55}
-
-.achiever-card{
-  border-top:4px solid var(--gold);
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.achiever-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.achiever-badge{
-  background:var(--green-bg);
-  color:var(--green);
-  border:1px solid #a7f3d0;
-  font-size:13px;
-  font-weight:700;
-  padding:3px 10px;
-  border-radius:999px;
-}
-.achiever-year{font-size:13px;color:var(--muted);font-weight:600}
-.achiever-card h4{margin:2px 0 0;font-size:18px;color:var(--navy)}
-.achiever-exam{margin:0;font-size:14.5px;color:var(--muted)}
-
-/* Map Card */
-.map-card{
-  max-width:960px;
-  margin:18px auto 0;
-  background:var(--surface);
-  border-radius:20px;
-  padding:16px;
-  border:1px solid var(--border);
-  box-shadow:var(--shadow-sm);
-}
-.map-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:12px;
-}
-.map-head h3{margin:0;font-size:17.5px;color:var(--navy)}
-.map-frame{
-  width:100%;
-  height:290px;
-  border:0;
-  border-radius:14px;
-  display:block;
-  background:#e2e8f0;
-}
-
-/* Exam Countdown & Daily Study Tip Hub */
-.exam-hub{
-  display:grid;
-  grid-template-columns:1.25fr .95fr;
-  gap:18px;
-  align-items:stretch;
-}
-.countdown-card,.tip-card{
-  background:var(--surface);
-  border-radius:22px;
-  padding:24px;
-  border:1px solid var(--border);
-  box-shadow:var(--shadow-sm);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:16px;
-}
-.countdown-card{
-  background:linear-gradient(135deg,#06172e 0%,#0b2545 62%,#163d6e 100%);
-  color:#fff;
-  border-color:rgba(234,179,8,.35);
-  box-shadow:var(--shadow-md);
-}
-.cd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.cd-title{margin:0;font-size:19px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
-.cd-tabs{display:flex;flex-wrap:wrap;gap:6px}
-.cd-tab{
-  border:1px solid rgba(255,255,255,.22);
-  background:rgba(255,255,255,.08);
-  color:rgba(255,255,255,.86);
-  padding:4px 11px;
-  border-radius:999px;
-  font-size:12.5px;
-  font-weight:600;
-  cursor:pointer;
-  transition:all .15s ease;
-}
-.cd-tab:hover{background:rgba(255,255,255,.16)}
-.cd-tab.active{background:var(--gold);color:#06172e;border-color:var(--gold)}
-.cd-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-}
-.cd-box{
-  background:rgba(6,23,46,.52);
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:14px;
-  padding:12px 8px;
-  text-align:center;
-}
-.cd-box b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.15;color:#fde047}
-.cd-box span{font-size:12.5px;color:rgba(255,255,255,.78)}
-.cd-sub{margin:0;font-size:13.5px;color:rgba(255,255,255,.8)}
-
-.tip-card{border-top:4px solid var(--gold)}
-.tip-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.tip-badge{
-  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;
-  color:#854d0e;background:var(--gold-tint);border:1px solid #fde68a;
-  padding:3px 11px;border-radius:999px;
-}
-[data-theme="dark"] .tip-badge{color:#fde047;border-color:rgba(234,179,8,.4)}
-.tip-quote{
-  margin:0;
-  font-size:16.5px;
-  line-height:1.7;
-  font-weight:600;
-  color:var(--navy);
-}
-.tip-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.tip-author{font-size:13.5px;color:var(--muted)}
-.tip-next{
-  border:1px solid var(--border);
-  background:var(--surface-alt);
-  color:var(--navy);
-  padding:6px 13px;
-  border-radius:999px;
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer;
-  transition:all .15s ease;
-}
-.tip-next:hover{border-color:var(--gold);background:var(--gold-tint)}
-
-/* 3-Step Admission Roadmap */
-.steps-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
-.step-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:24px 22px;
-  box-shadow:var(--shadow-xs);
-  position:relative;
-  transition:transform .18s ease,box-shadow .18s ease;
-}
-.step-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
-.step-num{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:42px;
-  height:42px;
-  border-radius:12px;
-  background:linear-gradient(135deg,#0b2545,#163d6e);
-  color:#fde047;
-  font-weight:700;
-  font-size:16px;
-  margin-bottom:12px;
-}
-.step-card h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
-.step-card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.68}
-
-/* Parent & Student Testimonials */
-.reviews-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
-.review-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:22px;
-  box-shadow:var(--shadow-xs);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:14px;
-}
-.review-stars{color:#eab308;font-size:15px;letter-spacing:2px}
-.review-text{margin:0;color:var(--text);font-size:15px;line-height:1.72}
-.review-meta{display:flex;align-items:center;gap:11px;padding-top:12px;border-top:1px dashed var(--border)}
-.review-avatar{
-  flex:0 0 40px;height:40px;border-radius:12px;background:#0b2545;color:#fde047;
-  font-weight:700;display:flex;align-items:center;justify-content:center;
-}
-.review-meta b{display:block;font-size:15px;color:var(--navy);line-height:1.25}
-.review-meta small{color:var(--muted);font-size:13px}
-
-/* Dark Mode Component Refinements */
-[data-theme="dark"] .ticker-bar{
-  background:linear-gradient(90deg,#121e33,#182742,#121e33);
-  border-bottom-color:rgba(234,179,8,.25);
-  color:#f8fafc;
-}
+/* Dark Mode Refinements */
+[data-theme="dark"] .ticker-bar{background:linear-gradient(90deg,#121e33,#182742,#121e33);border-bottom-color:rgba(234,179,8,.25)}
 [data-theme="dark"] .ticker-label{background:var(--gold);color:#06172e}
 [data-theme="dark"] .ticker-item{color:#f1f5f9}
-[data-theme="dark"] .section-tag{background:rgba(59,130,246,.16);border-color:rgba(147,197,253,.28);color:#93c5fd}
-[data-theme="dark"] .stat-icon,[data-theme="dark"] .rule-badge{background:rgba(234,179,8,.14);border-color:rgba(234,179,8,.35);color:#fde047}
-[data-theme="dark"] .feature-num,[data-theme="dark"] .contact-icon{background:#1d3b66;color:#fde047}
-[data-theme="dark"] .founder-role,[data-theme="dark"] .prog-badge{color:#fde047;border-color:rgba(234,179,8,.38)}
-[data-theme="dark"] .founder-quote,[data-theme="dark"] .notice-row,[data-theme="dark"] .admit-note{background:var(--surface-alt);color:var(--text)}
+[data-theme="dark"] .nav-links a:hover,[data-theme="dark"] .nav-links a.active{background:rgba(147,197,253,.14);color:#fff}
+[data-theme="dark"] .nav-links a.nav-cta,[data-theme="dark"] .btn-navy,[data-theme="dark"] .prog-tab.active,[data-theme="dark"] .res-tab.active{background:var(--gold);color:#06172e;border-color:var(--gold)}
+[data-theme="dark"] .section-tag,[data-theme="dark"] .notice-tag,[data-theme="dark"] .routine-cls,[data-theme="dark"] .prog-chip,[data-theme="dark"] .phone-chip,[data-theme="dark"] .faq-icon,[data-theme="dark"] .fee-cls-tag,[data-theme="dark"] .res-type{background:rgba(59,130,246,.16);border-color:rgba(147,197,253,.28);color:#dbeafe}
+[data-theme="dark"] .stat-icon,[data-theme="dark"] .rule-badge,[data-theme="dark"] .tip-badge,[data-theme="dark"] .founder-role,[data-theme="dark"] .prog-badge{background:rgba(234,179,8,.14);border-color:rgba(234,179,8,.38);color:#fde047}
+[data-theme="dark"] .notice-row{background:var(--surface-alt)}
 [data-theme="dark"] .notice-row.urgent{background:rgba(225,29,72,.12)}
 [data-theme="dark"] .notice-row.exam{background:rgba(37,99,235,.14)}
 [data-theme="dark"] .notice-row.holiday{background:rgba(234,179,8,.12)}
-[data-theme="dark"] .notice-tag,[data-theme="dark"] .routine-cls,[data-theme="dark"] .prog-chip,[data-theme="dark"] .phone-chip,[data-theme="dark"] .faq-icon{
-  background:rgba(59,130,246,.16);
-  border-color:rgba(147,197,253,.25);
-  color:#dbeafe;
-}
-[data-theme="dark"] .routine-table th{background:#091529}
-[data-theme="dark"] .routine-table tbody tr:hover{background:rgba(255,255,255,.03)}
-[data-theme="dark"] .field input,[data-theme="dark"] .field select{background:#0e192b;color:#f1f5f9}
-[data-theme="dark"] .field input:focus,[data-theme="dark"] .field select:focus{background:#0b1324;border-color:var(--gold)}
-[data-theme="dark"] .gpa-mode-btn.active{background:#0b1324;color:#fde047}
-[data-theme="dark"] .fourth-box{background:rgba(234,179,8,.1);border-color:rgba(234,179,8,.4)}
-[data-theme="dark"] .fourth-box label{color:#fde047}
 [data-theme="dark"] .gpa-chip,[data-theme="dark"] .gpa-grade-pill{background:rgba(11,19,36,.85);color:#f8fafc}
-[data-theme="dark"] .btn-navy,[data-theme="dark"] .prog-tab.active{background:var(--gold);color:#06172e;border-color:var(--gold)}
-[data-theme="dark"] .btn-navy:hover{background:#facc15}
-[data-theme="dark"] .btn-soft,[data-theme="dark"] .sub-del{background:var(--surface-alt);color:#e2e8f0}
+[data-theme="dark"] .quiz-exp{color:#fde047;border-color:rgba(234,179,8,.4)}
 
-/* Footer */
-footer{
-  background:var(--navy-deep);
-  color:rgba(255,255,255,.82);
-  margin-top:80px;
-  padding:46px 20px 28px;
-  border-top:5px solid var(--gold);
-}
-.footer-grid{
-  max-width:1140px;
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:1.4fr 1fr 1.1fr;
-  gap:32px;
-  padding-bottom:28px;
-}
-.footer-brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:700;font-size:19px;margin-bottom:10px}
-.footer-desc{margin:0;font-size:14.5px;color:rgba(255,255,255,.72);max-width:340px;line-height:1.7}
-.footer-col h4{margin:0 0 12px;color:#fde047;font-size:15.5px;font-weight:700}
-.footer-col ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14.5px}
-.footer-col a{color:rgba(255,255,255,.8)}
-.footer-col a:hover{color:#fde047}
-.footer-copy{
-  max-width:1140px;
-  margin:0 auto;
-  border-top:1px solid rgba(255,255,255,.12);
-  padding-top:18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  font-size:14px;
-  color:rgba(255,255,255,.65);
-}
-
-/* Back to Top Button */
-.to-top{
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  z-index:45;
-  width:44px;
-  height:44px;
-  border-radius:12px;
-  border:1px solid rgba(255,255,255,.2);
-  background:var(--navy);
-  color:#fde047;
-  box-shadow:0 10px 24px rgba(6,23,46,.24);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  opacity:0;
-  pointer-events:none;
-  transform:translateY(12px);
-  transition:all .2s ease;
-}
-.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
-.to-top:hover{background:var(--navy-soft)}
-
-/* Scroll Reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
-.reveal.visible{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
-}
-
-/* Responsive */
 @media(max-width:940px){
-  .hero-grid,.exam-hub{grid-template-columns:1fr;gap:22px}
-  .hero{padding:42px 28px 60px}
-  .prog-card,.tools-grid,.contact-grid,.footer-grid,.steps-grid,.reviews-grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr;margin-top:-26px}
+  .hero-grid,.exam-hub,.fee-estimator,.hub-grid,.prog-card,.tools-grid,.contact-grid,.footer-grid,.steps-grid,.reviews-grid{grid-template-columns:1fr;gap:18px}
+  .est-controls{grid-template-columns:1fr}
+  .hero{padding:38px 24px 54px}
+  .stats{grid-template-columns:1fr;margin-top:-24px}
 }
 @media(max-width:760px){
   .utility-left{display:none}
   .utility-inner{justify-content:center}
   .menu-btn{display:inline-flex}
-  .nav-links{
-    position:absolute;
-    top:100%;
-    left:0;
-    right:0;
-    background:var(--surface);
-    border-bottom:1px solid var(--border);
-    box-shadow:var(--shadow-md);
-    flex-direction:column;
-    align-items:stretch;
-    padding:12px 18px 18px;
-    gap:6px;
-    display:none;
-  }
+  .nav-links{position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow-md);flex-direction:column;align-items:stretch;padding:12px 18px 18px;gap:6px;display:none}
   .nav-links.open{display:flex}
-  .nav-links a{padding:11px 14px;border-radius:11px}
+  .nav-links a{padding:11px 14px}
   .nav-links a.nav-admin,.nav-links a.nav-cta{margin-left:0;text-align:center}
-  .hero{padding:34px 20px 52px;border-radius:20px}
   .hero-actions .btn{width:100%}
-  .prog-card{padding:20px 18px}
-  .founder-card{flex-direction:column;text-align:center;padding:26px 20px;border-left:1px solid var(--border);border-top:5px solid var(--navy)}
+  .founder-card{flex-direction:column;text-align:center;padding:24px 18px;border-left:1px solid var(--border);border-top:5px solid var(--navy)}
   .founder-quote{text-align:left}
-  .panel{padding:22px 18px}
-  .section{margin-top:52px}
-  .footer-copy{justify-content:center;text-align:center}
   .quick-dock{left:12px;bottom:14px}
   .dock-btn span{display:none}
   .dock-btn{padding:11px}
+  .quiz-opts{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<!-- Institutional Info Bar -->
 <div class="utility-bar">
   <div class="utility-inner">
     <div class="utility-left">
@@ -1564,7 +481,7 @@ footer{
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="header-inner">
     <a href="#" class="brand">
-      <svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true">
+      <svg width="42" height="42" viewBox="0 0 120 120" aria-hidden="true">
         <circle cx="60" cy="60" r="57" fill="#0b2545" stroke="#eab308" stroke-width="6"/>
         <path fill="#eab308" d="M30 66h14V53h16V40h16V27h14v39z"/>
         <path fill="#fff" d="M22 72q22-7 36 5v20q-14-11-36-6zM98 72q-22-7-36 5v20q14-11 36-6z"/>
@@ -1579,9 +496,9 @@ footer{
       <a href="#notices">নোটিশ</a>
       <a href="#programs">প্রোগ্রাম</a>
       <a href="#routine">রুটিন</a>
-      <a href="#features">বৈশিষ্ট্য</a>
-      <a href="#gpa">জিপিএ হিসাব</a>
-      <a href="#faq">প্রশ্নোত্তর</a>
+      <a href="#fees">বেতন</a>
+      <a href="#student-hub">কুইজ</a>
+      <a href="#gpa">জিপিএ</a>
       <a href="#contact">যোগাযোগ</a>
       <a href="admin.html" class="nav-admin">অ্যাডমিন</a>
       <a href="#admit" class="nav-cta">ভর্তি আবেদন</a>
@@ -1590,15 +507,12 @@ footer{
     <div class="header-tools">
       <button class="theme-btn" id="themeToggle" type="button" aria-label="ডার্ক মোড চালু করুন" title="ডার্ক / লাইট মোড">🌙</button>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="মেনু খুলুন" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-          <path d="M4 7h16M4 12h16M4 17h16"/>
-        </svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<!-- Live Scrolling Notice Ticker -->
 <div class="ticker-bar" aria-label="সর্বশেষ ঘোষণা">
   <div class="ticker-inner">
     <span class="ticker-label">📢 সর্বশেষ</span>
@@ -1613,15 +527,13 @@ footer{
         <a href="#admit" class="ticker-item">১ম থেকে ১২শ শ্রেণির নতুন ব্যাচে ভর্তি চলছে — অনলাইনে আবেদন করুন</a>
         <span class="ticker-sep">✦</span>
         <a href="#programs" class="ticker-item">বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য রয়েছে বিশেষ স্পেশাল ব্যাচ</a>
-        <span class="ticker-sep">✦</span>
-        <a href="#notices" class="ticker-item">প্রতি সপ্তাহে অধ্যায়ভিত্তিক পরীক্ষা ও অভিভাবকদের সাথে ফলাফল শেয়ার করা হয়</a>
       </div>
     </div>
   </div>
 </div>
 
 <main>
-  <!-- Editorial Hero Section -->
+  <!-- Hero -->
   <section class="hero">
     <div class="hero-grid">
       <div>
@@ -1629,47 +541,32 @@ footer{
         <h1>ভিত্তি হোক মজবুত,<br><span class="hero-accent" id="heroAccentText">লক্ষ্য হোক আকাশছোঁয়া</span></h1>
         <p class="lead">১ম থেকে ১২শ শ্রেণি পর্যন্ত অভিজ্ঞ শিক্ষকমণ্ডলীর তত্ত্বাবধানে সুশৃঙ্খল, নিয়মিত ও মানসম্মত পাঠদান।</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#admit">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-            ভর্তি হতে চাই
-          </a>
-          <a class="btn btn-outline-light" href="tel:01337720491">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            কল করুন: 01337720491
-          </a>
+          <a class="btn btn-primary" href="#admit">ভর্তি হতে চাই →</a>
+          <a class="btn btn-outline-light" href="tel:01337720491">📞 কল করুন: 01337720491</a>
         </div>
         <div class="hero-trust">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> অভিজ্ঞ শিক্ষকমণ্ডলী</span>
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> অধ্যায়ভিত্তিক মূল্যায়ন</span>
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> অভিভাবকের সাথে সার্বক্ষণিক যোগাযোগ</span>
+          <span>✓ অভিজ্ঞ শিক্ষকমণ্ডলী</span>
+          <span>✓ অধ্যায়ভিত্তিক মূল্যায়ন</span>
+          <span>✓ অভিভাবকের সাথে সার্বক্ষণিক যোগাযোগ</span>
         </div>
       </div>
 
-      <div class="hero-panel" aria-label="পাঠদান বিভাগসমূহ">
+      <div class="hero-panel">
         <div class="hero-panel-head">
           <b>পাঠদান কার্যক্রম</b>
           <span>সকল শ্রেণিতে ভর্তি চলছে</span>
         </div>
         <div class="track-list">
           <div class="track-item">
-            <div>
-              <strong>প্রাথমিক ও নিম্ন মাধ্যমিক</strong>
-              <small>সকল বিষয়ের নিয়মিত ক্লাস ও যত্নশীল গাইডলাইন</small>
-            </div>
+            <div><strong>প্রাথমিক ও নিম্ন মাধ্যমিক</strong><small>সকল বিষয়ের নিয়মিত ক্লাস ও যত্নশীল গাইডলাইন</small></div>
             <span class="track-tag">১ম – ৮ম</span>
           </div>
           <div class="track-item">
-            <div>
-              <strong>মাধ্যমিক (এসএসসি ব্যাচ)</strong>
-              <small>বিজ্ঞান (স্পেশাল ব্যাচ) ও মানবিক বিভাগের সকল বিষয়</small>
-            </div>
+            <div><strong>মাধ্যমিক (এসএসসি ব্যাচ)</strong><small>বিজ্ঞান (স্পেশাল ব্যাচ) ও মানবিক বিভাগের সকল বিষয়</small></div>
             <span class="track-tag">৯ম – ১০ম</span>
           </div>
           <div class="track-item">
-            <div>
-              <strong>উচ্চ মাধ্যমিক (এইচএসসি)</strong>
-              <small>বিষয়ভিত্তিক প্রস্তুতি ও কমন সাজেশনভিত্তিক পাঠদান</small>
-            </div>
+            <div><strong>উচ্চ মাধ্যমিক (এইচএসসি)</strong><small>বিষয়ভিত্তিক প্রস্তুতি ও কমন সাজেশনভিত্তিক পাঠদান</small></div>
             <span class="track-tag">১১শ – ১২শ</span>
           </div>
         </div>
@@ -1677,30 +574,24 @@ footer{
     </div>
   </section>
 
-  <!-- Key Highlights Strip -->
-  <div class="stats" aria-label="মূল বৈশিষ্ট্যসমূহ">
+  <!-- Stats -->
+  <div class="stats">
     <div class="stat-card">
-      <div class="stat-icon" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-      </div>
+      <div class="stat-icon">🎓</div>
       <div><b>১ম – ১২শ শ্রেণি</b><span>সকল বিভাগ ও স্পেশাল ব্যাচ</span></div>
     </div>
     <div class="stat-card">
-      <div class="stat-icon" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      </div>
+      <div class="stat-icon">📅</div>
       <div><b>সপ্তাহে ৬ দিন</b><span>শনি থেকে বৃহস্পতি নিয়মিত ক্লাস</span></div>
     </div>
     <div class="stat-card">
-      <div class="stat-icon" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      </div>
+      <div class="stat-icon">📝</div>
       <div><b>অধ্যায়ভিত্তিক পরীক্ষা</b><span>নিয়মিত মূল্যায়ন ও ফলাফল আপডেট</span></div>
     </div>
   </div>
 
   <!-- Live Notice Board -->
-  <section class="section reveal" id="notices" style="margin-top:34px">
+  <section class="section" id="notices" style="margin-top:34px">
     <div class="notice-board">
       <div class="notice-top">
         <h2 class="notice-title">📌 নোটিশ বোর্ড</h2>
@@ -1708,37 +599,28 @@ footer{
       </div>
       <div id="noticeList" class="notice-list">
         <div class="notice-row urgent">
-          <div class="notice-main">
-            <span class="notice-tag">জরুরি</span>
-            <span class="notice-text">১ম থেকে ১২শ শ্রেণির নতুন ব্যাচে ভর্তি চলছে — সরাসরি অফিসে বা অনলাইনে আবেদন করুন।</span>
-          </div>
+          <div class="notice-main"><span class="notice-tag">জরুরি</span><span class="notice-text">১ম থেকে ১২শ শ্রেণির নতুন ব্যাচে ভর্তি চলছে — সরাসরি অফিসে বা অনলাইনে আবেদন করুন।</span></div>
           <span class="notice-date">ভর্তি চলছে</span>
         </div>
         <div class="notice-row exam">
-          <div class="notice-main">
-            <span class="notice-tag">পরীক্ষা</span>
-            <span class="notice-text">প্রতি সপ্তাহে অধ্যায়ভিত্তিক পরীক্ষা নেওয়া হয় এবং অভিভাবকদের ফলাফল জানানো হয়।</span>
-          </div>
+          <div class="notice-main"><span class="notice-tag">পরীক্ষা</span><span class="notice-text">প্রতি সপ্তাহে অধ্যায়ভিত্তিক পরীক্ষা নেওয়া হয় এবং অভিভাবকদের ফলাফল জানানো হয়।</span></div>
           <span class="notice-date">নিয়মিত</span>
         </div>
         <div class="notice-row holiday">
-          <div class="notice-main">
-            <span class="notice-tag">ছুটি</span>
-            <span class="notice-text">শুক্রবার সাপ্তাহিক ছুটি; শনিবার থেকে বৃহস্পতিবার নিয়মিত পাঠদান চলে।</span>
-          </div>
+          <div class="notice-main"><span class="notice-tag">ছুটি</span><span class="notice-text">শুক্রবার সাপ্তাহিক ছুটি; শনিবার থেকে বৃহস্পতিবার নিয়মিত পাঠদান চলে।</span></div>
           <span class="notice-date">সাপ্তাহিক</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Live Exam Countdown & Daily Study Tip Hub -->
-  <section class="section reveal" id="countdown" style="margin-top:24px">
+  <!-- Exam Countdown & Study Tip -->
+  <section class="section" id="countdown" style="margin-top:24px">
     <div class="exam-hub">
       <div class="countdown-card">
         <div class="cd-head">
           <h2 class="cd-title">⏳ পরীক্ষার প্রস্তুতি কাউন্টডাউন</h2>
-          <div class="cd-tabs" id="cdTabs" role="tablist" aria-label="পরীক্ষা নির্বাচন">
+          <div class="cd-tabs" id="cdTabs">
             <button type="button" class="cd-tab active" data-cd="weekly">সাপ্তাহিক টেস্ট</button>
             <button type="button" class="cd-tab" data-cd="ssc">এসএসসি</button>
             <button type="button" class="cd-tab" data-cd="hsc">এইচএসসি</button>
@@ -1747,11 +629,11 @@ footer{
         </div>
         <div class="cd-grid" aria-live="polite">
           <div class="cd-box"><b id="cdDays">০</b><span>দিন</span></div>
-          <div class="cd-box"><b id="cdHours">০</b><span>ঘণ্টা</span></div>
-          <div class="cd-box"><b id="cdMins">০</b><span>মিনিট</span></div>
-          <div class="cd-box"><b id="cdSecs">০</b><span>সেকেন্ড</span></div>
+          <div class="cd-box"><b id="cdHours">০০</b><span>ঘণ্টা</span></div>
+          <div class="cd-box"><b id="cdMins">০০</b><span>মিনিট</span></div>
+          <div class="cd-box"><b id="cdSecs">০০</b><span>সেকেন্ড</span></div>
         </div>
-        <p class="cd-sub" id="cdSub">আগামী বৃহস্পতিবারের অধ্যায়ভিত্তিক মূল্যায়ন পরীক্ষার বাকি সময়।</p>
+        <p class="cd-sub" id="cdSub">আগামী বৃহস্পতিবারের সাপ্তাহিক অধ্যায়ভিত্তিক পরীক্ষার বাকি সময়।</p>
       </div>
 
       <div class="tip-card">
@@ -1759,185 +641,154 @@ footer{
           <span class="tip-badge">💡 আজকের পাঠ-পরামর্শ</span>
           <button type="button" class="tip-next" id="nextTipBtn">নতুন পরামর্শ ↻</button>
         </div>
-        <p class="tip-quote" id="tipQuote">“প্রতিদিন অল্প হলেও নিয়মিত গণিত অনুশীলন করলে পরীক্ষার আগে কখনোই চাপ মনে হয় না।”</p>
+        <p class="tip-quote" id="tipQuote"></p>
         <div class="tip-foot">
           <span class="tip-author" id="tipAuthor">— অগ্রগতি স্টাডি গাইড</span>
-          <a href="#gpa" style="font-size:13.5px;font-weight:700;color:var(--navy-soft)">জিপিএ হিসাব দেখুন →</a>
+          <span style="display:flex;gap:12px">
+            <a href="#resources" style="font-size:13.5px;font-weight:700;color:var(--navy-soft)">বাড়ির কাজ →</a>
+            <a href="#student-hub" style="font-size:13.5px;font-weight:700;color:var(--navy-soft)">কুইজ খেলুন →</a>
+          </span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Founder & Faculty Section -->
-  <section class="section reveal" id="teachers">
+  <!-- Interactive Program Explorer -->
+  <section class="section" id="programs">
     <div class="section-head">
-      <span class="section-tag">পরিচালনা ও শিক্ষকমণ্ডলী</span>
-      <h2>প্রতিষ্ঠাতা, পরিচালক ও শিক্ষকমণ্ডলী</h2>
+      <span class="section-tag">শ্রেণিভিত্তিক পাঠদান</span>
+      <h2>আমাদের একাডেমিক প্রোগ্রাম</h2>
+      <p>নিজের শ্রেণি নির্বাচন করে বিষয়সমূহ, সময়সূচি ও মূল্যায়ন পদ্ধতি জেনে নিন</p>
     </div>
-    <div class="founder-card">
-      <div class="founder-media">
-        <!-- জয়নুল আবেদীনের ছবিটি 'photo.jpg' নামে index.html-এর পাশে রাখুন, অথবা নিচের src-এ ছবির সরাসরি URL লিংক বসান -->
-        <img
-          id="founderPhotoImg"
-          src="photo.jpg"
-          alt="মোঃ জয়নুল আবেদীন"
-          onerror="if(!this.dataset.step){this.dataset.step='1';this.src='image_16b841.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='https://placehold.co/300x300/0b2545/eab308?text=photo.jpg';}"
-        >
-      </div>
-      <div class="founder-info">
-        <span class="founder-role">প্রতিষ্ঠাতা ও পরিচালক</span>
-        <h3>মোঃ জয়নুল আবেদীন</h3>
-        <p class="founder-cred">ছাত্র, বিএসসি অনার্স, গণিত বিভাগ, গোপালগঞ্জ সরকারি কলেজ, গোপালগঞ্জ</p>
-        <blockquote class="founder-quote">
-          “পাঠ্যবইয়ের গভীর জ্ঞান অর্জনের পাশাপাশি আদব-কায়দা, শৃঙ্খলা ও নৈতিক শিক্ষায় একজন আদর্শ শিক্ষার্থী গড়ে তোলাই আমাদের মূল লক্ষ্য।”
-        </blockquote>
-        <a class="phone-chip" href="tel:01337720491">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          সরাসরি যোগাযোগ: 01337720491
-        </a>
-      </div>
+    <div class="prog-tabs" id="progTabs" role="tablist">
+      <button type="button" class="prog-tab active" data-prog="primary">১ম – ৫ম শ্রেণি</button>
+      <button type="button" class="prog-tab" data-prog="junior">৬ষ্ঠ – ৮ম শ্রেণি</button>
+      <button type="button" class="prog-tab" data-prog="ssc">৯ম – ১০ম (এসএসসি)</button>
+      <button type="button" class="prog-tab" data-prog="hsc">১১শ – ১২শ (এইচএসসি)</button>
     </div>
-    <div id="facultyGrid" class="faculty-grid">
-      <div class="faculty-card">
-        <div class="faculty-head">
-          <div class="faculty-avatar">গ</div>
-          <div><h4>গণিত ও বিজ্ঞান বিভাগ</h4><span class="faculty-role">অভিজ্ঞ বিষয়ভিত্তিক শিক্ষক</span></div>
-        </div>
-        <p class="faculty-sub">নবম–দ্বাদশ শ্রেণির উচ্চতর ও সাধারণ গণিত, পদার্থবিজ্ঞান এবং রসায়নের স্পেশাল ব্যাচ পরিচালনা।</p>
-      </div>
-      <div class="faculty-card">
-        <div class="faculty-head">
-          <div class="faculty-avatar">ই</div>
-          <div><h4>বাংলা ও ইংরেজি বিভাগ</h4><span class="faculty-role">দক্ষ বিষয়ভিত্তিক শিক্ষক</span></div>
-        </div>
-        <p class="faculty-sub">ইংরেজি গ্রামার, বাংলা দ্বিতীয় পত্র ও সৃজনশীল লেখার দক্ষতা বৃদ্ধিতে বিশেষ অনুশীলন।</p>
-      </div>
-      <div class="faculty-card">
-        <div class="faculty-head">
-          <div class="faculty-avatar">শ</div>
-          <div><h4>প্রাথমিক ও জুনিয়র বিভাগ</h4><span class="faculty-role">যত্নশীল তত্ত্বাবধায়ক</span></div>
-        </div>
-        <p class="faculty-sub">১ম থেকে ৮ম শ্রেণির সকল বিষয়ের মৌলিক ভিত্তি গঠন, হাতের লেখা ও নিয়মিত শ্রেণি মূল্যায়ন।</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Class & Program Explorer -->
-  <section class="section reveal" id="programs">
-    <div class="section-head">
-      <span class="section-tag">শ্রেণিভিত্তিক পাঠ্যক্রম</span>
-      <h2>আপনার শ্রেণি নির্বাচন করে বিস্তারিত দেখুন</h2>
-      <p>প্রতিটি শ্রেণির উপযোগী পাঠদান পদ্ধতি, বিষয়সমূহ ও ব্যাচের সময়সূচি এক নজরে</p>
-    </div>
-
-    <div class="prog-tabs" id="progTabs" role="tablist" aria-label="শ্রেণি বিভাগ">
-      <button type="button" class="prog-tab active" data-prog="primary" role="tab" aria-selected="true">১ম – ৫ম শ্রেণি</button>
-      <button type="button" class="prog-tab" data-prog="junior" role="tab" aria-selected="false">৬ষ্ঠ – ৮ম শ্রেণি</button>
-      <button type="button" class="prog-tab" data-prog="ssc" role="tab" aria-selected="false">৯ম – ১০ম (এসএসসি)</button>
-      <button type="button" class="prog-tab" data-prog="hsc" role="tab" aria-selected="false">১১শ – ১২শ (এইচএসসি)</button>
-    </div>
-
     <div class="prog-card" id="progDisplay"></div>
   </section>
 
-  <!-- Class Routine & Batch Schedule -->
-  <section class="section reveal" id="routine">
+  <!-- Class Routine -->
+  <section class="section" id="routine">
     <div class="section-head">
-      <span class="section-tag">সময়সূচি</span>
-      <h2>ব্যাচের সময়সূচি ও ক্লাস রুটিন</h2>
-      <p>সপ্তাহে ৬ দিন (শনি – বৃহস্পতি) নিয়মিত শ্রেণিভিত্তিক ব্যাচে পাঠদান করা হয়</p>
+      <span class="section-tag">সম্ভাব্য সময়সূচি</span>
+      <h2>ব্যাচ ও ক্লাস রুটিন</h2>
+      <p>সপ্তাহে ৬ দিন (শনিবার থেকে বৃহস্পতিবার) নির্ধারিত সময়ে নিয়মিত পাঠদান</p>
     </div>
     <div class="routine-wrap">
       <div class="routine-scroll">
         <table class="routine-table">
-          <thead>
-            <tr>
-              <th>শ্রেণি / বিভাগ</th>
-              <th>ব্যাচের নাম</th>
-              <th>ক্লাসের দিন</th>
-              <th>সময়</th>
-              <th>বিশেষত্ব</th>
-            </tr>
-          </thead>
+          <thead><tr><th>শ্রেণি</th><th>ব্যাচ / বিভাগ</th><th>দিন</th><th>সময়</th><th>বিশেষত্ব</th></tr></thead>
           <tbody id="routineBody">
-            <tr>
-              <td><span class="routine-cls">১ম – ৫ম শ্রেণি</span></td>
-              <td>প্রাথমিক ব্যাচ</td>
-              <td>শনি – বৃহস্পতি</td>
-              <td class="routine-time">সকাল ৭:৩০ – ৯:০০</td>
-              <td>সকল বিষয় ও হাতের লেখা অনুশীলন</td>
-            </tr>
-            <tr>
-              <td><span class="routine-cls">৬ষ্ঠ – ৮ম শ্রেণি</span></td>
-              <td>জুনিয়র ব্যাচ</td>
-              <td>শনি – বৃহস্পতি</td>
-              <td class="routine-time">বিকেল ৩:০০ – ৪:৩০</td>
-              <td>সকল বিষয় + সাপ্তাহিক ক্লাস টেস্ট</td>
-            </tr>
-            <tr>
-              <td><span class="routine-cls">৯ম – ১০ম (বিজ্ঞান)</span></td>
-              <td>বিজ্ঞান স্পেশাল ব্যাচ</td>
-              <td>শনি – বৃহস্পতি</td>
-              <td class="routine-time">সকাল ৬:৩০ – ৮:৩০</td>
-              <td>গণিত, পদার্থ, রসায়ন ও জীববিজ্ঞান</td>
-            </tr>
-            <tr>
-              <td><span class="routine-cls">৯ম – ১০ম (মানবিক)</span></td>
-              <td>মাধ্যমিক ব্যাচ</td>
-              <td>শনি – বৃহস্পতি</td>
-              <td class="routine-time">বিকেল ৪:৩০ – ৬:০০</td>
-              <td>সাধারণ গণিত, বাংলা ২য় ও মানবিক বিষয়</td>
-            </tr>
-            <tr>
-              <td><span class="routine-cls">১১শ – ১২শ শ্রেণি</span></td>
-              <td>কলেজ স্পেশাল ব্যাচ</td>
-              <td>সপ্তাহে ৬ দিন</td>
-              <td class="routine-time">আলোচনা সাপেক্ষে</td>
-              <td>বিষয়ভিত্তিক প্রস্তুতি ও মডেল টেস্ট</td>
-            </tr>
+            <tr><td><span class="routine-cls">১ম – ৫ম</span></td><td>প্রাথমিক ব্যাচ</td><td>শনি – বৃহস্পতি</td><td class="routine-time">সকাল ৭:৩০ – ৯:০০</td><td>সকল বিষয় ও হাতের লেখা</td></tr>
+            <tr><td><span class="routine-cls">৬ষ্ঠ – ৮ম</span></td><td>জুনিয়র ব্যাচ</td><td>শনি – বৃহস্পতি</td><td class="routine-time">বিকেল ৩:০০ – ৪:৩০</td><td>সকল বিষয় + সাপ্তাহিক টেস্ট</td></tr>
+            <tr><td><span class="routine-cls">৯ম – ১০ম</span></td><td>বিজ্ঞান স্পেশাল ব্যাচ</td><td>শনি – বৃহস্পতি</td><td class="routine-time">সকাল ৬:৩০ – ৮:০০</td><td>গণিত, পদার্থ, রসায়ন, জীববিজ্ঞান</td></tr>
+            <tr><td><span class="routine-cls">৯ম – ১০ম</span></td><td>মানবিক ব্যাচ</td><td>শনি – বৃহস্পতি</td><td class="routine-time">বিকেল ৪:৩০ – ৬:০০</td><td>সাধারণ গণিত, বাংলা ২য় ও মানবিক</td></tr>
+            <tr><td><span class="routine-cls">১১শ – ১২শ</span></td><td>কলেজ ব্যাচ</td><td>সপ্তাহে ৬ দিন</td><td class="routine-time">আলোচনা সাপেক্ষে</td><td>বিষয়ভিত্তিক ও কমন সাজেশন</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- Rules Section -->
-  <section class="section reveal" id="rules">
+  <!-- Founder & Faculty -->
+  <section class="section" id="teachers">
+    <div class="section-head">
+      <span class="section-tag">পরিচালনা ও শিক্ষকমণ্ডলী</span>
+      <h2>প্রতিষ্ঠাতা, পরিচালক ও শিক্ষকমণ্ডলী</h2>
+    </div>
+    <div class="founder-card">
+      <div class="founder-media">
+        <img id="founderPhotoImg" src="photo.jpg" alt="মোঃ জয়নুল আবেদীন" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='image_16b841.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='https://placehold.co/300x300/0b2545/eab308?text=photo.jpg';}">
+      </div>
+      <div class="founder-info">
+        <span class="founder-role">প্রতিষ্ঠাতা ও পরিচালক</span>
+        <h3>মোঃ জয়নুল আবেদীন</h3>
+        <p class="founder-cred">ছাত্র, বিএসসি অনার্স, গণিত বিভাগ, গোপালগঞ্জ সরকারি কলেজ, গোপালগঞ্জ</p>
+        <blockquote class="founder-quote">“পাঠ্যবইয়ের গভীর জ্ঞান অর্জনের পাশাপাশি আদব-কায়দা, শৃঙ্খলা ও নৈতিক শিক্ষায় একজন আদর্শ শিক্ষার্থী গড়ে তোলাই আমাদের মূল লক্ষ্য।”</blockquote>
+        <a class="phone-chip" href="tel:01337720491">📞 সরাসরি যোগাযোগ: 01337720491</a>
+      </div>
+    </div>
+    <div id="facultyGrid" class="faculty-grid">
+      <div class="faculty-card">
+        <div class="faculty-head"><div class="faculty-avatar">গ</div><div><h4>গণিত ও বিজ্ঞান বিভাগ</h4><span class="faculty-role">অভিজ্ঞ বিষয়ভিত্তিক শিক্ষক</span></div></div>
+        <p class="faculty-sub">নবম–দ্বাদশ শ্রেণির উচ্চতর ও সাধারণ গণিত, পদার্থবিজ্ঞান এবং রসায়নের স্পেশাল ব্যাচ পরিচালনা।</p>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-head"><div class="faculty-avatar">ই</div><div><h4>বাংলা ও ইংরেজি বিভাগ</h4><span class="faculty-role">দক্ষ বিষয়ভিত্তিক শিক্ষক</span></div></div>
+        <p class="faculty-sub">ইংরেজি গ্রামার, বাংলা দ্বিতীয় পত্র ও সৃজনশীল লেখার দক্ষতা বৃদ্ধিতে বিশেষ অনুশীলন।</p>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-head"><div class="faculty-avatar">শ</div><div><h4>প্রাথমিক ও জুনিয়র বিভাগ</h4><span class="faculty-role">যত্নশীল তত্ত্বাবধায়ক</span></div></div>
+        <p class="faculty-sub">১ম থেকে ৮ম শ্রেণির সকল বিষয়ের মৌলিক ভিত্তি গঠন, হাতের লেখা ও নিয়মিত শ্রেণি মূল্যায়ন।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Homework & Study Resources -->
+  <section class="section" id="resources">
+    <div class="section-head">
+      <span class="section-tag">পড়াশোনার রিসোর্স</span>
+      <h2>বাড়ির কাজ, সাজেশন ও স্টাডি নোট</h2>
+      <p>প্রতিদিনের বাড়ির কাজ, কমন সাজেশন এবং পরীক্ষার গুরুত্বপূর্ণ নোট এক জায়গায়</p>
+    </div>
+    <div class="res-tabs" id="resTabs">
+      <button type="button" class="res-tab active" data-rcls="all">সব শ্রেণি</button>
+      <button type="button" class="res-tab" data-rcls="১ম–৫ম">১ম–৫ম</button>
+      <button type="button" class="res-tab" data-rcls="৬ষ্ঠ–৮ম">৬ষ্ঠ–৮ম</button>
+      <button type="button" class="res-tab" data-rcls="৯ম–১০ম">৯ম–১০ম</button>
+      <button type="button" class="res-tab" data-rcls="১১শ–১২শ">১১শ–১২শ</button>
+    </div>
+    <div class="res-grid" id="resourceGrid"></div>
+  </section>
+
+  <!-- Class-wise Fee Structure -->
+  <section class="section" id="fees">
+    <div class="section-head">
+      <span class="section-tag">স্বচ্ছ ও সাশ্রয়ী বেতন</span>
+      <h2>শ্রেণিভিত্তিক বেতন ও ভর্তি ফি</h2>
+      <p>প্রতিটি শ্রেণির মাসিক বেতন ও ভর্তি ফি এক নজরে — কোনো লুকানো চার্জ নেই</p>
+    </div>
+    <div class="fee-grid" id="feeCardsGrid"></div>
+    <div class="fee-estimator">
+      <div class="est-head">
+        <h3>🧮 সম্ভাব্য মাসিক বেতন হিসাব করুন</h3>
+        <p>শ্রেণি নির্বাচন করে মাসিক বেতন ও ভাইবোন ছাড়ের ধারণা দেখুন</p>
+      </div>
+      <div class="est-controls">
+        <select id="estClassSelect" aria-label="বেতন হিসাবের জন্য শ্রেণি নির্বাচন"></select>
+        <label class="est-check"><input type="checkbox" id="estSibling"> একই পরিবারের ২য় সন্তান (১০% ছাড়)</label>
+      </div>
+      <div class="est-output">
+        <small>সম্ভাব্য মাসিক বেতন</small>
+        <b id="estMonthlyOut">৳ ৫০০</b>
+        <span id="estAdmitOut">ভর্তি ফি: ৳ ৩০০</span>
+      </div>
+    </div>
+    <p class="fee-disclaimer">✦ আর্থিক অসচ্ছল ও মেধাবী শিক্ষার্থীদের জন্য পরিচালকের বিবেচনায় বিশেষ ছাড়ের ব্যবস্থা রয়েছে।</p>
+  </section>
+
+  <!-- Rules -->
+  <section class="section" id="rules">
     <div class="section-head">
       <span class="section-tag">পাঠদান পদ্ধতি</span>
       <h2>পড়ানোর নিয়ম-কানুন</h2>
-      <p>প্রতিটি শ্রেণি ও বিভাগের শিক্ষার্থীদের জন্য সুশৃঙ্খল ও পরিকল্পিত পাঠদান ব্যবস্থা</p>
     </div>
     <ul class="card-grid">
-      <li class="rule-item">
-        <span class="rule-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-        <p>১ম থেকে ৮ম শ্রেণি পর্যন্ত সকল বিষয় পড়ানো হয়।</p>
-      </li>
-      <li class="rule-item">
-        <span class="rule-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-        <p>নবম ও দশম শ্রেণির সাধারণ গণিত ও বাংলা দ্বিতীয় পত্রসহ বিজ্ঞান ও মানবিক বিভাগের সকল বিষয় পড়ানো হয়।</p>
-      </li>
-      <li class="rule-item">
-        <span class="rule-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-        <p>একাদশ ও দ্বাদশ শ্রেণির ছাত্র-ছাত্রীরাও ভর্তি হতে পারবে। বিষয় জানতে যোগাযোগ করুন।</p>
-      </li>
-      <li class="rule-item">
-        <span class="rule-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-        <p>বিজ্ঞান বিভাগের ছাত্র-ছাত্রীদের স্পেশাল ব্যাচে পড়ানো হয়।</p>
-      </li>
-      <li class="rule-item">
-        <span class="rule-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-        <p>সকল পরীক্ষার জন্য প্রতিটি বিষয়ের সর্বাধিক কমন সাজেশন প্রণয়ন করে পড়ানো হয়।</p>
-      </li>
+      <li class="rule-item"><span class="rule-badge">✓</span><p>১ম থেকে ৮ম শ্রেণি পর্যন্ত সকল বিষয় পড়ানো হয়।</p></li>
+      <li class="rule-item"><span class="rule-badge">✓</span><p>নবম ও দশম শ্রেণির সাধারণ গণিত ও বাংলা দ্বিতীয় পত্রসহ বিজ্ঞান ও মানবিক বিভাগের সকল বিষয় পড়ানো হয়।</p></li>
+      <li class="rule-item"><span class="rule-badge">✓</span><p>একাদশ ও দ্বাদশ শ্রেণির ছাত্র-ছাত্রীরাও ভর্তি হতে পারবে। বিষয় জানতে যোগাযোগ করুন।</p></li>
+      <li class="rule-item"><span class="rule-badge">✓</span><p>বিজ্ঞান বিভাগের ছাত্র-ছাত্রীদের স্পেশাল ব্যাচে পড়ানো হয়।</p></li>
+      <li class="rule-item"><span class="rule-badge">✓</span><p>সকল পরীক্ষার জন্য প্রতিটি বিষয়ের সর্বাধিক কমন সাজেশন প্রণয়ন করে পড়ানো হয়।</p></li>
     </ul>
   </section>
 
-  <!-- Features Section -->
-  <section class="section reveal" id="features">
+  <!-- Features -->
+  <section class="section" id="features">
     <div class="section-head">
       <span class="section-tag">কেন অগ্রগতি কোচিং?</span>
       <h2>আমাদের বৈশিষ্ট্য</h2>
-      <p>মেধা বিকাশের পাশাপাশি নৈতিকতা ও শৃঙ্খলা গঠনে আমাদের অঙ্গীকার</p>
     </div>
     <ol class="card-grid">
       <li class="feature-item"><span class="feature-num">০১</span><p>প্রতিটি বিষয় অভিজ্ঞ শিক্ষক দ্বারা পড়ানো হয়।</p></li>
@@ -1951,118 +802,115 @@ footer{
     </ol>
   </section>
 
-  <!-- Top Achievers Section -->
-  <section class="section reveal" id="achievers">
+  <!-- Achievers -->
+  <section class="section" id="achievers">
     <div class="section-head">
       <span class="section-tag">গর্বিত অর্জন</span>
       <h2>কৃতি শিক্ষার্থী ও সাফল্য</h2>
-      <p>নিয়মিত অধ্যবসায় ও অধ্যায়ভিত্তিক মূল্যায়নে আমাদের শিক্ষার্থীদের ধারাবাহিক সাফল্য</p>
     </div>
     <div id="achieverGrid" class="achiever-grid">
-      <div class="achiever-card">
-        <div class="achiever-top"><span class="achiever-badge">GPA 5.00 (A+)</span><span class="achiever-year">এসএসসি</span></div>
-        <h4>বিজ্ঞান বিভাগ — মেধাতালিকা</h4>
-        <p class="achiever-exam">স্পেশাল ব্যাচের শিক্ষার্থীদের গণিত ও বিজ্ঞান বিষয়ে সর্বোচ্চ সাফল্য।</p>
-      </div>
-      <div class="achiever-card">
-        <div class="achiever-top"><span class="achiever-badge">শতভাগ উত্তীর্ণ</span><span class="achiever-year">বার্ষিক ও বোর্ড</span></div>
-        <h4>১ম – ১০ম শ্রেণির ধারাবাহিক অর্জন</h4>
-        <p class="achiever-exam">সাপ্তাহিক অধ্যায়ভিত্তিক পরীক্ষা ও কমন সাজেশনের মাধ্যমে নিশ্চিত ভালো ফলাফল।</p>
-      </div>
-      <div class="achiever-card">
-        <div class="achiever-top"><span class="achiever-badge">আদর্শ শিক্ষার্থী</span><span class="achiever-year">নৈতিকতা ও শৃঙ্খলা</span></div>
-        <h4>শিক্ষা ও শৃঙ্খলার সমন্বয়</h4>
-        <p class="achiever-exam">পাঠ্যবইয়ের পাশাপাশি সাধারণ জ্ঞান, নিয়মানুবর্তিতা ও আদর্শ চরিত্র গঠন।</p>
-      </div>
+      <div class="achiever-card"><div class="achiever-top"><span class="achiever-badge">GPA 5.00 (A+)</span><span class="achiever-year">এসএসসি</span></div><h4>বিজ্ঞান বিভাগ — মেধাতালিকা</h4><p class="achiever-exam">স্পেশাল ব্যাচের শিক্ষার্থীদের গণিত ও বিজ্ঞান বিষয়ে সর্বোচ্চ সাফল্য।</p></div>
+      <div class="achiever-card"><div class="achiever-top"><span class="achiever-badge">শতভাগ উত্তীর্ণ</span><span class="achiever-year">বার্ষিক ও বোর্ড</span></div><h4>১ম – ১০ম শ্রেণির ধারাবাহিক অর্জন</h4><p class="achiever-exam">সাপ্তাহিক অধ্যায়ভিত্তিক পরীক্ষা ও কমন সাজেশনের মাধ্যমে নিশ্চিত ভালো ফলাফল।</p></div>
+      <div class="achiever-card"><div class="achiever-top"><span class="achiever-badge">আদর্শ শিক্ষার্থী</span><span class="achiever-year">নৈতিকতা ও শৃঙ্খলা</span></div><h4>শিক্ষা ও শৃঙ্খলার সমন্বয়</h4><p class="achiever-exam">পাঠ্যবইয়ের পাশাপাশি সাধারণ জ্ঞান, নিয়মানুবর্তিতা ও আদর্শ চরিত্র গঠন।</p></div>
     </div>
   </section>
 
-  <!-- 3-Step Admission Roadmap -->
-  <section class="section reveal" id="roadmap">
+  <!-- 3-Step Admission Guide -->
+  <section class="section">
     <div class="section-head">
-      <span class="section-tag">ভর্তি নির্দেশিকা</span>
-      <h2>৩টি সহজ ধাপে ভর্তি প্রক্রিয়া</h2>
-      <p>কোনো ঝামেলা ছাড়াই দ্রুত আপনার সন্তানের সঠিক ব্যাচে ভর্তি নিশ্চিত করুন</p>
+      <span class="section-tag">সহজ প্রক্রিয়া</span>
+      <h2>৩টি সহজ ধাপে ভর্তি</h2>
     </div>
     <div class="steps-grid">
-      <div class="step-card">
-        <span class="step-num">০১</span>
-        <h3>অনলাইন আবেদন বা কল</h3>
-        <p>নিচের ফরমটি পূরণ করে বিনামূল্যে আবেদন পাঠান অথবা সরাসরি 01337720491 নম্বরে কল করুন।</p>
-      </div>
-      <div class="step-card">
-        <span class="step-num">০২</span>
-        <h3>শ্রেণি ও ব্যাচ নির্ধারণ</h3>
-        <p>শিক্ষার্থীর শ্রেণি, বিভাগ ও সুবিধাজনক সময় অনুযায়ী উপযুক্ত ব্যাচ ও রুটিন ঠিক করে দেওয়া হয়।</p>
-      </div>
-      <div class="step-card">
-        <span class="step-num">০৩</span>
-        <h3>নিয়মিত পাঠদান ও মূল্যায়ন</h3>
-        <p>সপ্তাহে ৬ দিন নিয়মিত ক্লাস, অধ্যায়ভিত্তিক পরীক্ষা এবং অভিভাবক আপডেটের মাধ্যমে অগ্রগতি নিশ্চিত করা হয়।</p>
-      </div>
+      <div class="step-card"><span class="step-num">০১</span><h3>অনলাইনে আবেদন</h3><p>নিচের ভর্তি ফরমে শিক্ষার্থীর নাম, শ্রেণি ও অভিভাবকের মোবাইল নম্বর দিয়ে সাবমিট করুন।</p></div>
+      <div class="step-card"><span class="step-num">০২</span><h3>কথা বলে ব্যাচ নির্ধারণ</h3><p>আমাদের পক্ষ থেকে কল করে উপযুক্ত ব্যাচ, সময়সূচি ও পাঠ্যবিষয় নিশ্চিত করা হবে।</p></div>
+      <div class="step-card"><span class="step-num">০৩</span><h3>ক্লাস ও মূল্যায়ন শুরু</h3><p>নির্ধারিত দিনে ক্লাসে যোগদান, অধ্যায়ভিত্তিক পরীক্ষা এবং অভিভাবক আপডেট শুরু হবে।</p></div>
     </div>
   </section>
 
-  <!-- Parent & Student Testimonials -->
-  <section class="section reveal" id="reviews">
+  <!-- Parent Reviews -->
+  <section class="section">
     <div class="section-head">
-      <span class="section-tag">আস্থা ও ভালোবাসা</span>
+      <span class="section-tag">অভিভাবকদের আস্থা</span>
       <h2>অভিভাবক ও শিক্ষার্থীদের মতামত</h2>
-      <p>আমাদের নিয়মিত পাঠদান, শৃঙ্খলা ও যত্নশীল তত্ত্বাবধান নিয়ে সবার অভিজ্ঞতা</p>
     </div>
     <div class="reviews-grid" id="reviewsGrid">
       <div class="review-card">
-        <div>
-          <div class="review-stars" aria-label="৫ স্টার রেটিং">★★★★★</div>
-          <p class="review-text">“এখানে প্রতি সপ্তাহে অধ্যায়ভিত্তিক পরীক্ষা নেওয়া হয় এবং অনুপস্থিত থাকলে সাথে সাথেই অভিভাবককে জানানো হয়। এতে ছেলের পড়াশোনায় অনেক শৃঙ্খলা এসেছে।”</p>
-        </div>
-        <div class="review-meta">
-          <div class="review-avatar">অ</div>
-          <div><b>অভিভাবক (দশম শ্রেণি)</b><small>খাশিয়াল, কালিয়া</small></div>
-        </div>
+        <div><div class="review-stars">★★★★★</div><p class="review-text">“সপ্তাহে ৬ দিন নিয়মিত ক্লাস আর প্রতি সপ্তাহে পরীক্ষা নেওয়ার কারণে আমার ছেলের গণিতের ভয় একদম কেটে গেছে।”</p></div>
+        <div class="review-meta"><div class="review-avatar">আ</div><div><b>আব্দুর রহমান</b><small>অভিভাবক, দশম শ্রেণি</small></div></div>
       </div>
       <div class="review-card">
-        <div>
-          <div class="review-stars" aria-label="৫ স্টার রেটিং">★★★★★</div>
-          <p class="review-text">“গণিত ও বিজ্ঞান বিভাগে আমার আগে অনেক ভয় ছিল। স্পেশাল ব্যাচে জয়নুল স্যারের সহজ ব্যাখ্যা আর কমন সাজেশনের কারণে এখন পরীক্ষায় দারুণ নম্বর পাচ্ছি।”</p>
-        </div>
-        <div class="review-meta">
-          <div class="review-avatar">শ</div>
-          <div><b>বিজ্ঞান বিভাগের শিক্ষার্থী</b><small>এসএসসি পরীক্ষার্থী</small></div>
-        </div>
+        <div><div class="review-stars">★★★★★</div><p class="review-text">“কোচিংয়ের পরিবেশ খুব নিরাপদ ও শৃঙ্খলাবদ্ধ। পড়াশোনার পাশাপাশি আদব-কায়দা ও নৈতিকতার প্রতি বিশেষ যত্ন নেওয়া হয়।”</p></div>
+        <div class="review-meta"><div class="review-avatar">স</div><div><b>সালমা বেগম</b><small>অভিভাবক, অষ্টম শ্রেণি</small></div></div>
       </div>
       <div class="review-card">
-        <div>
-          <div class="review-stars" aria-label="৫ স্টার রেটিং">★★★★★</div>
-          <p class="review-text">“পাঠ্যবইয়ের পাশাপাশি আদব-কায়দা, সময়ানুবর্তিতা ও নৈতিক শিক্ষার ওপর জোর দেওয়া হয়—যা একজন অভিভাবক হিসেবে আমাকে সবচেয়ে বেশি আশ্বস্ত করেছে।”</p>
+        <div><div class="review-stars">★★★★★</div><p class="review-text">“বিজ্ঞান স্পেশাল ব্যাচের অধ্যায়ভিত্তিক সাজেশন ও মডেল টেস্ট আমাকে বোর্ড পরীক্ষায় দারুণ আত্মবিশ্বাস দিয়েছে।”</p></div>
+        <div class="review-meta"><div class="review-avatar">ত</div><div><b>তানভীর আহমেদ</b><small>শিক্ষার্থী, এসএসসি ব্যাচ</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Hub: Daily Mini Quiz & Pomodoro Timer -->
+  <section class="section" id="student-hub">
+    <div class="section-head">
+      <span class="section-tag">ইন্টারেক্টিভ লার্নিং জোন</span>
+      <h2>দৈনিক মেধা যাচাই ও স্টাডি ফোকাস টাইমার</h2>
+      <p>নিজের প্রস্তুতি যাচাই করো এবং মনোযোগ ধরে রেখে পড়াশোনা করার জন্য ফোকাস টাইমার ব্যবহার করো</p>
+    </div>
+    <div class="hub-grid">
+      <div class="quiz-card">
+        <div class="quiz-top">
+          <h3 style="margin:0;color:var(--navy);font-size:19.5px">🧠 দৈনিক মেধা যাচাই কুইজ</h3>
+          <span class="routine-cls" id="quizMetaPill">প্রশ্ন ১/৬</span>
         </div>
-        <div class="review-meta">
-          <div class="review-avatar">ম</div>
-          <div><b>অভিভাবক (৭ম শ্রেণি)</b><small>উত্তর পাড়া, খাশিয়াল</small></div>
+        <div class="quiz-prog-track"><div class="quiz-prog-fill" id="quizProgFill" style="width:17%"></div></div>
+        <div id="quizBody"></div>
+      </div>
+
+      <div class="pomo-card">
+        <div>
+          <h3 style="margin:0 0 8px;font-size:19.5px;color:#fff">⏱️ স্টাডি ফোকাস টাইমার</h3>
+          <div class="pomo-modes" id="pomoModes">
+            <button type="button" class="pomo-mode active" data-mins="25" data-label="পড়ার সময়">পড়া (২৫মি)</button>
+            <button type="button" class="pomo-mode" data-mins="5" data-label="ছোট বিরতি">বিরতি (৫মি)</button>
+            <button type="button" class="pomo-mode" data-mins="45" data-label="মডেল টেস্ট">টেস্ট (৪৫মি)</button>
+          </div>
+        </div>
+        <div class="pomo-ring-wrap">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+            <circle id="pomoArc" cx="80" cy="80" r="70" fill="none" stroke="#eab308" stroke-width="10" stroke-linecap="round" stroke-dasharray="439.82" stroke-dashoffset="0"/>
+          </svg>
+          <div class="pomo-time">
+            <span id="pomoClock">২৫:০০</span>
+            <small id="pomoLabel">পড়ার সময়</small>
+          </div>
+        </div>
+        <div>
+          <div class="pomo-btns">
+            <button type="button" class="btn btn-primary" id="pomoStartBtn" style="padding:9px 20px">▶ শুরু করুন</button>
+            <button type="button" class="btn btn-outline-light" id="pomoResetBtn" style="padding:9px 16px">↺ রিসেট</button>
+          </div>
+          <p id="pomoStats" style="margin:11px 0 0;font-size:13px;color:rgba(255,255,255,.82)">আজ সম্পন্ন সেশন: ০টি • মনোযোগ ধরে রেখে পড়ো!</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Tools: GPA Calculator & Admission Form -->
-  <section class="section reveal">
+  <!-- GPA Calculator & Admission Application -->
+  <section class="section">
     <div class="tools-grid">
-      <!-- GPA Calculator (2 Modes: Quick + SSC/HSC 4th Subject) -->
       <div class="panel panel-gpa" id="gpa">
         <div class="panel-head">
-          <h2>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16.01" y2="18"/></svg>
-            স্মার্ট জিপিএ হিসাব
-          </h2>
+          <h2>🧮 স্মার্ট জিপিএ হিসাব</h2>
           <p>সাধারণ দ্রুত হিসাব অথবা ৪র্থ বিষয়সহ SSC/HSC বোর্ড নিয়মে জিপিএ বের করুন।</p>
         </div>
 
-        <div class="gpa-mode-tabs" id="gpaModeTabs" role="tablist">
+        <div class="gpa-mode-tabs" id="gpaModeTabs">
           <button type="button" class="gpa-mode-btn active" data-mode="quick">দ্রুত হিসাব (কমা দিয়ে)</button>
           <button type="button" class="gpa-mode-btn" data-mode="board">বোর্ড মোড (৪র্থ বিষয়সহ)</button>
         </div>
 
-        <!-- Mode 1: Quick Comma Input -->
         <form id="g" class="form-stack" novalidate>
           <div class="field">
             <label for="marks">প্রাপ্ত নম্বরসমূহ (চতুর্থ বিষয় ছাড়া)</label>
@@ -2077,7 +925,6 @@ footer{
           <output id="res" class="gpa-output" aria-live="polite"></output>
         </form>
 
-        <!-- Mode 2: SSC/HSC Subject-by-Subject + 4th Subject Bonus -->
         <form id="gBoard" class="form-stack" hidden novalidate>
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -2086,7 +933,7 @@ footer{
             </div>
             <div id="subRows" class="sub-rows"></div>
             <div class="fourth-box field">
-              <label for="fourthMark">চতুর্থ / ঐচ্ছিক বিষয়ের নম্বর (ঐচ্ছিক — ২.০০ এর বেশি পয়েন্ট বোনাস হিসেবে যোগ হবে)</label>
+              <label for="fourthMark">চতুর্থ / ঐচ্ছিক বিষয়ের নম্বর (২.০০ এর বেশি পয়েন্ট বোনাস হিসেবে যোগ হবে)</label>
               <input id="fourthMark" type="text" inputmode="decimal" placeholder="যেমন: 82 (না থাকলে ফাঁকা রাখুন)">
             </div>
           </div>
@@ -2097,31 +944,19 @@ footer{
           <output id="resBoard" class="gpa-output" aria-live="polite"></output>
         </form>
 
-        <div class="grade-legend" aria-label="গ্রেডিং স্কেল">
-          <span>৮০+ = A+ (5.0)</span>
-          <span>৭০–৭৯ = A (4.0)</span>
-          <span>৬০–৬৯ = A- (3.5)</span>
-          <span>৫০–৫৯ = B (3.0)</span>
-          <span>৪০–৪৯ = C (2.0)</span>
-          <span>৩৩–৩৯ = D (1.0)</span>
-          <span>০–৩২ = F (0.0)</span>
+        <div class="grade-legend">
+          <span>৮০+ = A+ (5.0)</span><span>৭০–৭৯ = A (4.0)</span><span>৬০–৬৯ = A- (3.5)</span>
+          <span>৫০–৫৯ = B (3.0)</span><span>৪০–৪৯ = C (2.0)</span><span>৩৩–৩৯ = D (1.0)</span><span>০–৩২ = F</span>
         </div>
       </div>
 
-      <!-- Admission Application -->
       <div class="panel panel-admit" id="admit">
         <div class="panel-head">
-          <h2>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-            ভর্তির আবেদন
-          </h2>
+          <h2>📝 ভর্তির আবেদন</h2>
           <p>নিচের ফরমটি পূরণ করে সাবমিট করুন — আমাদের পক্ষ থেকে দ্রুত যোগাযোগ করা হবে।</p>
         </div>
         <form id="f" class="form-stack" novalidate>
-          <div class="field">
-            <label for="n">শিক্ষার্থীর নাম</label>
-            <input id="n" maxlength="80" placeholder="শিক্ষার্থীর পূর্ণ নাম লিখুন" required>
-          </div>
+          <div class="field"><label for="n">শিক্ষার্থীর নাম</label><input id="n" maxlength="80" placeholder="শিক্ষার্থীর পূর্ণ নাম লিখুন" required></div>
           <div class="field">
             <label for="c">শ্রেণি নির্বাচন করুন</label>
             <select id="c">
@@ -2135,10 +970,7 @@ footer{
             <input id="m" type="tel" placeholder="01XXXXXXXXX" required>
             <span class="field-hint">বাংলা বা ইংরেজি সংখ্যায় ১১ সংখ্যার মোবাইল নম্বর দিন।</span>
           </div>
-          <div class="admit-note">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>অনলাইন আবেদন সম্পূর্ণ বিনামূল্যে। তথ্য জমা দেওয়ার পর সরাসরি কল করা হবে।</span>
-          </div>
+          <div class="admit-note">🛡️ অনলাইন আবেদন সম্পূর্ণ বিনামূল্যে। তথ্য জমা দেওয়ার পর সরাসরি কল করা হবে।</div>
           <button type="submit" id="submitBtn" class="btn btn-primary">আবেদন সাবমিট করুন</button>
           <output id="o" class="form-status" aria-live="polite"></output>
         </form>
@@ -2146,21 +978,20 @@ footer{
     </div>
   </section>
 
-  <!-- Parent FAQ Accordion -->
-  <section class="section reveal" id="faq">
+  <!-- FAQ -->
+  <section class="section" id="faq">
     <div class="section-head">
       <span class="section-tag">অভিভাবকদের সাধারণ জিজ্ঞাসা</span>
       <h2>সচরাচর জিজ্ঞাসিত প্রশ্নোত্তর</h2>
-      <p>ভর্তি, পাঠদান, পরীক্ষা ও নিরাপত্তা নিয়ে আপনার যেকোনো প্রশ্নের দ্রুত উত্তর</p>
     </div>
     <div class="faq-list" id="faqList">
       <div class="faq-item open">
         <button type="button" class="faq-q">নতুন ব্যাচে কীভাবে ভর্তি হওয়া যাবে?<span class="faq-icon">+</span></button>
-        <div class="faq-a">এই ওয়েবসাইটের “ভর্তির আবেদন” ফরমটি পূরণ করে বিনামূল্যে অনলাইন আবেদন করতে পারেন। আবেদন পাওয়ার পর আমাদের পক্ষ থেকে অভিভাবকের নম্বরে কল করে ব্যাচের সময় ও ভর্তি প্রক্রিয়া নিশ্চিত করা হবে। এছাড়া সরাসরি কোচিং অফিসে এসেও ভর্তি হওয়া যাবে।</div>
+        <div class="faq-a">এই ওয়েবসাইটের “ভর্তির আবেদন” ফরমটি পূরণ করে বিনামূল্যে অনলাইন আবেদন করতে পারেন। আবেদন পাওয়ার পর আমাদের পক্ষ থেকে কল করে ব্যাচের সময় ও ভর্তি প্রক্রিয়া নিশ্চিত করা হবে।</div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q">সপ্তাহে কয়দিন ক্লাস হয় এবং কোন দিন ছুটি থাকে?<span class="faq-icon">+</span></button>
-        <div class="faq-a">শনিবার থেকে বৃহস্পতিবার পর্যন্ত সপ্তাহে নিয়মিত ৬ দিন পাঠদান করা হয়। শুক্রবার সাপ্তাহিক ছুটি থাকে (তবে বিশেষ মডেল টেস্ট বা পরীক্ষার আগে প্রয়োজনে অতিরিক্ত ক্লাস নেওয়া হয়)।</div>
+        <div class="faq-a">শনিবার থেকে বৃহস্পতিবার পর্যন্ত সপ্তাহে নিয়মিত ৬ দিন পাঠদান করা হয়। শুক্রবার সাপ্তাহিক ছুটি থাকে।</div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q">বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য কি আলাদা ব্যবস্থা আছে?<span class="faq-icon">+</span></button>
@@ -2168,39 +999,31 @@ footer{
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q">সন্তানের অনুপস্থিতি বা পরীক্ষার ফলাফল অভিভাবক কীভাবে জানবেন?<span class="faq-icon">+</span></button>
-        <div class="faq-a">আমাদের ডিজিটাল ম্যানেজমেন্ট সিস্টেমের মাধ্যমে প্রতিদিন হাজিরা ও অধ্যায়ভিত্তিক পরীক্ষার নম্বর সংরক্ষণ করা হয়। কোনো শিক্ষার্থী অনুপস্থিত থাকলে অথবা পরীক্ষার ফলাফল প্রকাশ হলে সরাসরি ফোন, হোয়াটসঅ্যাপ বা এসএমএস-এর মাধ্যমে অভিভাবককে জানানো হয়।</div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q">একাদশ ও দ্বাদশ শ্রেণির কোন কোন বিষয় পড়ানো হয়?<span class="faq-icon">+</span></button>
-        <div class="faq-a">একাদশ ও দ্বাদশ শ্রেণির বিষয়ভিত্তিক ব্যাচ ও সময়সূচি শিক্ষার্থীদের চাহিদা অনুযায়ী নির্ধারণ করা হয়। বিস্তারিত জানতে সরাসরি 01337720491 নম্বরে যোগাযোগ করার অনুরোধ রইল।</div>
+        <div class="faq-a">আমাদের ডিজিটাল সিস্টেমে প্রতিদিন হাজিরা ও অধ্যায়ভিত্তিক পরীক্ষার নম্বর সংরক্ষণ করা হয় এবং ফোন বা হোয়াটসঅ্যাপে অভিভাবককে জানানো হয়।</div>
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section class="section reveal" id="contact">
+  <!-- Contact & Map -->
+  <section class="section" id="contact">
     <div class="section-head">
       <span class="section-tag">সরাসরি কথা বলুন</span>
       <h2>যোগাযোগ</h2>
     </div>
     <div class="contact-grid">
       <div class="contact-card">
-        <div class="contact-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
+        <div class="contact-icon">📍</div>
         <div>
           <h3>কোচিং সেন্টারের ঠিকানা</h3>
           <p>খাশিয়াল (উত্তর পাড়া) খেয়াঘাট, খাশিয়াল, কালিয়া, নড়াইল</p>
           <div class="phone-list">
             <button type="button" class="phone-chip" id="copyAddrBtn" style="border-style:dashed;cursor:pointer">📋 ঠিকানা কপি করুন</button>
+            <button type="button" class="phone-chip" id="shareSiteBtn" style="cursor:pointer">🔗 সাইট শেয়ার করুন</button>
           </div>
         </div>
       </div>
-
       <div class="contact-card">
-        <div class="contact-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        </div>
+        <div class="contact-icon">📞</div>
         <div>
           <h3>ফোন ও হোয়াটসঅ্যাপ</h3>
           <div class="phone-list">
@@ -2211,22 +1034,12 @@ footer{
         </div>
       </div>
     </div>
-
-    <!-- Google Map Location -->
     <div class="map-card">
       <div class="map-head">
         <h3>গুগল ম্যাপে আমাদের অবস্থান</h3>
-        <a class="phone-chip" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Khashial+Kheyaghat+Kalia+Narail+Bangladesh">
-          গুগল ম্যাপে দিকনির্দেশনা দেখুন ↗
-        </a>
+        <a class="phone-chip" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Khashial+Kheyaghat+Kalia+Narail+Bangladesh">গুগল ম্যাপে দেখুন ↗</a>
       </div>
-      <iframe
-        class="map-frame"
-        title="অগ্রগতি কোচিং সেন্টার — খাশিয়াল, কালিয়া, নড়াইল"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q=Khashial,Kalia,Narail,Bangladesh&t=&z=14&ie=UTF8&iwloc=&output=embed">
-      </iframe>
+      <iframe class="map-frame" title="অগ্রগতি কোচিং সেন্টার — খাশিয়াল, কালিয়া, নড়াইল" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Khashial,Kalia,Narail,Bangladesh&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
     </div>
   </section>
 </main>
@@ -2234,30 +1047,21 @@ footer{
 <footer>
   <div class="footer-grid">
     <div>
-      <div class="footer-brand">
-        <svg width="36" height="36" viewBox="0 0 120 120" aria-hidden="true">
-          <circle cx="60" cy="60" r="57" fill="#0b2545" stroke="#eab308" stroke-width="6"/>
-          <path fill="#eab308" d="M30 66h14V53h16V40h16V27h14v39z"/>
-          <path fill="#fff" d="M22 72q22-7 36 5v20q-14-11-36-6zM98 72q-22-7-36 5v20q14-11 36-6z"/>
-        </svg>
-        অগ্রগতি কোচিং সেন্টার
-      </div>
+      <div class="footer-brand">অগ্রগতি কোচিং সেন্টার</div>
       <p class="footer-desc">১ম থেকে ১২শ শ্রেণি পর্যন্ত নিয়মিত পাঠদান, অধ্যায়ভিত্তিক পরীক্ষা এবং নৈতিক ও আদর্শ শিক্ষার্থী তৈরির বিশ্বস্ত প্রতিষ্ঠান।</p>
     </div>
-
     <div class="footer-col">
       <h4>দ্রুত লিংক</h4>
       <ul>
         <li><a href="#notices">নোটিশ বোর্ড</a></li>
         <li><a href="#routine">ক্লাস রুটিন</a></li>
-        <li><a href="#rules">পড়ানোর নিয়ম-কানুন</a></li>
-        <li><a href="#achievers">কৃতি শিক্ষার্থী</a></li>
+        <li><a href="#resources">বাড়ির কাজ ও সাজেশন</a></li>
+        <li><a href="#fees">শ্রেণিভিত্তিক বেতন</a></li>
+        <li><a href="#student-hub">কুইজ ও ফোকাস টাইমার</a></li>
         <li><a href="#gpa">জিপিএ হিসাব</a></li>
-        <li><a href="#admit">অনলাইন ভর্তি আবেদন</a></li>
         <li><a href="admin.html">অ্যাডমিন প্যানেল</a></li>
       </ul>
     </div>
-
     <div class="footer-col">
       <h4>যোগাযোগ ও ঠিকানা</h4>
       <ul>
@@ -2273,26 +1077,21 @@ footer{
   </div>
 </footer>
 
-<button type="button" class="to-top" id="toTop" aria-label="উপরে যান">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
-</button>
+<button type="button" class="to-top" id="toTop" aria-label="উপরে যান">↑</button>
 
-<!-- Floating Quick Contact Dock -->
 <div class="quick-dock" aria-label="দ্রুত যোগাযোগ">
-  <a class="dock-btn dock-wa" target="_blank" rel="noopener noreferrer" aria-label="হোয়াটসঅ্যাপে মেসেজ করুন" href="https://wa.me/8801337720491?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%85%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%97%E0%A6%A4%E0%A6%BF%20%E0%A6%95%E0%A7%8B%E0%A6%9A%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    <span>হোয়াটসঅ্যাপ</span>
-  </a>
-  <a class="dock-btn dock-call" href="tel:01337720491" aria-label="সরাসরি কল করুন">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    <span>কল করুন</span>
-  </a>
+  <a class="dock-btn dock-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/8801337720491?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%85%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%97%E0%A6%A4%E0%A6%BF%20%E0%A6%95%E0%A7%8B%E0%A6%9A%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4">💬 <span>হোয়াটসঅ্যাপ</span></a>
+  <a class="dock-btn dock-call" href="tel:01337720491">📞 <span>কল করুন</span></a>
 </div>
 
 <div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
 
 <script>
-// Toast helper & safe clipboard copy
+const enToBn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const bnToEn = s => String(s ?? '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+const escHtml = s => String(s ?? '').replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
+const safePublicUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+
 let siteToastTimer = null;
 function showSiteToast(msg) {
   const el = document.getElementById('siteToast');
@@ -2309,12 +1108,8 @@ function copyTextSafe(text) {
   ta.style.opacity = '0';
   document.body.appendChild(ta);
   ta.select();
-  try {
-    document.execCommand('copy');
-    showSiteToast('ক্লিপবোর্ডে কপি করা হয়েছে!');
-  } catch (_) {
-    showSiteToast('কপি করা যায়নি');
-  }
+  try { document.execCommand('copy'); showSiteToast('ক্লিপবোর্ডে কপি করা হয়েছে!'); }
+  catch (_) { showSiteToast('কপি করা যায়নি'); }
   document.body.removeChild(ta);
 }
 
@@ -2322,86 +1117,87 @@ document.getElementById('copyAddrBtn').addEventListener('click', () => {
   copyTextSafe('অগ্রগতি কোচিং সেন্টার, খাশিয়াল (উত্তর পাড়া) খেয়াঘাট, খাশিয়াল, কালিয়া, নড়াইল। মোবাইল: 01337720491');
 });
 
-// Live Bangladesh Coaching Open/Closed Status (Sat-Thu, 6:30 AM - 6:30 PM Asia/Dhaka)
-(function updateLiveStatus() {
+document.getElementById('shareSiteBtn').addEventListener('click', async () => {
+  const url = window.location.href;
+  const shareText = `অগ্রগতি কোচিং সেন্টার (১ম – ১২শ শ্রেণি) — খাশিয়াল, কালিয়া, নড়াইল।\nভর্তি ও বিস্তারিত দেখুন: ${url}`;
+  if (navigator.share) {
+    try { await navigator.share({ title: 'অগ্রগতি কোচিং সেন্টার', text: shareText, url }); return; } catch (_) {}
+  }
+  copyTextSafe(shareText);
+});
+
+// Live Open/Closed Status (Bangladesh Time)
+(function updateOpenStatus() {
+  const pill = document.getElementById('liveOpenStatus');
+  if (!pill) return;
   try {
-    const now = new Date();
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'Asia/Dhaka',
-      weekday: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    }).formatToParts(now);
-    const wd = parts.find(p => p.type === 'weekday')?.value || '';
-    const hr = Number(parts.find(p => p.type === 'hour')?.value || 0);
-    const mn = Number(parts.find(p => p.type === 'minute')?.value || 0);
-    const mins = hr * 60 + mn;
-    const isFriday = wd === 'Fri';
-    const isOpen = !isFriday && mins >= 390 && mins <= 1110; // 6:30 - 18:30
-    const pill = document.getElementById('liveOpenStatus');
-    if (pill) {
-      pill.classList.toggle('closed', !isOpen);
-      pill.innerHTML = isOpen
-        ? '<span class="status-dot"></span> এখন খোলা আছে (সকাল ৬:৩০ – সন্ধ্যা ৬:৩০)'
-        : isFriday
-          ? '<span class="status-dot"></span> আজ সাপ্তাহিক ছুটি • শনিবার সকাল ৬:৩০-এ খুলবে'
-          : '<span class="status-dot"></span> এখন বন্ধ • আগামীকাল সকাল ৬:৩০-এ খুলবে';
-    }
+    const bd = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
+    const day = bd.getDay(); // 5 = Friday
+    const mins = bd.getHours() * 60 + bd.getMinutes();
+    const isOpen = day !== 5 && mins >= 390 && mins <= 1110; // 6:30 AM - 6:30 PM
+    pill.classList.toggle('closed', !isOpen);
+    pill.innerHTML = isOpen
+      ? '<span class="status-dot"></span> এখন খোলা আছে (সকাল ৬:৩০ – সন্ধ্যা ৬:৩০)'
+      : (day === 5 ? '<span class="status-dot"></span> আজ শুক্রবার (সাপ্তাহিক ছুটি)' : '<span class="status-dot"></span> এখন বন্ধ • খোলে সকাল ৬:৩০টায়');
   } catch (_) {}
 })();
 
-// Interactive Class & Program Explorer
-const PROGRAMS = {
-  primary: {
-    badge: 'প্রাথমিক ভিত্তি গঠন',
-    title: '১ম থেকে ৫ম শ্রেণি — প্রাথমিক ব্যাচ',
-    desc: 'শিশুদের পাঠ্যবইয়ের প্রতি আগ্রহ তৈরি, সুন্দর হাতের লেখা এবং বাংলা, ইংরেজি ও গণিতের মজবুত ভিত্তি গড়ে তোলা হয়।',
-    subjects: ['বাংলা', 'ইংরেজি', 'গণিত', 'বিজ্ঞান ও সমাজ', 'ধর্ম ও নৈতিক শিক্ষা', 'হাতের লেখা ও সাধারণ জ্ঞান'],
-    days: 'শনিবার – বৃহস্পতিবার (৬ দিন)',
-    time: 'সকাল ৭:৩০ – ৯:০০',
-    exam: 'প্রতি সপ্তাহে শ্রেণি মূল্যায়ন',
-    defaultCls: '৫ম'
-  },
-  junior: {
-    badge: 'মাধ্যমিক প্রস্তুতির ভিত্তি',
-    title: '৬ষ্ঠ থেকে ৮ম শ্রেণি — জুনিয়র ব্যাচ',
-    desc: 'গণিত ও ইংরেজি গ্রামারের দুর্বলতা দূর করে প্রতিটি বিষয়ের অধ্যায়ভিত্তিক প্রস্তুতি ও নিয়মিত ক্লাস টেস্ট নেওয়া হয়।',
-    subjects: ['বাংলা ১ম ও ২য়', 'ইংরেজি গ্রামার', 'গণিত', 'বিজ্ঞান', 'আইসিটি', 'সাধারণ জ্ঞান ও শৃঙ্খলা'],
-    days: 'শনিবার – বৃহস্পতিবার (৬ দিন)',
-    time: 'বিকেল ৩:০০ – ৪:৩০',
-    exam: 'অধ্যায়ভিত্তিক সাপ্তাহিক পরীক্ষা',
-    defaultCls: '৮ম'
-  },
-  ssc: {
-    badge: 'বোর্ড পরীক্ষা স্পেশাল',
-    title: '৯ম ও ১০ম শ্রেণি — এসএসসি ব্যাচ (বিজ্ঞান ও মানবিক)',
-    desc: 'বিজ্ঞান বিভাগের জন্য আলাদা স্পেশাল ব্যাচ এবং মানবিক বিভাগের সকল বিষয়ে সর্বাধিক কমন সাজেশনসহ বোর্ড-মানের প্রস্তুতি।',
-    subjects: ['সাধারণ ও উচ্চতর গণিত', 'বাংলা ২য় পত্র', 'ইংরেজি', 'পদার্থ, রসায়ন ও জীববিজ্ঞান', 'মানবিক সকল বিষয়', 'মডেল টেস্ট ও সাজেশন'],
-    days: 'শনিবার – বৃহস্পতিবার (৬ দিন)',
-    time: 'বিজ্ঞান: সকাল ৬:৩০ | মানবিক: বিকেল ৪:৩০',
-    exam: 'অধ্যায়ভিত্তিক + বোর্ড মডেল টেস্ট',
-    defaultCls: 'দশম'
-  },
-  hsc: {
-    badge: 'কলেজ ও উচ্চ মাধ্যমিক',
-    title: 'একাদশ ও দ্বাদশ শ্রেণি — এইচএসসি ব্যাচ',
-    desc: 'কলেজ শিক্ষার্থীদের জন্য বিষয়ভিত্তিক গভীর বিশ্লেষণ, সৃজনশীল ও নৈর্ব্যক্তিক কৌশল এবং নিয়মিত বোর্ড-স্ট্যান্ডার্ড মূল্যায়ন।',
-    subjects: ['গণিত ও বিজ্ঞান বিষয়সমূহ', 'ইংরেজি ও বাংলা', 'আইসিটি', 'মানবিক শাখার বিষয়সমূহ', 'সর্বাধিক কমন সাজেশন'],
-    days: 'সপ্তাহে ৬ দিন',
-    time: 'ব্যাচ ও আলোচনা সাপেক্ষে',
-    exam: 'অধ্যায়ভিত্তিক ও পূর্ণাঙ্গ মডেল টেস্ট',
-    defaultCls: 'একাদশ'
+// Header, Theme, Menu & Scroll Progress
+const siteHeader = document.getElementById('siteHeader');
+const scrollProgress = document.getElementById('scrollProgress');
+const themeToggle = document.getElementById('themeToggle');
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+const toTop = document.getElementById('toTop');
+
+function applyTheme(mode) {
+  const isDark = mode === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeToggle.textContent = isDark ? '☀️' : '🌙';
+}
+try {
+  const saved = localStorage.getItem('agragati-theme');
+  if (saved) applyTheme(saved);
+} catch (_) {}
+
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('agragati-theme', next); } catch (_) {}
+  showSiteToast(next === 'dark' ? 'ডার্ক মোড চালু হয়েছে' : 'লাইট মোড চালু হয়েছে');
+});
+
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+navLinks.addEventListener('click', e => {
+  if (e.target.tagName === 'A') {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
   }
+});
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  siteHeader.classList.toggle('scrolled', y > 16);
+  toTop.classList.toggle('show', y > 400);
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  scrollProgress.style.width = maxScroll > 0 ? Math.min(100, (y / maxScroll) * 100) + '%' : '0%';
+}, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Interactive Programs
+const PROGRAMS = {
+  primary: { badge: 'প্রাথমিক ভিত্তি গঠন', title: '১ম থেকে ৫ম শ্রেণি — প্রাথমিক ব্যাচ', desc: 'শিশুদের পাঠ্যবইয়ের প্রতি আগ্রহ তৈরি, সুন্দর হাতের লেখা এবং বাংলা, ইংরেজি ও গণিতের মজবুত ভিত্তি গড়ে তোলা হয়।', subjects: ['বাংলা', 'ইংরেজি', 'গণিত', 'বিজ্ঞান ও সমাজ', 'ধর্ম ও নৈতিক শিক্ষা', 'হাতের লেখা'], days: 'শনি – বৃহস্পতি (৬ দিন)', time: 'সকাল ৭:৩০ – ৯:০০', exam: 'সাপ্তাহিক শ্রেণি মূল্যায়ন', defaultCls: '৫ম' },
+  junior: { badge: 'মাধ্যমিক প্রস্তুতির ভিত্তি', title: '৬ষ্ঠ থেকে ৮ম শ্রেণি — জুনিয়র ব্যাচ', desc: 'গণিত ও ইংরেজি গ্রামারের দুর্বলতা দূর করে প্রতিটি বিষয়ের অধ্যায়ভিত্তিক প্রস্তুতি ও নিয়মিত ক্লাস টেস্ট নেওয়া হয়।', subjects: ['বাংলা ১ম ও ২য়', 'ইংরেজি গ্রামার', 'গণিত', 'বিজ্ঞান', 'আইসিটি', 'সাধারণ জ্ঞান'], days: 'শনি – বৃহস্পতি (৬ দিন)', time: 'বিকেল ৩:০০ – ৪:৩০', exam: 'অধ্যায়ভিত্তিক সাপ্তাহিক পরীক্ষা', defaultCls: '৮ম' },
+  ssc: { badge: 'বোর্ড পরীক্ষা স্পেশাল', title: '৯ম ও ১০ম শ্রেণি — এসএসসি ব্যাচ (বিজ্ঞান ও মানবিক)', desc: 'বিজ্ঞান বিভাগের জন্য আলাদা স্পেশাল ব্যাচ এবং মানবিক বিভাগের সকল বিষয়ে সর্বাধিক কমন সাজেশনসহ বোর্ড-মানের প্রস্তুতি।', subjects: ['সাধারণ ও উচ্চতর গণিত', 'বাংলা ২য় পত্র', 'ইংরেজি', 'পদার্থ, রসায়ন ও জীববিজ্ঞান', 'মানবিক সকল বিষয়', 'মডেল টেস্ট'], days: 'শনি – বৃহস্পতি (৬ দিন)', time: 'বিজ্ঞান: সকাল ৬:৩০ | মানবিক: বিকেল ৪:৩০', exam: 'অধ্যায়ভিত্তিক + মডেল টেস্ট', defaultCls: 'দশম' },
+  hsc: { badge: 'কলেজ ও উচ্চ মাধ্যমিক', title: 'একাদশ ও দ্বাদশ শ্রেণি — এইচএসসি ব্যাচ', desc: 'কলেজ শিক্ষার্থীদের জন্য বিষয়ভিত্তিক গভীর বিশ্লেষণ, সৃজনশীল ও নৈর্ব্যক্তিক কৌশল এবং নিয়মিত বোর্ড-স্ট্যান্ডার্ড মূল্যায়ন।', subjects: ['গণিত ও বিজ্ঞান', 'ইংরেজি ও বাংলা', 'আইসিটি', 'মানবিক শাখা', 'কমন সাজেশন'], days: 'সপ্তাহে ৬ দিন', time: 'ব্যাচ ও আলোচনা সাপেক্ষে', exam: 'পূর্ণাঙ্গ মডেল টেস্ট', defaultCls: 'একাদশ' }
 };
 
 function renderProgram(key) {
   const p = PROGRAMS[key] || PROGRAMS.primary;
-  document.querySelectorAll('#progTabs .prog-tab').forEach(b => {
-    const active = b.dataset.prog === key;
-    b.classList.toggle('active', active);
-    b.setAttribute('aria-selected', active);
-  });
+  document.querySelectorAll('#progTabs .prog-tab').forEach(b => b.classList.toggle('active', b.dataset.prog === key));
   document.getElementById('progDisplay').innerHTML = `
     <div>
       <span class="prog-badge">${p.badge}</span>
@@ -2417,7 +1213,6 @@ function renderProgram(key) {
       <div class="prog-meta-row"><span>অভিভাবক যোগাযোগ</span><b>সরাসরি ও ডিজিটাল আপডেট</b></div>
     </div>`;
 }
-
 renderProgram('primary');
 document.getElementById('progTabs').addEventListener('click', e => {
   const btn = e.target.closest('[data-prog]');
@@ -2426,52 +1221,12 @@ document.getElementById('progTabs').addEventListener('click', e => {
 document.getElementById('progDisplay').addEventListener('click', e => {
   const btn = e.target.closest('[data-apply-cls]');
   if (!btn) return;
-  const clsSel = document.getElementById('c');
-  if (clsSel) clsSel.value = btn.dataset.applyCls;
-  document.getElementById('admit').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  setTimeout(() => document.getElementById('n').focus(), 400);
+  document.getElementById('c').value = btn.dataset.applyCls;
+  document.getElementById('admit').scrollIntoView({ behavior: 'smooth' });
   showSiteToast(`ভর্তি ফরমে "${btn.dataset.applyCls}" শ্রেণি নির্বাচন করা হয়েছে`);
 });
 
-// FAQ Accordion
-document.getElementById('faqList').addEventListener('click', e => {
-  const btn = e.target.closest('.faq-q');
-  if (!btn) return;
-  const item = btn.parentElement;
-  const wasOpen = item.classList.contains('open');
-  document.querySelectorAll('#faqList .faq-item').forEach(el => el.classList.remove('open'));
-  if (!wasOpen) item.classList.add('open');
-});
-
-// Header scroll shadow, back-to-top button & mobile menu
-const siteHeader = document.getElementById('siteHeader');
-const scrollProgress = document.getElementById('scrollProgress');
-const themeToggle = document.getElementById('themeToggle');
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
-const toTop = document.getElementById('toTop');
-
-// Dark / Light Theme Toggle with LocalStorage persistence
-function applyTheme(mode) {
-  const isDark = mode === 'dark';
-  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-  themeToggle.textContent = isDark ? '☀️' : '🌙';
-  themeToggle.setAttribute('aria-label', isDark ? 'লাইট মোড চালু করুন' : 'ডার্ক মোড চালু করুন');
-}
-try {
-  const savedTheme = localStorage.getItem('agragati-theme');
-  if (savedTheme) applyTheme(savedTheme);
-} catch (_) {}
-
-themeToggle.addEventListener('click', () => {
-  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  applyTheme(next);
-  try { localStorage.setItem('agragati-theme', next); } catch (_) {}
-  showSiteToast(next === 'dark' ? 'ডার্ক মোড চালু হয়েছে' : 'লাইট মোড চালু হয়েছে');
-});
-
-// Live Exam Countdown & Daily Study Tips
-const enToBn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+// Exam Countdown & Study Tips
 let activeCdKey = 'weekly';
 const CD_CONFIG = { weeklyDay: 4, sscDate: '', hscDate: '', annualDate: '' };
 const BN_WEEKDAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
@@ -2481,13 +1236,10 @@ function getNextTarget(key) {
   if (key === 'weekly') {
     const t = new Date(now);
     const targetDay = Number(CD_CONFIG.weeklyDay ?? 4);
-    const day = t.getDay();
-    let add = (targetDay - day + 7) % 7;
-    t.setDate(t.getDate() + add);
+    t.setDate(t.getDate() + ((targetDay - t.getDay() + 7) % 7));
     t.setHours(15, 0, 0, 0);
     if (t <= now) t.setDate(t.getDate() + 7);
-    const dayName = BN_WEEKDAYS[targetDay] || 'বৃহস্পতিবার';
-    return { target: t, label: `আগামী ${dayName}ের সাপ্তাহিক অধ্যায়ভিত্তিক পরীক্ষার বাকি সময়।` };
+    return { target: t, label: `আগামী ${BN_WEEKDAYS[targetDay] || 'বৃহস্পতিবার'}ের সাপ্তাহিক অধ্যায়ভিত্তিক পরীক্ষার বাকি সময়।` };
   }
   const customMap = { ssc: CD_CONFIG.sscDate, hsc: CD_CONFIG.hscDate, annual: CD_CONFIG.annualDate };
   const presets = {
@@ -2508,19 +1260,14 @@ function getNextTarget(key) {
 function updateCountdown() {
   const { target, label } = getNextTarget(activeCdKey);
   const diff = Math.max(0, target.getTime() - Date.now());
-  const days = Math.floor(diff / 86400000);
-  const hrs = Math.floor((diff % 86400000) / 3600000);
-  const mins = Math.floor((diff % 3600000) / 60000);
-  const secs = Math.floor((diff % 60000) / 1000);
-  document.getElementById('cdDays').textContent = enToBn(days);
-  document.getElementById('cdHours').textContent = enToBn(String(hrs).padStart(2, '0'));
-  document.getElementById('cdMins').textContent = enToBn(String(mins).padStart(2, '0'));
-  document.getElementById('cdSecs').textContent = enToBn(String(secs).padStart(2, '0'));
+  document.getElementById('cdDays').textContent = enToBn(Math.floor(diff / 86400000));
+  document.getElementById('cdHours').textContent = enToBn(String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0'));
+  document.getElementById('cdMins').textContent = enToBn(String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0'));
+  document.getElementById('cdSecs').textContent = enToBn(String(Math.floor((diff % 60000) / 1000)).padStart(2, '0'));
   document.getElementById('cdSub').textContent = label;
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
-
 document.getElementById('cdTabs').addEventListener('click', e => {
   const btn = e.target.closest('[data-cd]');
   if (!btn) return;
@@ -2533,25 +1280,349 @@ const STUDY_TIPS = [
   { q: '“প্রতিদিন অল্প হলেও নিয়মিত গণিত অনুশীলন করলে পরীক্ষার আগে কখনোই চাপ মনে হয় না।”', a: '— গণিত ও বিজ্ঞান প্রস্তুতি টিপস' },
   { q: '“কোনো অধ্যায় পড়ে শেষ করার পর বই বন্ধ করে মূল সূত্র ও পয়েন্টগুলো খাতায় লিখে দেখো—এতে স্মৃতিতে স্থায়ী হয়।”', a: '— সক্রিয় অনুশীলন কৌশল' },
   { q: '“সময়ের সঠিক ব্যবহার এবং নিয়মিত ক্লাসে উপস্থিতি ভালো ফলাফলের সবচেয়ে বড় চাবিকাঠি।”', a: '— অগ্রগতি শৃঙ্খলা বার্তা' },
-  { q: '“ইংরেজি গ্রামার মুখস্থ না করে প্রতিদিন ৫টি করে নিজের বাক্য তৈরি করলে লেখা অনেক সুন্দর ও নির্ভুল হয়।”', a: '— ইংরেজি দক্ষতা টিপস' },
-  { q: '“প্রতিটি সাপ্তাহিক পরীক্ষায় ভুল করা প্রশ্নগুলো আলাদা খাতায় নোট রাখলে বোর্ড পরীক্ষায় পূর্ণ নম্বর পাওয়া সহজ হয়।”', a: '— অধ্যায়ভিত্তিক মূল্যায়ন গাইড' }
+  { q: '“ইংরেজি গ্রামার মুখস্থ না করে প্রতিদিন ৫টি করে নিজের বাক্য তৈরি করলে লেখা অনেক সুন্দর ও নির্ভুল হয়।”', a: '— ইংরেজি দক্ষতা টিপস' }
 ];
 let tipIdx = new Date().getDate() % STUDY_TIPS.length;
 function renderTip() {
-  const t = STUDY_TIPS[tipIdx];
-  document.getElementById('tipQuote').textContent = t.q;
-  document.getElementById('tipAuthor').textContent = t.a;
+  document.getElementById('tipQuote').textContent = STUDY_TIPS[tipIdx].q;
+  document.getElementById('tipAuthor').textContent = STUDY_TIPS[tipIdx].a;
 }
 renderTip();
-document.getElementById('nextTipBtn').addEventListener('click', () => {
-  tipIdx = (tipIdx + 1) % STUDY_TIPS.length;
-  renderTip();
+document.getElementById('nextTipBtn').addEventListener('click', () => { tipIdx = (tipIdx + 1) % STUDY_TIPS.length; renderTip(); });
+
+// Homework & Resources
+const DEFAULT_RESOURCES = [
+  { title: 'গণিত অধ্যায়ভিত্তিক কমন সাজেশন ও সূত্র তালিকা', cls: '৯ম–১০ম', type: 'সাজেশন', subject: 'সাধারণ গণিত', date: 'চলমান', note: 'স্পেশাল ব্যাচের শিক্ষার্থীদের জন্য নিয়মিত বোর্ড-স্ট্যান্ডার্ড প্রস্তুতি।', link: '' },
+  { title: 'ইংরেজি গ্রামার — Tense ও Right Form of Verbs অনুশীলন', cls: '৬ষ্ঠ–৮ম', type: 'বাড়ির কাজ', subject: 'ইংরেজি', date: 'নিয়মিত', note: 'প্রতিদিন ১০টি করে বাক্য তৈরি করে পরবর্তী ক্লাসে দেখাতে হবে।', link: '' },
+  { title: 'বাংলা বানান ও হাতের লেখা সুন্দর করার নিয়ম', cls: '১ম–৫ম', type: 'নোট / শিট', subject: 'বাংলা', date: 'চলমান', note: 'প্রতিদিন ১ পৃষ্ঠা পরিষ্কার করে লেখা অনুশীলনের নির্দেশনা।', link: '' }
+];
+let ACTIVE_RESOURCES = [...DEFAULT_RESOURCES];
+let activeResFilter = 'all';
+
+function renderResources(list) {
+  if (Array.isArray(list) && list.length) ACTIVE_RESOURCES = list;
+  const filtered = ACTIVE_RESOURCES.filter(r => activeResFilter === 'all' || r.cls === activeResFilter || r.cls === 'সকল শ্রেণি');
+  document.getElementById('resourceGrid').innerHTML = filtered.map(r => {
+    const href = safePublicUrl(r.link);
+    return `<div class="res-card">
+      <div>
+        <div class="res-top"><span class="res-type">${escHtml(r.type || 'রিসোর্স')} • ${escHtml(r.cls || 'সকল শ্রেণি')}</span>${r.date ? `<span class="res-date">${escHtml(r.date)}</span>` : ''}</div>
+        <h3>${escHtml(r.title)}</h3>
+        ${r.subject ? `<div class="res-meta">বিষয়: ${escHtml(r.subject)}</div>` : ''}
+        ${r.note ? `<p class="res-note">${escHtml(r.note)}</p>` : ''}
+      </div>
+      ${href ? `<a href="${escHtml(href)}" target="_blank" rel="noopener noreferrer" class="btn btn-soft" style="padding:8px 14px;font-size:14px">সাজেশন / নোট দেখুন ↗</a>` : ''}
+    </div>`;
+  }).join('') || `<div class="res-card" style="grid-column:1/-1;text-align:center"><p class="res-note">এই শ্রেণির জন্য বর্তমানে নতুন কোনো বাড়ির কাজ নেই।</p></div>`;
+}
+renderResources(DEFAULT_RESOURCES);
+document.getElementById('resTabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-rcls]');
+  if (!btn) return;
+  activeResFilter = btn.dataset.rcls;
+  document.querySelectorAll('#resTabs .res-tab').forEach(b => b.classList.toggle('active', b === btn));
+  renderResources();
 });
 
-// Bridge for live Firestore updates from module script
+// Class-wise Fee Structure & Estimator
+const DEFAULT_FEES = [
+  { title: '১ম – ৫ম শ্রেণি (প্রাথমিক)', classes: '১ম, ২য়, ৩য়, ৪র্থ, ৫ম', monthly: 500, admit: 300, note: 'সকল বিষয়, হাতের লেখা ও সাপ্তাহিক শ্রেণি মূল্যায়ন।' },
+  { title: '৬ষ্ঠ – ৮ম শ্রেণি (জুনিয়র)', classes: '৬ষ্ঠ, ৭ম, ৮ম', monthly: 700, admit: 400, note: 'সকল বিষয় + গণিত ও ইংরেজির বিশেষ যত্ন এবং সাপ্তাহিক টেস্ট।' },
+  { title: '৯ম – ১০ম (বিজ্ঞান স্পেশাল)', classes: 'নবম, দশম', monthly: 1000, admit: 500, note: 'গণিত, পদার্থ, রসায়ন, জীববিজ্ঞান ও সর্বাধিক কমন সাজেশন।', featured: true },
+  { title: '৯ম – ১০ম (মানবিক বিভাগ)', classes: 'নবম, দশম', monthly: 800, admit: 500, note: 'সাধারণ গণিত, বাংলা ২য় ও মানবিক বিভাগের সকল বিষয়।' },
+  { title: '১১শ – ১২শ শ্রেণি (কলেজ ব্যাচ)', classes: 'একাদশ, দ্বাদশ', monthly: 1200, admit: 500, note: 'বিষয়ভিত্তিক স্পেশাল প্রস্তুতি ও পূর্ণাঙ্গ বোর্ড মডেল টেস্ট।' }
+];
+let ACTIVE_FEES = [...DEFAULT_FEES];
+
+function renderFeeSection(list) {
+  ACTIVE_FEES = Array.isArray(list) && list.length ? list : DEFAULT_FEES;
+  document.getElementById('feeCardsGrid').innerHTML = ACTIVE_FEES.map(item => {
+    const isFeat = item.featured || String(item.title || '').includes('বিজ্ঞান');
+    const firstCls = String(item.classes || 'নবম').split(/[,،\s]+/).map(x => x.trim()).filter(Boolean)[0] || 'নবম';
+    return `<div class="fee-card ${isFeat ? 'featured' : ''}">
+      ${isFeat ? '<span class="fee-ribbon">★ স্পেশাল ব্যাচ</span>' : ''}
+      <div>
+        <span class="fee-cls-tag">${escHtml(item.classes || 'সকল শ্রেণি')}</span>
+        <h3>${escHtml(item.title)}</h3>
+        <div class="fee-price-row"><span class="fee-amount">৳ ${enToBn(Number(item.monthly || 0).toLocaleString('en-IN'))}</span><span class="fee-per">/ মাস</span></div>
+        ${Number(item.admit) > 0 ? `<span class="fee-admit">ভর্তি ফি: ৳ ${enToBn(Number(item.admit).toLocaleString('en-IN'))} (এককালীন)</span>` : ''}
+        <p class="fee-note">${escHtml(item.note || 'সপ্তাহে ৬ দিন নিয়মিত পাঠদান ও অধ্যায়ভিত্তিক পরীক্ষা।')}</p>
+      </div>
+      <button type="button" class="btn ${isFeat ? 'btn-primary' : 'btn-navy'}" style="width:100%" data-fee-apply="${escHtml(firstCls)}">ভর্তির আবেদন করুন →</button>
+    </div>`;
+  }).join('');
+  document.getElementById('estClassSelect').innerHTML = ACTIVE_FEES.map((item, idx) => `<option value="${idx}">${escHtml(item.title)}</option>`).join('');
+  updateFeeEstimator();
+}
+
+function updateFeeEstimator() {
+  const item = ACTIVE_FEES[Number(document.getElementById('estClassSelect').value) || 0] || ACTIVE_FEES[0];
+  const sib = document.getElementById('estSibling').checked;
+  const finalAmt = sib ? Math.round(Number(item.monthly || 0) * 0.9) : Number(item.monthly || 0);
+  const admit = Number(item.admit || 0);
+  document.getElementById('estMonthlyOut').textContent = '৳ ' + enToBn(finalAmt.toLocaleString('en-IN'));
+  document.getElementById('estAdmitOut').textContent = admit > 0 ? `ভর্তি ফি: ৳ ${enToBn(admit.toLocaleString('en-IN'))}${sib ? ' • ১০% ছাড়' : ''}` : 'মাসিক বেতন';
+}
+renderFeeSection(DEFAULT_FEES);
+document.getElementById('estClassSelect').addEventListener('change', updateFeeEstimator);
+document.getElementById('estSibling').addEventListener('change', updateFeeEstimator);
+document.getElementById('feeCardsGrid').addEventListener('click', e => {
+  const btn = e.target.closest('[data-fee-apply]');
+  if (!btn) return;
+  document.getElementById('c').value = btn.dataset.feeApply;
+  document.getElementById('admit').scrollIntoView({ behavior: 'smooth' });
+  showSiteToast(`ভর্তি ফরমে "${btn.dataset.feeApply}" শ্রেণি নির্বাচন করা হয়েছে`);
+});
+
+// Daily Mini Quiz
+let QUIZ_DATA = [
+  { q: 'যদি x + 5 = 12 হয়, তবে 2x এর মান কত?', opts: ['10', '12', '14', '16'], ans: 2, exp: 'x = 12 - 5 = 7, তাই 2x = 14।' },
+  { q: 'একটি ত্রিভুজের তিনটি কোণের সমষ্টি কত ডিগ্রি?', opts: ['৯০°', '১৮০°', '২৭০°', '৩৬০°'], ans: 1, exp: 'যেকোনো ত্রিভুজের তিনটি কোণের সমষ্টি সর্বদা ১৮০°।' },
+  { q: 'উদ্ভিদ কোন প্রক্রিয়ায় খাদ্য তৈরি করে?', opts: ['শ্বসন', 'প্রস্বেদন', 'সালোকসংশ্লেষণ', 'ব্যাপন'], ans: 2, exp: 'সূর্যালোক ও ক্লোরোফিলের সাহায্যে সালোকসংশ্লেষণ প্রক্রিয়ায় উদ্ভিদ খাদ্য তৈরি করে।' },
+  { q: 'Choose the correct verb: She ___ to coaching every morning.', opts: ['go', 'goes', 'going', 'gone'], ans: 1, exp: 'Third person singular (She) হলে verb-এর শেষে s/es যুক্ত হয়।' },
+  { q: 'বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায় অবস্থিত?', opts: ['শাহবাগ', 'সাভার', 'টুঙ্গিপাড়া', 'মেহেরপুর'], ans: 1, exp: 'বাংলাদেশের জাতীয় স্মৃতিসৌধ ঢাকার সাভারে অবস্থিত।' },
+  { q: '“সন্ধি” ব্যাকরণের কোন অংশের আলোচ্য বিষয়?', opts: ['ধ্বনিতত্ত্ব', 'শব্দতত্ত্ব', 'বাক্যতত্ত্ব', 'অর্থতত্ত্ব'], ans: 0, exp: 'বর্ণের মিলনই সন্ধি, তাই এটি ধ্বনিতত্ত্বের আলোচ্য বিষয়।' }
+];
+let quizIdx = 0, quizScore = 0, quizAnswered = false;
+function resetQuiz() { quizIdx = 0; quizScore = 0; quizAnswered = false; renderQuiz(); }
+function renderQuiz() {
+  const body = document.getElementById('quizBody');
+  const meta = document.getElementById('quizMetaPill');
+  const fill = document.getElementById('quizProgFill');
+  if (quizIdx >= QUIZ_DATA.length) {
+    const pct = Math.round((quizScore / QUIZ_DATA.length) * 100);
+    meta.textContent = 'সম্পন্ন!';
+    fill.style.width = '100%';
+    body.innerHTML = `<div class="quiz-score-box">
+      <b>${enToBn(quizScore)} / ${enToBn(QUIZ_DATA.length)}</b>
+      <p style="margin:6px 0 14px;color:var(--muted);font-weight:600">${pct >= 80 ? '🌟 অসাধারণ! দারুণ প্রস্তুতি!' : pct >= 50 ? '👍 খুব ভালো! আরেকটু অনুশীলন করো।' : '📚 চিন্তা নেই, আবার চেষ্টা করো!'}</p>
+      <div class="btn-row" style="justify-content:center">
+        <button type="button" class="btn btn-navy" id="quizRetryBtn" style="flex:0 0 auto">আবার খেলুন ↻</button>
+        <button type="button" class="btn btn-soft" id="quizShareBtn" style="flex:0 0 auto">ফলাফল কপি</button>
+      </div>
+    </div>`;
+    document.getElementById('quizRetryBtn').onclick = resetQuiz;
+    document.getElementById('quizShareBtn').onclick = () => copyTextSafe(`অগ্রগতি কোচিং সেন্টারের দৈনিক কুইজে আমার স্কোর: ${quizScore}/${QUIZ_DATA.length} (${pct}%)!`);
+    return;
+  }
+  const item = QUIZ_DATA[quizIdx];
+  const labels = ['ক', 'খ', 'গ', 'ঘ'];
+  meta.textContent = `প্রশ্ন ${enToBn(quizIdx + 1)}/${enToBn(QUIZ_DATA.length)} • স্কোর ${enToBn(quizScore)}`;
+  fill.style.width = Math.round(((quizIdx + 1) / QUIZ_DATA.length) * 100) + '%';
+  body.innerHTML = `<p class="quiz-q">${escHtml(item.q)}</p>
+    <div class="quiz-opts">${item.opts.map((opt, i) => `<button type="button" class="quiz-opt" data-qopt="${i}">${labels[i]}. ${escHtml(opt)}</button>`).join('')}</div>
+    <div id="quizFeedback" style="margin-top:12px"></div>`;
+}
+document.getElementById('quizBody').addEventListener('click', e => {
+  const optBtn = e.target.closest('[data-qopt]');
+  if (!optBtn || quizAnswered) return;
+  quizAnswered = true;
+  const chosen = Number(optBtn.dataset.qopt);
+  const item = QUIZ_DATA[quizIdx];
+  const correctIdx = Number(item.ans);
+  if (chosen === correctIdx) quizScore++;
+  document.querySelectorAll('#quizBody .quiz-opt').forEach((b, i) => {
+    b.disabled = true;
+    if (i === correctIdx) b.classList.add('correct');
+    else if (i === chosen) b.classList.add('wrong');
+  });
+  document.getElementById('quizFeedback').innerHTML = `
+    <div class="quiz-exp">${chosen === correctIdx ? '✓ সঠিক উত্তর! ' : '✕ ভুল উত্তর। '}${escHtml(item.exp || '')}</div>
+    <button type="button" class="btn btn-primary" id="quizNextBtn" style="margin-top:10px;width:100%;padding:9px">${quizIdx + 1 < QUIZ_DATA.length ? 'পরবর্তী প্রশ্ন →' : 'চূড়ান্ত ফলাফল দেখুন'}</button>`;
+  document.getElementById('quizNextBtn').onclick = () => { quizIdx++; quizAnswered = false; renderQuiz(); };
+});
+renderQuiz();
+
+// Pomodoro Focus Timer
+const POMO_CIRC = 439.82;
+let pomoTotal = 1500, pomoLeft = 1500, pomoTimer = null, pomoDone = 0;
+function renderPomo() {
+  const m = String(Math.floor(pomoLeft / 60)).padStart(2, '0');
+  const s = String(pomoLeft % 60).padStart(2, '0');
+  document.getElementById('pomoClock').textContent = `${enToBn(m)}:${enToBn(s)}`;
+  document.getElementById('pomoArc').style.strokeDashoffset = (POMO_CIRC * ((pomoTotal - pomoLeft) / pomoTotal)).toFixed(2);
+}
+function stopPomo() {
+  if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
+  document.getElementById('pomoStartBtn').textContent = '▶ শুরু করুন';
+}
+document.getElementById('pomoModes').addEventListener('click', e => {
+  const btn = e.target.closest('[data-mins]');
+  if (!btn) return;
+  stopPomo();
+  document.querySelectorAll('#pomoModes .pomo-mode').forEach(b => b.classList.toggle('active', b === btn));
+  pomoTotal = Number(btn.dataset.mins) * 60;
+  pomoLeft = pomoTotal;
+  document.getElementById('pomoLabel').textContent = btn.dataset.label;
+  renderPomo();
+});
+document.getElementById('pomoStartBtn').addEventListener('click', () => {
+  if (pomoTimer) { stopPomo(); return; }
+  document.getElementById('pomoStartBtn').textContent = '⏸ বিরতি';
+  pomoTimer = setInterval(() => {
+    pomoLeft--;
+    if (pomoLeft <= 0) {
+      pomoLeft = 0; renderPomo(); stopPomo(); pomoDone++;
+      document.getElementById('pomoStats').textContent = `আজ সম্পন্ন সেশন: ${enToBn(pomoDone)}টি • দারুণ মনোযোগ!`;
+      showSiteToast('⏰ সময় শেষ! একটু পানি খেয়ে ছোট বিরতি নাও।');
+      return;
+    }
+    renderPomo();
+  }, 1000);
+});
+document.getElementById('pomoResetBtn').addEventListener('click', () => { stopPomo(); pomoLeft = pomoTotal; renderPomo(); });
+renderPomo();
+
+// Smart 2-Mode GPA Calculator
+function getGradeInfo(m) {
+  if (m >= 80) return { pt: 5.0, lg: 'A+' };
+  if (m >= 70) return { pt: 4.0, lg: 'A' };
+  if (m >= 60) return { pt: 3.5, lg: 'A-' };
+  if (m >= 50) return { pt: 3.0, lg: 'B' };
+  if (m >= 40) return { pt: 2.0, lg: 'C' };
+  if (m >= 33) return { pt: 1.0, lg: 'D' };
+  return { pt: 0.0, lg: 'F' };
+}
+function overallLetter(gpa) {
+  if (gpa >= 5) return 'A+';
+  if (gpa >= 4) return 'A';
+  if (gpa >= 3.5) return 'A-';
+  if (gpa >= 3) return 'B';
+  if (gpa >= 2) return 'C';
+  if (gpa >= 1) return 'D';
+  return 'F';
+}
+
+const gForm = document.getElementById('g');
+const gBoard = document.getElementById('gBoard');
+const resQuick = document.getElementById('res');
+const resBoard = document.getElementById('resBoard');
+
+document.getElementById('gpaModeTabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-mode]');
+  if (!btn) return;
+  const isBoard = btn.dataset.mode === 'board';
+  document.querySelectorAll('#gpaModeTabs .gpa-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+  gForm.hidden = isBoard;
+  gBoard.hidden = !isBoard;
+});
+
+document.getElementById('gpaSample').addEventListener('click', () => {
+  document.getElementById('marks').value = '85, 76, 82, 68, 91';
+  gForm.requestSubmit();
+});
+document.getElementById('gpaReset').addEventListener('click', () => {
+  document.getElementById('marks').value = '';
+  resQuick.className = 'gpa-output';
+  resQuick.innerHTML = '';
+});
+
+gForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const raw = bnToEn(document.getElementById('marks').value).split(/[,،\s]+/).map(s => s.trim()).filter(Boolean);
+  const nums = raw.map(Number);
+  if (!nums.length || nums.some(x => Number.isNaN(x) || x < 0 || x > 100)) {
+    resQuick.className = 'gpa-output show warn';
+    resQuick.textContent = 'দয়া করে ০ থেকে ১০০ এর মধ্যে সঠিক নম্বর কমা দিয়ে লিখুন।';
+    return;
+  }
+  const items = nums.map((m, i) => ({ nm: `বিষয় ${enToBn(i + 1)}`, m, ...getGradeInfo(m) }));
+  const chipsHtml = items.map(x => `<span class="gpa-chip ${x.pt === 0 ? 'is-f' : ''}">${x.nm}: ${x.m} (${x.lg})</span>`).join('');
+  if (items.some(x => x.pt === 0)) {
+    resQuick.className = 'gpa-output show fail';
+    resQuick.innerHTML = `<div class="gpa-score-row"><span class="gpa-big">অকৃতকার্য (F)</span><span class="gpa-grade-pill">এক বা একাধিক বিষয়ে F</span></div><div class="gpa-chips">${chipsHtml}</div>`;
+    return;
+  }
+  const gpa = items.reduce((s, x) => s + x.pt, 0) / items.length;
+  resQuick.className = 'gpa-output show pass';
+  resQuick.innerHTML = `<div class="gpa-score-row"><span class="gpa-big">জিপিএ: ${gpa.toFixed(2)}</span><span class="gpa-grade-pill">গ্রেড: ${overallLetter(gpa)} (${enToBn(items.length)}টি বিষয়)</span></div><div class="gpa-bar"><span style="width:${Math.round((gpa / 5) * 100)}%"></span></div><div class="gpa-chips">${chipsHtml}</div>`;
+});
+
+// Board Mode Rows
+const subRows = document.getElementById('subRows');
+function addSubRow(name = '', mark = '') {
+  const row = document.createElement('div');
+  row.className = 'sub-row';
+  row.innerHTML = `<input type="text" class="sub-name" placeholder="বিষয়ের নাম" value="${escHtml(name)}"><input type="text" inputmode="decimal" class="sub-mark" placeholder="নম্বর (০-১০০)" value="${escHtml(mark)}"><button type="button" class="sub-del" title="মুছুন">×</button>`;
+  subRows.appendChild(row);
+}
+function initBoardRows() {
+  subRows.innerHTML = '';
+  ['বাংলা', 'ইংরেজি', 'গণিত', 'বিজ্ঞান / বিভাগীয়'].forEach(n => addSubRow(n, ''));
+  document.getElementById('fourthMark').value = '';
+  resBoard.className = 'gpa-output';
+  resBoard.innerHTML = '';
+}
+initBoardRows();
+document.getElementById('addSubBtn').addEventListener('click', () => addSubRow('', ''));
+document.getElementById('boardReset').addEventListener('click', initBoardRows);
+subRows.addEventListener('click', e => {
+  if (e.target.classList.contains('sub-del') && subRows.children.length > 1) e.target.parentElement.remove();
+});
+
+gBoard.addEventListener('submit', e => {
+  e.preventDefault();
+  const rows = [...subRows.querySelectorAll('.sub-row')];
+  const items = [];
+  for (let i = 0; i < rows.length; i++) {
+    const nm = rows[i].querySelector('.sub-name').value.trim() || `বিষয় ${enToBn(i + 1)}`;
+    const mStr = bnToEn(rows[i].querySelector('.sub-mark').value).trim();
+    if (!mStr) continue;
+    const m = Number(mStr);
+    if (Number.isNaN(m) || m < 0 || m > 100) {
+      resBoard.className = 'gpa-output show warn';
+      resBoard.textContent = `${nm}-এর নম্বর ০ থেকে ১০০ এর মধ্যে হতে হবে।`;
+      return;
+    }
+    items.push({ nm, m, ...getGradeInfo(m) });
+  }
+  if (!items.length) {
+    resBoard.className = 'gpa-output show warn';
+    resBoard.textContent = 'অন্তত একটি আবশ্যিক বিষয়ের নম্বর লিখুন।';
+    return;
+  }
+  let bonus = 0, fourthHtml = '';
+  const fStr = bnToEn(document.getElementById('fourthMark').value).trim();
+  if (fStr) {
+    const fVal = Number(fStr);
+    if (Number.isNaN(fVal) || fVal < 0 || fVal > 100) {
+      resBoard.className = 'gpa-output show warn';
+      resBoard.textContent = 'চতুর্থ বিষয়ের নম্বর ০ থেকে ১০০ এর মধ্যে দিন।';
+      return;
+    }
+    const fg = getGradeInfo(fVal);
+    bonus = Math.max(0, fg.pt - 2);
+    fourthHtml = `<span class="gpa-chip" style="border-color:#eab308">৪র্থ বিষয়: ${fVal} (${fg.lg}, বোনাস +${bonus.toFixed(1)})</span>`;
+  }
+  const chipsHtml = items.map(x => `<span class="gpa-chip ${x.pt === 0 ? 'is-f' : ''}">${escHtml(x.nm)}: ${x.m} (${x.lg})</span>`).join('') + fourthHtml;
+  if (items.some(x => x.pt === 0)) {
+    resBoard.className = 'gpa-output show fail';
+    resBoard.innerHTML = `<div class="gpa-score-row"><span class="gpa-big">অকৃতকার্য (F)</span><span class="gpa-grade-pill">আবশ্যিক বিষয়ে অকৃতকার্য</span></div><div class="gpa-chips">${chipsHtml}</div>`;
+    return;
+  }
+  const basePts = items.reduce((s, x) => s + x.pt, 0);
+  const withoutFourth = basePts / items.length;
+  const finalGpa = Math.min(5.0, (basePts + bonus) / items.length);
+  resBoard.className = 'gpa-output show pass';
+  resBoard.innerHTML = `<div class="gpa-score-row"><span class="gpa-big">চূড়ান্ত জিপিএ: ${finalGpa.toFixed(2)}</span><span class="gpa-grade-pill">গ্রেড: ${overallLetter(finalGpa)}</span></div>
+    ${bonus > 0 ? `<div style="font-size:13px;margin-top:4px;font-weight:600">৪র্থ বিষয় ছাড়া: ${withoutFourth.toFixed(2)} → বোনাসসহ: ${finalGpa.toFixed(2)}</div>` : ''}
+    <div class="gpa-bar"><span style="width:${Math.round((finalGpa / 5) * 100)}%"></span></div><div class="gpa-chips">${chipsHtml}</div>`;
+});
+
+// FAQ Accordion
+document.getElementById('faqList').addEventListener('click', e => {
+  const btn = e.target.closest('.faq-q');
+  if (!btn) return;
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('#faqList .faq-item').forEach(el => el.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+});
+
+// Sync bridge for Firestore module
 window.__agragatiSync = {
   setCountdown(cfg) {
-    if (!cfg || typeof cfg !== 'object') return;
+    if (!cfg) return;
     if (cfg.weeklyDay !== undefined && cfg.weeklyDay !== '') CD_CONFIG.weeklyDay = Number(cfg.weeklyDay);
     if (cfg.sscDate) CD_CONFIG.sscDate = cfg.sscDate;
     if (cfg.hscDate) CD_CONFIG.hscDate = cfg.hscDate;
@@ -2562,260 +1633,18 @@ window.__agragatiSync = {
     if (!Array.isArray(list) || !list.length) return;
     STUDY_TIPS.length = 0;
     list.forEach(t => { if (t && t.q) STUDY_TIPS.push({ q: t.q, a: t.a || '— অগ্রগতি স্টাডি গাইড' }); });
-    if (STUDY_TIPS.length) {
-      tipIdx = 0;
-      renderTip();
-    }
-  }
+    if (STUDY_TIPS.length) { tipIdx = 0; renderTip(); }
+  },
+  setFees(list, hideFees) {
+    const sec = document.getElementById('fees');
+    if (sec) sec.hidden = Boolean(hideFees);
+    if (Array.isArray(list) && list.length) renderFeeSection(list);
+  },
+  setResources(list) { if (Array.isArray(list) && list.length) renderResources(list); },
+  setQuizzes(list) { if (Array.isArray(list) && list.length) { QUIZ_DATA = list; resetQuiz(); } }
 };
 
-window.addEventListener('scroll', () => {
-  const y = window.scrollY;
-  siteHeader.classList.toggle('scrolled', y > 12);
-  toTop.classList.toggle('show', y > 420);
-  const docH = document.documentElement.scrollHeight - window.innerHeight;
-  if (scrollProgress && docH > 0) {
-    scrollProgress.style.width = Math.min(100, Math.max(0, (y / docH) * 100)) + '%';
-  }
-}, { passive: true });
-
-toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-menuBtn.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', open);
-});
-
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  });
-});
-
-// Subtle scroll-reveal & active nav tracking
-if ('IntersectionObserver' in window) {
-  const revealObs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-  const navMap = new Map();
-  navLinks.querySelectorAll('a[href^="#"]').forEach(a => {
-    const id = a.getAttribute('href').slice(1);
-    if (id) navMap.set(id, a);
-  });
-  const secObs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && navMap.has(entry.target.id)) {
-        navMap.forEach(a => a.classList.remove('active'));
-        navMap.get(entry.target.id).classList.add('active');
-      }
-    });
-  }, { rootMargin: '-35% 0px -55% 0px' });
-  navMap.forEach((_, id) => {
-    const sec = document.getElementById(id);
-    if (sec) secObs.observe(sec);
-  });
-} else {
-  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-}
-
-// GPA Calculator (Quick + Board Mode)
-const g = document.getElementById('g');
-const marksInput = document.getElementById('marks');
-const res = document.getElementById('res');
-const gpaSample = document.getElementById('gpaSample');
-const gpaReset = document.getElementById('gpaReset');
-const bnToEn = str => String(str).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
-
-function getGradeInfo(mark) {
-  if (mark >= 80) return { pt: 5.0, lg: 'A+' };
-  if (mark >= 70) return { pt: 4.0, lg: 'A' };
-  if (mark >= 60) return { pt: 3.5, lg: 'A-' };
-  if (mark >= 50) return { pt: 3.0, lg: 'B' };
-  if (mark >= 40) return { pt: 2.0, lg: 'C' };
-  if (mark >= 33) return { pt: 1.0, lg: 'D' };
-  return { pt: 0.0, lg: 'F' };
-}
-
-function overallLetter(gpa) {
-  if (gpa >= 5.0) return 'A+';
-  if (gpa >= 4.0) return 'A';
-  if (gpa >= 3.5) return 'A-';
-  if (gpa >= 3.0) return 'B';
-  if (gpa >= 2.0) return 'C';
-  if (gpa >= 1.0) return 'D';
-  return 'F';
-}
-
-g.addEventListener('submit', e => {
-  e.preventDefault();
-  const normalized = bnToEn(marksInput.value);
-  const raw = normalized.split(/[,،\s]+/).map(s => s.trim()).filter(Boolean);
-  const nums = raw.map(Number);
-
-  if (!nums.length || nums.some(x => Number.isNaN(x) || x < 0 || x > 100)) {
-    res.className = 'gpa-output show warn';
-    res.innerHTML = 'দয়া করে ০ থেকে ১০০ এর মধ্যে সঠিক নম্বর কমা দিয়ে লিখুন।';
-    return;
-  }
-
-  const graded = nums.map(m => ({ m, ...getGradeInfo(m) }));
-  const failed = graded.some(x => x.pt === 0);
-  const chipsHtml = graded
-    .map((x, idx) => `<span class="gpa-chip ${x.pt === 0 ? 'is-f' : ''}">বিষয় ${idx + 1}: ${x.m} (${x.lg})</span>`)
-    .join('');
-
-  if (failed) {
-    res.className = 'gpa-output show fail';
-    res.innerHTML = `
-      <div class="gpa-score-row">
-        <span class="gpa-big">অকৃতকার্য (F)</span>
-        <span class="gpa-grade-pill">মোট বিষয়: ${graded.length}টি</span>
-      </div>
-      <div class="gpa-chips">${chipsHtml}</div>`;
-  } else {
-    const gpa = graded.reduce((sum, x) => sum + x.pt, 0) / graded.length;
-    const pct = Math.min(100, Math.round((gpa / 5) * 100));
-    res.className = 'gpa-output show pass';
-    res.innerHTML = `
-      <div class="gpa-score-row">
-        <span class="gpa-big">জিপিএ: ${gpa.toFixed(2)}</span>
-        <span class="gpa-grade-pill">গ্রেড: ${overallLetter(gpa)} • ${graded.length}টি বিষয়</span>
-      </div>
-      <div class="gpa-bar"><span style="width:${pct}%"></span></div>
-      <div class="gpa-chips">${chipsHtml}</div>`;
-  }
-});
-
-gpaSample.addEventListener('click', () => {
-  marksInput.value = '84, 76, 81, 68, 74';
-  g.requestSubmit();
-});
-
-gpaReset.addEventListener('click', () => {
-  marksInput.value = '';
-  res.className = 'gpa-output';
-  res.innerHTML = '';
-  marksInput.focus();
-});
-
-// 2-Mode GPA Calculator Switch + SSC/HSC Board Mode with 4th Subject Bonus
-const gBoard = document.getElementById('gBoard');
-const subRows = document.getElementById('subRows');
-const resBoard = document.getElementById('resBoard');
-const fourthMark = document.getElementById('fourthMark');
-
-function createSubRow(name = '', mark = '') {
-  const row = document.createElement('div');
-  row.className = 'sub-row';
-  row.innerHTML = `
-    <input type="text" class="sub-name" placeholder="বিষয়ের নাম (যেমন: গণিত)" value="${name}">
-    <input type="text" inputmode="decimal" class="sub-mark" placeholder="নম্বর (০-১০০)" value="${mark}">
-    <button type="button" class="sub-del" title="বাদ দিন">×</button>`;
-  subRows.appendChild(row);
-}
-
-function initBoardRows() {
-  subRows.innerHTML = '';
-  ['বাংলা', 'ইংরেজি', 'গণিত', 'বিজ্ঞান / বিভাগীয় ১', 'বিভাগীয় ২'].forEach(s => createSubRow(s, ''));
-}
-initBoardRows();
-
-document.getElementById('gpaModeTabs').addEventListener('click', e => {
-  const btn = e.target.closest('[data-mode]');
-  if (!btn) return;
-  const isBoard = btn.dataset.mode === 'board';
-  document.querySelectorAll('#gpaModeTabs .gpa-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
-  g.hidden = isBoard;
-  gBoard.hidden = !isBoard;
-});
-
-document.getElementById('addSubBtn').addEventListener('click', () => createSubRow('', ''));
-subRows.addEventListener('click', e => {
-  const del = e.target.closest('.sub-del');
-  if (del && subRows.children.length > 1) del.parentElement.remove();
-});
-
-document.getElementById('boardReset').addEventListener('click', () => {
-  initBoardRows();
-  fourthMark.value = '';
-  resBoard.className = 'gpa-output';
-  resBoard.innerHTML = '';
-});
-
-gBoard.addEventListener('submit', e => {
-  e.preventDefault();
-  const rows = [...subRows.querySelectorAll('.sub-row')];
-  const items = [];
-  for (let i = 0; i < rows.length; i++) {
-    const rawM = bnToEn(rows[i].querySelector('.sub-mark').value).trim();
-    if (!rawM) continue;
-    const val = Number(rawM);
-    if (Number.isNaN(val) || val < 0 || val > 100) {
-      resBoard.className = 'gpa-output show warn';
-      resBoard.innerHTML = 'প্রতিটি বিষয়ের নম্বর ০ থেকে ১০০ এর মধ্যে হতে হবে।';
-      return;
-    }
-    const nm = rows[i].querySelector('.sub-name').value.trim() || `বিষয় ${i + 1}`;
-    items.push({ nm, m: val, ...getGradeInfo(val) });
-  }
-  if (!items.length) {
-    resBoard.className = 'gpa-output show warn';
-    resBoard.innerHTML = 'কমপক্ষে একটি বিষয়ের নম্বর লিখুন।';
-    return;
-  }
-
-  let bonus = 0;
-  let fourthHtml = '';
-  const fRaw = bnToEn(fourthMark.value).trim();
-  if (fRaw) {
-    const fVal = Number(fRaw);
-    if (Number.isNaN(fVal) || fVal < 0 || fVal > 100) {
-      resBoard.className = 'gpa-output show warn';
-      resBoard.innerHTML = 'চতুর্থ বিষয়ের নম্বর ০ থেকে ১০০ এর মধ্যে হতে হবে।';
-      return;
-    }
-    const fg = getGradeInfo(fVal);
-    bonus = Math.max(0, fg.pt - 2);
-    fourthHtml = `<span class="gpa-chip" style="border-color:#eab308;background:#fef9e7">৪র্থ বিষয়: ${fVal} (${fg.lg}, বোনাস +${bonus.toFixed(1)})</span>`;
-  }
-
-  const chipsHtml = items.map(x => `<span class="gpa-chip ${x.pt === 0 ? 'is-f' : ''}">${x.nm}: ${x.m} (${x.lg})</span>`).join('') + fourthHtml;
-  if (items.some(x => x.pt === 0)) {
-    resBoard.className = 'gpa-output show fail';
-    resBoard.innerHTML = `
-      <div class="gpa-score-row">
-        <span class="gpa-big">অকৃতকার্য (F)</span>
-        <span class="gpa-grade-pill">আবশ্যিক বিষয়ে অকৃতকার্য</span>
-      </div>
-      <div class="gpa-chips">${chipsHtml}</div>`;
-    return;
-  }
-
-  const basePts = items.reduce((s, x) => s + x.pt, 0);
-  const withoutFourth = basePts / items.length;
-  const finalGpa = Math.min(5.0, (basePts + bonus) / items.length);
-  const pct = Math.min(100, Math.round((finalGpa / 5) * 100));
-
-  resBoard.className = 'gpa-output show pass';
-  resBoard.innerHTML = `
-    <div class="gpa-score-row">
-      <span class="gpa-big">চূড়ান্ত জিপিএ: ${finalGpa.toFixed(2)}</span>
-      <span class="gpa-grade-pill">গ্রেড: ${overallLetter(finalGpa)} • ${items.length}টি বিষয়${bonus > 0 ? ' + ৪র্থ' : ''}</span>
-    </div>
-    ${bonus > 0 ? `<div style="font-size:13px;margin-top:4px;font-weight:600">৪র্থ বিষয় ছাড়া: ${withoutFourth.toFixed(2)} → বোনাসসহ: ${finalGpa.toFixed(2)}</div>` : ''}
-    <div class="gpa-bar"><span style="width:${pct}%"></span></div>
-    <div class="gpa-chips">${chipsHtml}</div>`;
-});
-
-// Prevent native page reload if user submits before Firebase module finishes loading
+// Guard admit form until Firebase loads
 const admitFormGuard = document.getElementById('f');
 admitFormGuard.addEventListener('submit', e => {
   if (!admitFormGuard.dataset.ready) {
@@ -2840,11 +1669,10 @@ const app = initializeApp({
   appId: "1:441229808185:web:1682ead4f5ccc5bcd9f3e8"
 });
 
-// Auto-detect long polling so writes work reliably on all mobile networks & browsers
 const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
+const bnToEn = str => String(str).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 
-// Load live Notices, Routine, Teachers & Achievers from Firestore (falls back silently to defaults)
 (async function loadPublicContent() {
   try {
     const nSnap = await getDocs(collection(db, 'notices'));
@@ -2852,26 +1680,12 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(
     if (list.length) {
       list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
       const typeLabel = { urgent: 'জরুরি', exam: 'পরীক্ষা', holiday: 'ছুটি', general: 'সাধারণ' };
-      const noticeBox = document.getElementById('noticeList');
-      if (noticeBox) {
-        noticeBox.innerHTML = list.map(item => {
-          const t = ['urgent', 'exam', 'holiday'].includes(item.type) ? item.type : 'general';
-          return `<div class="notice-row ${t}">
-            <div class="notice-main">
-              <span class="notice-tag">${esc(typeLabel[t] || 'নোটিশ')}</span>
-              <span class="notice-text">${esc(item.title)}</span>
-            </div>
-            ${item.date ? `<span class="notice-date">${esc(item.date)}</span>` : ''}
-          </div>`;
-        }).join('');
-      }
-
-      // Sync scrolling notice ticker with live notices
-      const ticker = document.getElementById('tickerTrack');
-      if (ticker) {
-        const itemsHtml = list.map(item => `<a href="#notices" class="ticker-item">${esc(item.title)}</a>`).join('<span class="ticker-sep">✦</span>');
-        ticker.innerHTML = itemsHtml + '<span class="ticker-sep">✦</span>' + itemsHtml;
-      }
+      document.getElementById('noticeList').innerHTML = list.map(item => {
+        const t = ['urgent', 'exam', 'holiday'].includes(item.type) ? item.type : 'general';
+        return `<div class="notice-row ${t}"><div class="notice-main"><span class="notice-tag">${esc(typeLabel[t] || 'নোটিশ')}</span><span class="notice-text">${esc(item.title)}</span></div>${item.date ? `<span class="notice-date">${esc(item.date)}</span>` : ''}</div>`;
+      }).join('');
+      const itemsHtml = list.map(item => `<a href="#notices" class="ticker-item">${esc(item.title)}</a>`).join('<span class="ticker-sep">✦</span>');
+      document.getElementById('tickerTrack').innerHTML = itemsHtml + '<span class="ticker-sep">✦</span>' + itemsHtml;
     }
   } catch (_) {}
 
@@ -2879,101 +1693,43 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(
     const sSnap = await getDoc(doc(db, 'site_content', 'public'));
     if (!sSnap.exists()) return;
     const data = sSnap.data() || {};
-
     if (Array.isArray(data.routines) && data.routines.length) {
-      document.getElementById('routineBody').innerHTML = data.routines.map(r => `
-        <tr>
-          <td><span class="routine-cls">${esc(r.cls)}</span></td>
-          <td>${esc(r.batch)}</td>
-          <td>${esc(r.days)}</td>
-          <td class="routine-time">${esc(r.time)}</td>
-          <td>${esc(r.note || '')}</td>
-        </tr>`).join('');
+      document.getElementById('routineBody').innerHTML = data.routines.map(r => `<tr><td><span class="routine-cls">${esc(r.cls)}</span></td><td>${esc(r.batch)}</td><td>${esc(r.days)}</td><td class="routine-time">${esc(r.time)}</td><td>${esc(r.note || '')}</td></tr>`).join('');
     }
-
     if (Array.isArray(data.teachers) && data.teachers.length) {
-      document.getElementById('facultyGrid').innerHTML = data.teachers.map(t => `
-        <div class="faculty-card">
-          <div class="faculty-head">
-            <div class="faculty-avatar">${esc((t.name || 'শ').trim().charAt(0))}</div>
-            <div><h4>${esc(t.name)}</h4><span class="faculty-role">${esc(t.role || 'শিক্ষক')}</span></div>
-          </div>
-          <p class="faculty-sub">${esc(t.subject || '')}${t.edu ? `<br>${esc(t.edu)}` : ''}</p>
-        </div>`).join('');
+      document.getElementById('facultyGrid').innerHTML = data.teachers.map(t => `<div class="faculty-card"><div class="faculty-head"><div class="faculty-avatar">${esc((t.name || 'শ').trim().charAt(0))}</div><div><h4>${esc(t.name)}</h4><span class="faculty-role">${esc(t.role || 'শিক্ষক')}</span></div></div><p class="faculty-sub">${esc(t.subject || '')}${t.edu ? `<br>${esc(t.edu)}` : ''}</p></div>`).join('');
     }
-
     if (Array.isArray(data.achievers) && data.achievers.length) {
-      document.getElementById('achieverGrid').innerHTML = data.achievers.map(a => `
-        <div class="achiever-card">
-          <div class="achiever-top">
-            <span class="achiever-badge">${esc(a.result)}</span>
-            <span class="achiever-year">${esc(a.year || '')}</span>
-          </div>
-          <h4>${esc(a.name)}</h4>
-          <p class="achiever-exam">${esc(a.exam || '')}</p>
-        </div>`).join('');
+      document.getElementById('achieverGrid').innerHTML = data.achievers.map(a => `<div class="achiever-card"><div class="achiever-top"><span class="achiever-badge">${esc(a.result)}</span><span class="achiever-year">${esc(a.year || '')}</span></div><h4>${esc(a.name)}</h4><p class="achiever-exam">${esc(a.exam || '')}</p></div>`).join('');
     }
-
-    if (data.settings && typeof data.settings === 'object') {
+    if (data.settings) {
       const st = data.settings;
-      if (st.founderPhoto) {
-        const img = document.getElementById('founderPhotoImg');
-        if (img) img.src = st.founderPhoto;
-      }
-      if (st.admitBadge) {
-        const el = document.getElementById('admitBadgeText');
-        if (el) el.textContent = st.admitBadge;
-      }
-      if (st.heroAccent) {
-        const el = document.getElementById('heroAccentText');
-        if (el) el.textContent = st.heroAccent;
-      }
+      if (st.founderPhoto) document.getElementById('founderPhotoImg').src = st.founderPhoto;
+      if (st.admitBadge) document.getElementById('admitBadgeText').textContent = st.admitBadge;
+      if (st.heroAccent) document.getElementById('heroAccentText').textContent = st.heroAccent;
       if (st.phone1) {
-        const hl = document.getElementById('hotlineLink');
-        const cp1 = document.getElementById('contactPhone1');
-        if (hl) { hl.href = 'tel:' + st.phone1; hl.textContent = st.phone1; }
-        if (cp1) { cp1.href = 'tel:' + st.phone1; cp1.textContent = '📞 ' + st.phone1; }
+        document.getElementById('hotlineLink').href = 'tel:' + st.phone1;
+        document.getElementById('hotlineLink').textContent = st.phone1;
+        document.getElementById('contactPhone1').href = 'tel:' + st.phone1;
+        document.getElementById('contactPhone1').textContent = '📞 ' + st.phone1;
       }
       if (st.phone2) {
-        const cp2 = document.getElementById('contactPhone2');
-        if (cp2) { cp2.href = 'tel:' + st.phone2; cp2.textContent = '📞 ' + st.phone2; }
+        document.getElementById('contactPhone2').href = 'tel:' + st.phone2;
+        document.getElementById('contactPhone2').textContent = '📞 ' + st.phone2;
       }
     }
-
-    if (data.countdown && window.__agragatiSync) {
+    if (window.__agragatiSync) {
       window.__agragatiSync.setCountdown(data.countdown);
-    }
-
-    if (Array.isArray(data.tips) && data.tips.length && window.__agragatiSync) {
       window.__agragatiSync.setTips(data.tips);
+      window.__agragatiSync.setFees(data.feeStructure, data.settings && data.settings.hideFees);
+      window.__agragatiSync.setResources(data.resources);
+      window.__agragatiSync.setQuizzes(data.quizzes);
     }
-
     if (Array.isArray(data.reviews) && data.reviews.length) {
-      const rg = document.getElementById('reviewsGrid');
-      if (rg) {
-        rg.innerHTML = data.reviews.map(r => `
-          <div class="review-card">
-            <div>
-              <div class="review-stars" aria-label="৫ স্টার রেটিং">★★★★★</div>
-              <p class="review-text">“${esc(r.text)}”</p>
-            </div>
-            <div class="review-meta">
-              <div class="review-avatar">${esc((r.author || 'অ').trim().charAt(0))}</div>
-              <div><b>${esc(r.author)}</b><small>${esc(r.meta || '')}</small></div>
-            </div>
-          </div>`).join('');
-      }
+      document.getElementById('reviewsGrid').innerHTML = data.reviews.map(r => `<div class="review-card"><div><div class="review-stars">★★★★★</div><p class="review-text">“${esc(r.text)}”</p></div><div class="review-meta"><div class="review-avatar">${esc((r.author || 'অ').trim().charAt(0))}</div><div><b>${esc(r.author)}</b><small>${esc(r.meta || '')}</small></div></div></div>`).join('');
     }
-
     if (Array.isArray(data.faqs) && data.faqs.length) {
-      const fl = document.getElementById('faqList');
-      if (fl) {
-        fl.innerHTML = data.faqs.map((fq, idx) => `
-          <div class="faq-item ${idx === 0 ? 'open' : ''}">
-            <button type="button" class="faq-q">${esc(fq.q)}<span class="faq-icon">+</span></button>
-            <div class="faq-a">${esc(fq.a)}</div>
-          </div>`).join('');
-      }
+      document.getElementById('faqList').innerHTML = data.faqs.map((fq, i) => `<div class="faq-item ${i === 0 ? 'open' : ''}"><button type="button" class="faq-q">${esc(fq.q)}<span class="faq-icon">+</span></button><div class="faq-a">${esc(fq.a)}</div></div>`).join('');
     }
   } catch (_) {}
 })();
@@ -2984,27 +1740,14 @@ const c = document.getElementById('c');
 const m = document.getElementById('m');
 const o = document.getElementById('o');
 const submitBtn = document.getElementById('submitBtn');
-const bnToEn = str => String(str).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
-
 f.dataset.ready = '1';
 
 f.addEventListener('submit', async e => {
   e.preventDefault();
   const nameVal = n.value.trim();
   const phoneVal = bnToEn(m.value).replace(/[\s-]/g, '');
-
-  if (!nameVal) {
-    o.className = 'form-status show error';
-    o.textContent = 'দয়া করে শিক্ষার্থীর নাম লিখুন।';
-    n.focus();
-    return;
-  }
-  if (!/^[0-9+]{11,14}$/.test(phoneVal)) {
-    o.className = 'form-status show error';
-    o.textContent = 'সঠিক মোবাইল নম্বর দিন (১১ থেকে ১৪ সংখ্যা)।';
-    m.focus();
-    return;
-  }
+  if (!nameVal) { o.className = 'form-status show error'; o.textContent = 'দয়া করে শিক্ষার্থীর নাম লিখুন।'; n.focus(); return; }
+  if (!/^[0-9+]{11,14}$/.test(phoneVal)) { o.className = 'form-status show error'; o.textContent = 'সঠিক মোবাইল নম্বর দিন (১১ থেকে ১৪ সংখ্যা)।'; m.focus(); return; }
 
   submitBtn.disabled = true;
   submitBtn.textContent = 'পাঠানো হচ্ছে...';
@@ -3012,19 +1755,13 @@ f.addEventListener('submit', async e => {
   o.textContent = 'আপনার আবেদন পাঠানো হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...';
 
   try {
-    await addDoc(collection(db, 'applications'), {
-      name: nameVal,
-      cls: c.value,
-      phone: phoneVal,
-      at: serverTimestamp()
-    });
+    await addDoc(collection(db, 'applications'), { name: nameVal, cls: c.value, phone: phoneVal, at: serverTimestamp() });
     const submittedCls = c.value;
     f.reset();
-    const waConfirmMsg = `আসসালামু আলাইকুম। আমি অগ্রগতি কোচিং সেন্টারের ওয়েবসাইটে ভর্তির আবেদন করেছি।\nশিক্ষার্থীর নাম: ${nameVal}\nশ্রেণি: ${submittedCls}\nমোবাইল: ${phoneVal}`;
+    const waMsg = `আসসালামু আলাইকুম। আমি অগ্রগতি কোচিং সেন্টারের ওয়েবসাইটে ভর্তির আবেদন করেছি।\nশিক্ষার্থীর নাম: ${nameVal}\nশ্রেণি: ${submittedCls}\nমোবাইল: ${phoneVal}`;
     o.className = 'form-status show success';
-    o.innerHTML = `আপনার আবেদন সফলভাবে জমা হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।<br><a target="_blank" rel="noopener noreferrer" href="https://wa.me/8801337720491?text=${encodeURIComponent(waConfirmMsg)}" style="display:inline-block;margin-top:8px;color:inherit;text-decoration:underline;font-weight:700">💬 দ্রুত নিশ্চিত করতে হোয়াটসঅ্যাপেও পাঠাতে পারেন →</a>`;
+    o.innerHTML = `আপনার আবেদন সফলভাবে জমা হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।<br><a target="_blank" rel="noopener noreferrer" href="https://wa.me/8801337720491?text=${encodeURIComponent(waMsg)}" style="display:inline-block;margin-top:8px;color:inherit;text-decoration:underline;font-weight:700">💬 দ্রুত নিশ্চিত করতে হোয়াটসঅ্যাপেও পাঠাতে পারেন →</a>`;
   } catch (err) {
-    console.error('Application submit failed:', err);
     const code = err && err.code ? ` (${err.code})` : '';
     o.className = 'form-status show error';
     o.innerHTML = `আবেদন জমা হয়নি${code}। সরাসরি ফোন করুন: <a href="tel:01337720491" style="color:inherit;text-decoration:underline">01337720491</a>`;
