@@ -1432,7 +1432,6 @@ main{max-width:1140px;margin:0 auto;padding:24px 20px 44px}
 [data-theme="dark"] .btn-navy,[data-theme="dark"] .prog-tab.active{background:var(--gold);color:#06172e;border-color:var(--gold)}
 [data-theme="dark"] .btn-navy:hover{background:#facc15}
 [data-theme="dark"] .btn-soft,[data-theme="dark"] .sub-del{background:var(--surface-alt);color:#e2e8f0}
-[data-theme="dark"] .nav-links{background:var(--surface)}
 
 /* Footer */
 footer{
@@ -1555,8 +1554,8 @@ footer{
     </div>
     <div class="utility-right">
       <span class="status-pill" id="liveOpenStatus"><span class="status-dot"></span> শনি – বৃহস্পতি: সকাল ৬:৩০ – সন্ধ্যা ৬:৩০</span>
-      <span class="admit-badge"><span class="pulse-dot"></span> ভর্তি চলছে (১ম–১২শ শ্রেণি)</span>
-      <span class="utility-item">হটলাইন: <a href="tel:01337720491">01337720491</a></span>
+      <span class="admit-badge"><span class="pulse-dot"></span> <span id="admitBadgeText">ভর্তি চলছে (১ম–১২শ শ্রেণি)</span></span>
+      <span class="utility-item">হটলাইন: <a href="tel:01337720491" id="hotlineLink">01337720491</a></span>
     </div>
   </div>
 </div>
@@ -1627,7 +1626,7 @@ footer{
     <div class="hero-grid">
       <div>
         <div class="bismillah">বিসমিল্লাহির রহমানির রহিম • জ্ঞান ও নৈতিকতায় অবিরাম অগ্রগতি</div>
-        <h1>ভিত্তি হোক মজবুত,<br><span class="hero-accent">লক্ষ্য হোক আকাশছোঁয়া</span></h1>
+        <h1>ভিত্তি হোক মজবুত,<br><span class="hero-accent" id="heroAccentText">লক্ষ্য হোক আকাশছোঁয়া</span></h1>
         <p class="lead">১ম থেকে ১২শ শ্রেণি পর্যন্ত অভিজ্ঞ শিক্ষকমণ্ডলীর তত্ত্বাবধানে সুশৃঙ্খল, নিয়মিত ও মানসম্মত পাঠদান।</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#admit">
@@ -1673,6 +1672,61 @@ footer{
             </div>
             <span class="track-tag">১১শ – ১২শ</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Highlights Strip -->
+  <div class="stats" aria-label="মূল বৈশিষ্ট্যসমূহ">
+    <div class="stat-card">
+      <div class="stat-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div><b>১ম – ১২শ শ্রেণি</b><span>সকল বিভাগ ও স্পেশাল ব্যাচ</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div><b>সপ্তাহে ৬ দিন</b><span>শনি থেকে বৃহস্পতি নিয়মিত ক্লাস</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <div><b>অধ্যায়ভিত্তিক পরীক্ষা</b><span>নিয়মিত মূল্যায়ন ও ফলাফল আপডেট</span></div>
+    </div>
+  </div>
+
+  <!-- Live Notice Board -->
+  <section class="section reveal" id="notices" style="margin-top:34px">
+    <div class="notice-board">
+      <div class="notice-top">
+        <h2 class="notice-title">📌 নোটিশ বোর্ড</h2>
+        <span class="live-pill"><i></i> লাইভ আপডেট</span>
+      </div>
+      <div id="noticeList" class="notice-list">
+        <div class="notice-row urgent">
+          <div class="notice-main">
+            <span class="notice-tag">জরুরি</span>
+            <span class="notice-text">১ম থেকে ১২শ শ্রেণির নতুন ব্যাচে ভর্তি চলছে — সরাসরি অফিসে বা অনলাইনে আবেদন করুন।</span>
+          </div>
+          <span class="notice-date">ভর্তি চলছে</span>
+        </div>
+        <div class="notice-row exam">
+          <div class="notice-main">
+            <span class="notice-tag">পরীক্ষা</span>
+            <span class="notice-text">প্রতি সপ্তাহে অধ্যায়ভিত্তিক পরীক্ষা নেওয়া হয় এবং অভিভাবকদের ফলাফল জানানো হয়।</span>
+          </div>
+          <span class="notice-date">নিয়মিত</span>
+        </div>
+        <div class="notice-row holiday">
+          <div class="notice-main">
+            <span class="notice-tag">ছুটি</span>
+            <span class="notice-text">শুক্রবার সাপ্তাহিক ছুটি; শনিবার থেকে বৃহস্পতিবার নিয়মিত পাঠদান চলে।</span>
+          </div>
+          <span class="notice-date">সাপ্তাহিক</span>
         </div>
       </div>
     </div>
@@ -1724,6 +1778,7 @@ footer{
       <div class="founder-media">
         <!-- জয়নুল আবেদীনের ছবিটি 'photo.jpg' নামে index.html-এর পাশে রাখুন, অথবা নিচের src-এ ছবির সরাসরি URL লিংক বসান -->
         <img
+          id="founderPhotoImg"
           src="photo.jpg"
           alt="মোঃ জয়নুল আবেদীন"
           onerror="if(!this.dataset.step){this.dataset.step='1';this.src='image_16b841.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='https://placehold.co/300x300/0b2545/eab308?text=photo.jpg';}"
@@ -1955,7 +2010,7 @@ footer{
       <h2>অভিভাবক ও শিক্ষার্থীদের মতামত</h2>
       <p>আমাদের নিয়মিত পাঠদান, শৃঙ্খলা ও যত্নশীল তত্ত্বাবধান নিয়ে সবার অভিজ্ঞতা</p>
     </div>
-    <div class="reviews-grid">
+    <div class="reviews-grid" id="reviewsGrid">
       <div class="review-card">
         <div>
           <div class="review-stars" aria-label="৫ স্টার রেটিং">★★★★★</div>
@@ -2149,8 +2204,8 @@ footer{
         <div>
           <h3>ফোন ও হোয়াটসঅ্যাপ</h3>
           <div class="phone-list">
-            <a class="phone-chip" href="tel:01337720491">📞 01337720491</a>
-            <a class="phone-chip" href="tel:01772118047">📞 01772118047</a>
+            <a class="phone-chip" id="contactPhone1" href="tel:01337720491">📞 01337720491</a>
+            <a class="phone-chip" id="contactPhone2" href="tel:01772118047">📞 01772118047</a>
             <a class="phone-chip" target="_blank" rel="noopener noreferrer" style="background:#ecfdf5;border-color:#a7f3d0;color:#15803d" href="https://wa.me/8801337720491?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%85%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%97%E0%A6%A4%E0%A6%BF%20%E0%A6%95%E0%A7%8B%E0%A6%9A%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4">💬 হোয়াটসঅ্যাপ</a>
           </div>
         </div>
@@ -2418,24 +2473,33 @@ themeToggle.addEventListener('click', () => {
 // Live Exam Countdown & Daily Study Tips
 const enToBn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 let activeCdKey = 'weekly';
+const CD_CONFIG = { weeklyDay: 4, sscDate: '', hscDate: '', annualDate: '' };
+const BN_WEEKDAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
 
 function getNextTarget(key) {
   const now = new Date();
   if (key === 'weekly') {
     const t = new Date(now);
-    const day = t.getDay(); // 4 = Thursday
-    let add = (4 - day + 7) % 7;
+    const targetDay = Number(CD_CONFIG.weeklyDay ?? 4);
+    const day = t.getDay();
+    let add = (targetDay - day + 7) % 7;
     t.setDate(t.getDate() + add);
     t.setHours(15, 0, 0, 0);
     if (t <= now) t.setDate(t.getDate() + 7);
-    return { target: t, label: 'আগামী বৃহস্পতিবারের সাপ্তাহিক অধ্যায়ভিত্তিক পরীক্ষার বাকি সময়।' };
+    const dayName = BN_WEEKDAYS[targetDay] || 'বৃহস্পতিবার';
+    return { target: t, label: `আগামী ${dayName}ের সাপ্তাহিক অধ্যায়ভিত্তিক পরীক্ষার বাকি সময়।` };
   }
+  const customMap = { ssc: CD_CONFIG.sscDate, hsc: CD_CONFIG.hscDate, annual: CD_CONFIG.annualDate };
   const presets = {
     ssc: { m: 1, d: 15, text: 'সম্ভাব্য এসএসসি বোর্ড পরীক্ষার প্রস্তুতির বাকি সময়।' },
     hsc: { m: 5, d: 26, text: 'সম্ভাব্য এইচএসসি বোর্ড পরীক্ষার প্রস্তুতির বাকি সময়।' },
     annual: { m: 10, d: 20, text: 'বার্ষিক পরীক্ষার চূড়ান্ত প্রস্তুতির বাকি সময়।' }
   };
   const cfg = presets[key] || presets.ssc;
+  if (customMap[key] && /^\d{4}-\d{2}-\d{2}$/.test(customMap[key])) {
+    const [cy, cm, cd] = customMap[key].split('-').map(Number);
+    return { target: new Date(cy, cm - 1, cd, 10, 0, 0), label: cfg.text };
+  }
   let target = new Date(now.getFullYear(), cfg.m, cfg.d, 10, 0, 0);
   if (target <= now) target = new Date(now.getFullYear() + 1, cfg.m, cfg.d, 10, 0, 0);
   return { target, label: cfg.text };
@@ -2484,6 +2548,27 @@ document.getElementById('nextTipBtn').addEventListener('click', () => {
   renderTip();
 });
 
+// Bridge for live Firestore updates from module script
+window.__agragatiSync = {
+  setCountdown(cfg) {
+    if (!cfg || typeof cfg !== 'object') return;
+    if (cfg.weeklyDay !== undefined && cfg.weeklyDay !== '') CD_CONFIG.weeklyDay = Number(cfg.weeklyDay);
+    if (cfg.sscDate) CD_CONFIG.sscDate = cfg.sscDate;
+    if (cfg.hscDate) CD_CONFIG.hscDate = cfg.hscDate;
+    if (cfg.annualDate) CD_CONFIG.annualDate = cfg.annualDate;
+    updateCountdown();
+  },
+  setTips(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    STUDY_TIPS.length = 0;
+    list.forEach(t => { if (t && t.q) STUDY_TIPS.push({ q: t.q, a: t.a || '— অগ্রগতি স্টাডি গাইড' }); });
+    if (STUDY_TIPS.length) {
+      tipIdx = 0;
+      renderTip();
+    }
+  }
+};
+
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
   siteHeader.classList.toggle('scrolled', y > 12);
@@ -2517,36 +2602,37 @@ if ('IntersectionObserver' in window) {
         revealObs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-  const sections = ['notices', 'teachers', 'programs', 'routine', 'rules', 'features', 'achievers', 'gpa', 'admit', 'faq', 'contact']
-    .map(id => document.getElementById(id))
-    .filter(Boolean);
-  const navObs = new IntersectionObserver(entries => {
+  const navMap = new Map();
+  navLinks.querySelectorAll('a[href^="#"]').forEach(a => {
+    const id = a.getAttribute('href').slice(1);
+    if (id) navMap.set(id, a);
+  });
+  const secObs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        navLinks.querySelectorAll('a[href^="#"]').forEach(a => {
-          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-        });
+      if (entry.isIntersecting && navMap.has(entry.target.id)) {
+        navMap.forEach(a => a.classList.remove('active'));
+        navMap.get(entry.target.id).classList.add('active');
       }
     });
   }, { rootMargin: '-35% 0px -55% 0px' });
-  sections.forEach(sec => navObs.observe(sec));
+  navMap.forEach((_, id) => {
+    const sec = document.getElementById(id);
+    if (sec) secObs.observe(sec);
+  });
 } else {
   document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
 }
 
-// Convert Bengali digits to English digits
-const bnToEn = str => String(str).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
-
-// GPA Calculator with visual progress bar & breakdown
+// GPA Calculator (Quick + Board Mode)
 const g = document.getElementById('g');
 const marksInput = document.getElementById('marks');
 const res = document.getElementById('res');
-const gpaReset = document.getElementById('gpaReset');
 const gpaSample = document.getElementById('gpaSample');
+const gpaReset = document.getElementById('gpaReset');
+const bnToEn = str => String(str).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 
 function getGradeInfo(mark) {
   if (mark >= 80) return { pt: 5.0, lg: 'A+' };
@@ -2766,16 +2852,19 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(
     if (list.length) {
       list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
       const typeLabel = { urgent: 'জরুরি', exam: 'পরীক্ষা', holiday: 'ছুটি', general: 'সাধারণ' };
-      document.getElementById('noticeList').innerHTML = list.map(item => {
-        const t = ['urgent', 'exam', 'holiday'].includes(item.type) ? item.type : 'general';
-        return `<div class="notice-row ${t}">
-          <div class="notice-main">
-            <span class="notice-tag">${esc(typeLabel[t] || 'নোটিশ')}</span>
-            <span class="notice-text">${esc(item.title)}</span>
-          </div>
-          ${item.date ? `<span class="notice-date">${esc(item.date)}</span>` : ''}
-        </div>`;
-      }).join('');
+      const noticeBox = document.getElementById('noticeList');
+      if (noticeBox) {
+        noticeBox.innerHTML = list.map(item => {
+          const t = ['urgent', 'exam', 'holiday'].includes(item.type) ? item.type : 'general';
+          return `<div class="notice-row ${t}">
+            <div class="notice-main">
+              <span class="notice-tag">${esc(typeLabel[t] || 'নোটিশ')}</span>
+              <span class="notice-text">${esc(item.title)}</span>
+            </div>
+            ${item.date ? `<span class="notice-date">${esc(item.date)}</span>` : ''}
+          </div>`;
+        }).join('');
+      }
 
       // Sync scrolling notice ticker with live notices
       const ticker = document.getElementById('tickerTrack');
@@ -2823,6 +2912,68 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(
           <h4>${esc(a.name)}</h4>
           <p class="achiever-exam">${esc(a.exam || '')}</p>
         </div>`).join('');
+    }
+
+    if (data.settings && typeof data.settings === 'object') {
+      const st = data.settings;
+      if (st.founderPhoto) {
+        const img = document.getElementById('founderPhotoImg');
+        if (img) img.src = st.founderPhoto;
+      }
+      if (st.admitBadge) {
+        const el = document.getElementById('admitBadgeText');
+        if (el) el.textContent = st.admitBadge;
+      }
+      if (st.heroAccent) {
+        const el = document.getElementById('heroAccentText');
+        if (el) el.textContent = st.heroAccent;
+      }
+      if (st.phone1) {
+        const hl = document.getElementById('hotlineLink');
+        const cp1 = document.getElementById('contactPhone1');
+        if (hl) { hl.href = 'tel:' + st.phone1; hl.textContent = st.phone1; }
+        if (cp1) { cp1.href = 'tel:' + st.phone1; cp1.textContent = '📞 ' + st.phone1; }
+      }
+      if (st.phone2) {
+        const cp2 = document.getElementById('contactPhone2');
+        if (cp2) { cp2.href = 'tel:' + st.phone2; cp2.textContent = '📞 ' + st.phone2; }
+      }
+    }
+
+    if (data.countdown && window.__agragatiSync) {
+      window.__agragatiSync.setCountdown(data.countdown);
+    }
+
+    if (Array.isArray(data.tips) && data.tips.length && window.__agragatiSync) {
+      window.__agragatiSync.setTips(data.tips);
+    }
+
+    if (Array.isArray(data.reviews) && data.reviews.length) {
+      const rg = document.getElementById('reviewsGrid');
+      if (rg) {
+        rg.innerHTML = data.reviews.map(r => `
+          <div class="review-card">
+            <div>
+              <div class="review-stars" aria-label="৫ স্টার রেটিং">★★★★★</div>
+              <p class="review-text">“${esc(r.text)}”</p>
+            </div>
+            <div class="review-meta">
+              <div class="review-avatar">${esc((r.author || 'অ').trim().charAt(0))}</div>
+              <div><b>${esc(r.author)}</b><small>${esc(r.meta || '')}</small></div>
+            </div>
+          </div>`).join('');
+      }
+    }
+
+    if (Array.isArray(data.faqs) && data.faqs.length) {
+      const fl = document.getElementById('faqList');
+      if (fl) {
+        fl.innerHTML = data.faqs.map((fq, idx) => `
+          <div class="faq-item ${idx === 0 ? 'open' : ''}">
+            <button type="button" class="faq-q">${esc(fq.q)}<span class="faq-icon">+</span></button>
+            <div class="faq-a">${esc(fq.a)}</div>
+          </div>`).join('');
+      }
     }
   } catch (_) {}
 })();
