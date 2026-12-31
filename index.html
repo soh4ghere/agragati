@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="bn"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>অগ্রগতি কোচিং সেন্টার</title>
+<meta name="claude:search" content="অগ্রগতি কোচিং সেন্টারের এক পাতার বাংলা ওয়েবসাইট। কোর্স, পড়ানোর ধাপ ও ভর্তির তথ্য দেখা যায়, আর ভর্তির বার্তা তৈরি করা যায়।">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7faf9;--ink:#0d3b3a;--mid:#0f766e;--sun:#ffc933;--line:#c9dedb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c2221;--ink:#e6f4f1;--mid:#5eead4;--line:#24514d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c2221;--ink:#e6f4f1;--mid:#5eead4;--line:#24514d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 'Hind Siliguri',sans-serif}
+main,header,footer{max-width:920px;margin:auto;padding:20px}
+h1,h2,.logo{font-family:'Baloo Da 2','Hind Siliguri',sans-serif;line-height:1.35}
+.logo{font-size:24px}
+h1{font-size:clamp(38px,8vw,68px);margin:20px 0}
+h2{font-size:30px;margin:56px 0 12px}
+a.btn,button{display:inline-block;background:var(--sun);color:#0d3b3a;border:0;border-radius:8px;padding:11px 24px;font:600 17px 'Hind Siliguri',sans-serif;text-decoration:none;cursor:pointer}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;margin-top:40px}
+.steps div{background:#0f766e;color:#fff;border-radius:8px 8px 0 0;padding:12px;font-weight:600;border-top:6px solid var(--sun)}
+.steps div:nth-child(1){height:90px}.steps div:nth-child(2){height:130px}.steps div:nth-child(3){height:170px}.steps div:nth-child(4){height:210px}
+dl{margin:0}
+dl div{display:flex;flex-wrap:wrap;gap:4px 24px;border-bottom:1px solid var(--line);padding:16px 0}
+dt{font-weight:600;font-size:21px;width:220px;color:var(--mid)}dd{margin:0;flex:1;min-width:220px}
+form{display:grid;gap:12px;max-width:440px}
+input,select,textarea{width:100%;padding:10px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+footer{border-top:1px solid var(--line);margin-top:56px}
+</style></head><body>
+<header><div class="logo">অগ্রগতি কোচিং সেন্টার</div></header>
+<main>
+<h1>প্রতিদিন এক ধাপ এগিয়ে</h1>
+<p>নিয়মিত ক্লাস, সাপ্তাহিক পরীক্ষা আর যত্ন নিয়ে দুর্বলতা দূর করা।</p>
+<a class="btn" href="#admit">ভর্তি হতে চাই</a>
+<div class="steps"><div>বুঝি</div><div>চর্চা করি</div><div>পরীক্ষা দিই</div><div>এগিয়ে যাই</div></div>
+
+<h2>আমাদের কোর্স</h2>
+<dl>
+<div><dt>৬ষ্ঠ থেকে ৮ম শ্রেণি</dt><dd>গণিত, ইংরেজি ও বিজ্ঞানের ভিত মজবুত করা।</dd></div>
+<div><dt>এসএসসি</dt><dd>অধ্যায়ভিত্তিক ক্লাস, সৃজনশীল অনুশীলন ও মডেল টেস্ট।</dd></div>
+<div><dt>এইচএসসি</dt><dd>বিষয়ভিত্তিক পাঠ, নোট ও বোর্ড পরীক্ষার প্রস্তুতি।</dd></div>
+<div><dt>ভর্তি প্রস্তুতি</dt><dd>বাংলা, ইংরেজি ও সাধারণ জ্ঞানের ক্লাস এবং টাইমড পরীক্ষা।</dd></div>
+</dl>
+
+<h2 id="admit">ভর্তির আবেদন</h2>
+<p>তথ্য লিখে বার্তা তৈরি করুন, তারপর কপি করে কোচিংয়ে পাঠান বা অফিসে দেখান।</p>
+<form id="f">
+<label>শিক্ষার্থীর নাম<input id="n" required></label>
+<label>কোর্স<select id="c"><option>৬ষ্ঠ থেকে ৮ম শ্রেণি</option><option>এসএসসি</option><option>এইচএসসি</option><option>ভর্তি প্রস্তুতি</option></select></label>
+<label>অভিভাবকের মোবাইল<input id="m" type="tel" required></label>
+<button>বার্তা তৈরি করুন</button>
+<textarea id="o" rows="4" readonly hidden aria-label="তৈরি বার্তা"></textarea>
+</form>
+
+<h2>যোগাযোগ</h2>
+<p>ঠিকানা: [আপনার ঠিকানা]<br>ফোন: [আপনার ফোন নম্বর]<br>অফিস সময়: [সময়]</p>
+</main>
+<footer>© ২০২৬ অগ্রগতি কোচিং সেন্টার</footer>
+<script>
+f.onsubmit=e=>{e.preventDefault();o.hidden=false;o.value=`আসসালামু আলাইকুম। আমি ভর্তি হতে আগ্রহী।\nনাম: ${n.value}\nকোর্স: ${c.value}\nমোবাইল: ${m.value}`;o.select()};
+</script>
+</body></html>
