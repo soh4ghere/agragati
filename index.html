@@ -32,6 +32,25 @@
   --shadow-lg:0 24px 56px rgba(6,23,46,.18);
   --radius:18px;
 }
+[data-theme="dark"]{
+  --navy:#f8fafc;
+  --navy-deep:#040d1c;
+  --navy-soft:#93c5fd;
+  --bg:#0b1324;
+  --surface:#121e33;
+  --surface-alt:#1a2942;
+  --text:#e2e8f0;
+  --muted:#94a3b8;
+  --border:#263754;
+  --gold-tint:rgba(234,179,8,.14);
+  --green:#4ade80;
+  --green-bg:rgba(22,163,74,.16);
+  --red:#fb7185;
+  --red-bg:rgba(225,29,72,.16);
+  --shadow-xs:0 1px 3px rgba(0,0,0,.35);
+  --shadow-sm:0 6px 20px rgba(0,0,0,.38);
+  --shadow-md:0 14px 36px rgba(0,0,0,.45);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{
@@ -79,12 +98,93 @@ button,input,select{font:inherit}
   font-size:12.5px;
   font-weight:600;
 }
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:1px 10px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  background:rgba(34,197,94,.16);
+  color:#86efac;
+  border:1px solid rgba(34,197,94,.35);
+}
+.status-pill.closed{
+  background:rgba(248,113,113,.15);
+  color:#fecaca;
+  border-color:rgba(248,113,113,.35);
+}
+.status-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:currentColor;
+  display:inline-block;
+}
 .pulse-dot{
   width:7px;
   height:7px;
   border-radius:50%;
   background:#fde047;
   display:inline-block;
+}
+
+/* Live Notice Ticker Strip */
+.ticker-bar{
+  background:linear-gradient(90deg,#fef9e7,#fffbeb,#fef9e7);
+  border-bottom:1px solid #fde68a;
+  color:var(--navy);
+  font-size:14px;
+}
+.ticker-inner{
+  max-width:1140px;
+  margin:0 auto;
+  padding:7px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  overflow:hidden;
+}
+.ticker-label{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--navy);
+  color:#fde047;
+  font-size:12.5px;
+  font-weight:700;
+  padding:2px 11px;
+  border-radius:999px;
+}
+.ticker-viewport{
+  overflow:hidden;
+  flex:1;
+  min-width:0;
+  mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+}
+.ticker-track{
+  display:inline-flex;
+  align-items:center;
+  gap:36px;
+  white-space:nowrap;
+  animation:tickerMove 30s linear infinite;
+}
+.ticker-bar:hover .ticker-track{animation-play-state:paused}
+.ticker-item{
+  color:var(--navy);
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.ticker-item:hover{color:var(--navy-soft);text-decoration:underline}
+.ticker-sep{color:var(--gold-hover);font-weight:700}
+@keyframes tickerMove{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
 }
 
 /* Header */
@@ -96,9 +196,20 @@ button,input,select{font:inherit}
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--border);
-  transition:box-shadow .2s ease;
+  transition:box-shadow .2s ease,background .2s ease;
 }
+[data-theme="dark"] .site-header{background:rgba(11,19,36,.92)}
 .site-header.scrolled{box-shadow:0 8px 28px rgba(11,37,69,.08)}
+.scroll-progress{
+  position:absolute;
+  left:0;
+  bottom:-1px;
+  height:3px;
+  width:0%;
+  background:linear-gradient(90deg,var(--gold),#facc15,#38bdf8);
+  transition:width .08s linear;
+  pointer-events:none;
+}
 .header-inner{
   max-width:1140px;
   margin:0 auto;
@@ -149,6 +260,26 @@ button,input,select{font:inherit}
   box-shadow:0 4px 12px rgba(11,37,69,.18);
 }
 .nav-links a.nav-cta:hover{background:var(--navy-soft);color:#fff}
+[data-theme="dark"] .nav-links a.nav-cta{background:var(--gold);color:#06172e}
+[data-theme="dark"] .nav-links a.nav-cta:hover{background:#facc15;color:#06172e}
+[data-theme="dark"] .nav-links a:hover,[data-theme="dark"] .nav-links a.active{background:rgba(147,197,253,.14);color:#fff}
+[data-theme="dark"] .nav-links a.nav-admin:hover{background:var(--surface-alt);color:#fff;border-color:var(--gold)}
+
+.header-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.theme-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
+  border-radius:11px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--navy);
+  cursor:pointer;
+  transition:all .16s ease;
+}
+.theme-btn:hover{border-color:var(--gold);background:var(--gold-tint)}
 
 .menu-btn{
   display:none;
@@ -158,7 +289,7 @@ button,input,select{font:inherit}
   height:42px;
   border-radius:11px;
   border:1px solid var(--border);
-  background:#fff;
+  background:var(--surface);
   color:var(--navy);
   cursor:pointer;
 }
@@ -215,6 +346,18 @@ main{max-width:1140px;margin:0 auto;padding:24px 20px 44px}
   margin:0 0 14px;
   font-weight:700;
   letter-spacing:-.5px;
+}
+.hero-accent{
+  background:linear-gradient(90deg,#fde047,#fef08a,#ffffff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+[data-theme="dark"] .hero{
+  background:
+    radial-gradient(circle at 88% 12%,rgba(37,99,235,.32),transparent 46%),
+    radial-gradient(circle at 12% 90%,rgba(234,179,8,.14),transparent 42%),
+    linear-gradient(135deg,#040d1c 0%,#0b2545 58%,#133b6e 100%);
 }
 .hero p.lead{
   font-size:clamp(16.5px,1.8vw,19px);
@@ -679,6 +822,618 @@ main{max-width:1140px;margin:0 auto;padding:24px 20px 44px}
 .contact-card p{margin:0;color:var(--muted)}
 .phone-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
+/* Live Notice Board */
+.notice-board{
+  background:var(--surface);
+  border-radius:20px;
+  border:1px solid var(--border);
+  border-top:4px solid var(--gold);
+  box-shadow:var(--shadow-sm);
+  padding:22px 24px;
+}
+.notice-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.notice-title{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:19px;
+  font-weight:700;
+  color:var(--navy);
+  margin:0;
+}
+.live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--green);
+  background:var(--green-bg);
+  border:1px solid #a7f3d0;
+  padding:2px 10px;
+  border-radius:999px;
+}
+.live-pill i{width:7px;height:7px;border-radius:50%;background:#16a34a;display:inline-block}
+.notice-list{display:grid;gap:10px}
+.notice-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  padding:12px 15px;
+  border-radius:12px;
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-left:4px solid var(--navy);
+}
+.notice-row.urgent{border-left-color:var(--red);background:#fff5f6}
+.notice-row.exam{border-left-color:#2563eb;background:#f5f9ff}
+.notice-row.holiday{border-left-color:var(--gold-hover);background:#fffdf2}
+.notice-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;min-width:200px}
+.notice-tag{
+  font-size:12px;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:999px;
+  background:#e2e8f0;
+  color:var(--navy);
+  white-space:nowrap;
+}
+.notice-row.urgent .notice-tag{background:#ffe4e6;color:var(--red)}
+.notice-row.exam .notice-tag{background:#dbeafe;color:#1d4ed8}
+.notice-row.holiday .notice-tag{background:#fef3c7;color:#92400e}
+.notice-text{font-weight:600;color:var(--text);font-size:15.5px}
+.notice-date{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:600}
+
+/* Class Routine Table */
+.routine-wrap{
+  background:var(--surface);
+  border-radius:20px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.routine-scroll{overflow-x:auto}
+.routine-table{width:100%;border-collapse:collapse;min-width:640px}
+.routine-table th{
+  background:var(--navy);
+  color:#fff;
+  text-align:left;
+  padding:13px 16px;
+  font-size:14.5px;
+  font-weight:700;
+}
+.routine-table td{
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+  font-size:15px;
+  color:var(--text);
+}
+.routine-table tbody tr:last-child td{border-bottom:0}
+.routine-table tbody tr:hover{background:#f8fbff}
+.routine-cls{
+  display:inline-block;
+  background:#eef4fc;
+  color:var(--navy);
+  font-weight:700;
+  font-size:13.5px;
+  padding:3px 11px;
+  border-radius:999px;
+}
+.routine-time{font-weight:700;color:var(--navy-soft)}
+
+/* Interactive Academic Program Explorer */
+.prog-tabs{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:20px;
+}
+.prog-tab{
+  border:1.5px solid var(--border);
+  background:var(--surface);
+  color:var(--muted);
+  padding:9px 18px;
+  border-radius:999px;
+  font-size:14.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .18s ease;
+  box-shadow:var(--shadow-xs);
+}
+.prog-tab:hover{border-color:var(--navy-soft);color:var(--navy)}
+.prog-tab.active{
+  background:var(--navy);
+  color:#fff;
+  border-color:var(--navy);
+  box-shadow:0 8px 20px rgba(11,37,69,.2);
+}
+.prog-card{
+  background:var(--surface);
+  border-radius:24px;
+  border:1px solid var(--border);
+  border-top:5px solid var(--gold);
+  box-shadow:var(--shadow-md);
+  padding:28px;
+  display:grid;
+  grid-template-columns:1.25fr .95fr;
+  gap:26px;
+  align-items:center;
+}
+.prog-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12.5px;
+  font-weight:700;
+  color:#854d0e;
+  background:var(--gold-tint);
+  border:1px solid #fde68a;
+  padding:3px 12px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+.prog-card h3{margin:0 0 8px;font-size:24px;color:var(--navy);line-height:1.25}
+.prog-desc{margin:0 0 16px;color:var(--muted);font-size:15.5px}
+.prog-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.prog-chip{
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--navy);
+  background:#eef4fc;
+  border:1px solid #d5e4f7;
+  padding:4px 12px;
+  border-radius:999px;
+}
+.prog-box{
+  background:var(--surface-alt);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+  display:grid;
+  gap:12px;
+}
+.prog-meta-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:10px;
+  border-bottom:1px dashed var(--border);
+  font-size:14.5px;
+}
+.prog-meta-row:last-of-type{border-bottom:0;padding-bottom:0}
+.prog-meta-row span{color:var(--muted)}
+.prog-meta-row b{color:var(--navy);text-align:right}
+
+/* GPA Mode Switch & Detailed Rows */
+.gpa-mode-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  padding:4px;
+  background:var(--surface-alt);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:16px;
+}
+.gpa-mode-btn{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:13.5px;
+  font-weight:700;
+  padding:8px 10px;
+  border-radius:9px;
+  cursor:pointer;
+  transition:all .16s ease;
+}
+.gpa-mode-btn.active{
+  background:#fff;
+  color:var(--navy);
+  box-shadow:var(--shadow-xs);
+}
+.sub-rows{display:grid;gap:8px;margin-bottom:10px}
+.sub-row{
+  display:grid;
+  grid-template-columns:1.3fr .85fr auto;
+  gap:8px;
+  align-items:center;
+}
+.sub-row input{padding:9px 11px;font-size:14.5px}
+.sub-del{
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--red);
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+.sub-del:hover{background:var(--red-bg);border-color:#fecdd3}
+.fourth-box{
+  background:#fef9e7;
+  border:1px dashed #eab308;
+  border-radius:12px;
+  padding:12px;
+  margin:10px 0 4px;
+}
+.fourth-box label{margin-bottom:6px;color:#854d0e}
+
+/* FAQ Accordion */
+.faq-list{
+  max-width:860px;
+  margin:0 auto;
+  display:grid;
+  gap:12px;
+}
+.faq-item{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:var(--shadow-xs);
+  overflow:hidden;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.faq-item.open{
+  border-color:var(--navy-soft);
+  box-shadow:var(--shadow-sm);
+}
+.faq-q{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:var(--navy);
+  font-size:16px;
+  font-weight:700;
+  padding:17px 20px;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.faq-icon{
+  flex:0 0 28px;
+  height:28px;
+  border-radius:999px;
+  background:#eef4fc;
+  color:var(--navy);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .2s ease,background .2s ease;
+}
+.faq-item.open .faq-icon{
+  transform:rotate(45deg);
+  background:var(--gold);
+  color:var(--navy-deep);
+}
+.faq-a{
+  display:none;
+  padding:0 20px 18px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.75;
+  border-top:1px dashed var(--border);
+  padding-top:13px;
+}
+.faq-item.open .faq-a{display:block}
+
+/* Floating Quick Contact Dock & Toast */
+.quick-dock{
+  position:fixed;
+  left:18px;
+  bottom:18px;
+  z-index:45;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.dock-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:10px 15px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 10px 26px rgba(6,23,46,.24);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.dock-btn:hover{transform:translateY(-2px)}
+.dock-wa{background:#16a34a;color:#fff}
+.dock-call{background:var(--navy);color:#fde047;border:1px solid rgba(255,255,255,.18)}
+.site-toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translate(-50%,16px);
+  z-index:90;
+  background:var(--navy-deep);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:600;
+  border:1px solid rgba(234,179,8,.5);
+  box-shadow:0 12px 28px rgba(6,23,46,.3);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+}
+.site-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Faculty & Achievers Grids */
+.faculty-grid,.achiever-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+  gap:16px;
+  margin-top:24px;
+}
+.faculty-card,.achiever-card{
+  background:var(--surface);
+  border-radius:18px;
+  padding:20px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-xs);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.faculty-card:hover,.achiever-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.faculty-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.faculty-avatar{
+  flex:0 0 46px;
+  height:46px;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--navy),var(--navy-soft));
+  color:#fde047;
+  font-weight:700;
+  font-size:19px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.faculty-card h4{margin:0;font-size:17px;color:var(--navy);line-height:1.25}
+.faculty-role{font-size:13px;color:var(--gold-hover);font-weight:700}
+.faculty-sub{margin:6px 0 0;font-size:14.5px;color:var(--muted);line-height:1.55}
+
+.achiever-card{
+  border-top:4px solid var(--gold);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.achiever-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.achiever-badge{
+  background:var(--green-bg);
+  color:var(--green);
+  border:1px solid #a7f3d0;
+  font-size:13px;
+  font-weight:700;
+  padding:3px 10px;
+  border-radius:999px;
+}
+.achiever-year{font-size:13px;color:var(--muted);font-weight:600}
+.achiever-card h4{margin:2px 0 0;font-size:18px;color:var(--navy)}
+.achiever-exam{margin:0;font-size:14.5px;color:var(--muted)}
+
+/* Map Card */
+.map-card{
+  max-width:960px;
+  margin:18px auto 0;
+  background:var(--surface);
+  border-radius:20px;
+  padding:16px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+}
+.map-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.map-head h3{margin:0;font-size:17.5px;color:var(--navy)}
+.map-frame{
+  width:100%;
+  height:290px;
+  border:0;
+  border-radius:14px;
+  display:block;
+  background:#e2e8f0;
+}
+
+/* Exam Countdown & Daily Study Tip Hub */
+.exam-hub{
+  display:grid;
+  grid-template-columns:1.25fr .95fr;
+  gap:18px;
+  align-items:stretch;
+}
+.countdown-card,.tip-card{
+  background:var(--surface);
+  border-radius:22px;
+  padding:24px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.countdown-card{
+  background:linear-gradient(135deg,#06172e 0%,#0b2545 62%,#163d6e 100%);
+  color:#fff;
+  border-color:rgba(234,179,8,.35);
+  box-shadow:var(--shadow-md);
+}
+.cd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cd-title{margin:0;font-size:19px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.cd-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.cd-tab{
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08);
+  color:rgba(255,255,255,.86);
+  padding:4px 11px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.cd-tab:hover{background:rgba(255,255,255,.16)}
+.cd-tab.active{background:var(--gold);color:#06172e;border-color:var(--gold)}
+.cd-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.cd-box{
+  background:rgba(6,23,46,.52);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;
+  padding:12px 8px;
+  text-align:center;
+}
+.cd-box b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.15;color:#fde047}
+.cd-box span{font-size:12.5px;color:rgba(255,255,255,.78)}
+.cd-sub{margin:0;font-size:13.5px;color:rgba(255,255,255,.8)}
+
+.tip-card{border-top:4px solid var(--gold)}
+.tip-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tip-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;
+  color:#854d0e;background:var(--gold-tint);border:1px solid #fde68a;
+  padding:3px 11px;border-radius:999px;
+}
+[data-theme="dark"] .tip-badge{color:#fde047;border-color:rgba(234,179,8,.4)}
+.tip-quote{
+  margin:0;
+  font-size:16.5px;
+  line-height:1.7;
+  font-weight:600;
+  color:var(--navy);
+}
+.tip-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tip-author{font-size:13.5px;color:var(--muted)}
+.tip-next{
+  border:1px solid var(--border);
+  background:var(--surface-alt);
+  color:var(--navy);
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.tip-next:hover{border-color:var(--gold);background:var(--gold-tint)}
+
+/* 3-Step Admission Roadmap */
+.steps-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.step-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:24px 22px;
+  box-shadow:var(--shadow-xs);
+  position:relative;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.step-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.step-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#0b2545,#163d6e);
+  color:#fde047;
+  font-weight:700;
+  font-size:16px;
+  margin-bottom:12px;
+}
+.step-card h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.step-card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.68}
+
+/* Parent & Student Testimonials */
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.review-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:var(--shadow-xs);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+}
+.review-stars{color:#eab308;font-size:15px;letter-spacing:2px}
+.review-text{margin:0;color:var(--text);font-size:15px;line-height:1.72}
+.review-meta{display:flex;align-items:center;gap:11px;padding-top:12px;border-top:1px dashed var(--border)}
+.review-avatar{
+  flex:0 0 40px;height:40px;border-radius:12px;background:#0b2545;color:#fde047;
+  font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.review-meta b{display:block;font-size:15px;color:var(--navy);line-height:1.25}
+.review-meta small{color:var(--muted);font-size:13px}
+
+/* Dark Mode Component Refinements */
+[data-theme="dark"] .ticker-bar{
+  background:linear-gradient(90deg,#121e33,#182742,#121e33);
+  border-bottom-color:rgba(234,179,8,.25);
+  color:#f8fafc;
+}
+[data-theme="dark"] .ticker-label{background:var(--gold);color:#06172e}
+[data-theme="dark"] .ticker-item{color:#f1f5f9}
+[data-theme="dark"] .section-tag{background:rgba(59,130,246,.16);border-color:rgba(147,197,253,.28);color:#93c5fd}
+[data-theme="dark"] .stat-icon,[data-theme="dark"] .rule-badge{background:rgba(234,179,8,.14);border-color:rgba(234,179,8,.35);color:#fde047}
+[data-theme="dark"] .feature-num,[data-theme="dark"] .contact-icon{background:#1d3b66;color:#fde047}
+[data-theme="dark"] .founder-role,[data-theme="dark"] .prog-badge{color:#fde047;border-color:rgba(234,179,8,.38)}
+[data-theme="dark"] .founder-quote,[data-theme="dark"] .notice-row,[data-theme="dark"] .admit-note{background:var(--surface-alt);color:var(--text)}
+[data-theme="dark"] .notice-row.urgent{background:rgba(225,29,72,.12)}
+[data-theme="dark"] .notice-row.exam{background:rgba(37,99,235,.14)}
+[data-theme="dark"] .notice-row.holiday{background:rgba(234,179,8,.12)}
+[data-theme="dark"] .notice-tag,[data-theme="dark"] .routine-cls,[data-theme="dark"] .prog-chip,[data-theme="dark"] .phone-chip,[data-theme="dark"] .faq-icon{
+  background:rgba(59,130,246,.16);
+  border-color:rgba(147,197,253,.25);
+  color:#dbeafe;
+}
+[data-theme="dark"] .routine-table th{background:#091529}
+[data-theme="dark"] .routine-table tbody tr:hover{background:rgba(255,255,255,.03)}
+[data-theme="dark"] .field input,[data-theme="dark"] .field select{background:#0e192b;color:#f1f5f9}
+[data-theme="dark"] .field input:focus,[data-theme="dark"] .field select:focus{background:#0b1324;border-color:var(--gold)}
+[data-theme="dark"] .gpa-mode-btn.active{background:#0b1324;color:#fde047}
+[data-theme="dark"] .fourth-box{background:rgba(234,179,8,.1);border-color:rgba(234,179,8,.4)}
+[data-theme="dark"] .fourth-box label{color:#fde047}
+[data-theme="dark"] .gpa-chip,[data-theme="dark"] .gpa-grade-pill{background:rgba(11,19,36,.85);color:#f8fafc}
+[data-theme="dark"] .btn-navy,[data-theme="dark"] .prog-tab.active{background:var(--gold);color:#06172e;border-color:var(--gold)}
+[data-theme="dark"] .btn-navy:hover{background:#facc15}
+[data-theme="dark"] .btn-soft,[data-theme="dark"] .sub-del{background:var(--surface-alt);color:#e2e8f0}
+[data-theme="dark"] .nav-links{background:var(--surface)}
+
 /* Footer */
 footer{
   background:var(--navy-deep);
@@ -749,9 +1504,9 @@ footer{
 
 /* Responsive */
 @media(max-width:940px){
-  .hero-grid{grid-template-columns:1fr;gap:24px}
+  .hero-grid,.exam-hub{grid-template-columns:1fr;gap:22px}
   .hero{padding:42px 28px 60px}
-  .tools-grid,.contact-grid,.footer-grid{grid-template-columns:1fr}
+  .prog-card,.tools-grid,.contact-grid,.footer-grid,.steps-grid,.reviews-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr;margin-top:-26px}
 }
 @media(max-width:760px){
@@ -763,7 +1518,7 @@ footer{
     top:100%;
     left:0;
     right:0;
-    background:#fff;
+    background:var(--surface);
     border-bottom:1px solid var(--border);
     box-shadow:var(--shadow-md);
     flex-direction:column;
@@ -777,11 +1532,15 @@ footer{
   .nav-links a.nav-admin,.nav-links a.nav-cta{margin-left:0;text-align:center}
   .hero{padding:34px 20px 52px;border-radius:20px}
   .hero-actions .btn{width:100%}
+  .prog-card{padding:20px 18px}
   .founder-card{flex-direction:column;text-align:center;padding:26px 20px;border-left:1px solid var(--border);border-top:5px solid var(--navy)}
   .founder-quote{text-align:left}
   .panel{padding:22px 18px}
   .section{margin-top:52px}
   .footer-copy{justify-content:center;text-align:center}
+  .quick-dock{left:12px;bottom:14px}
+  .dock-btn span{display:none}
+  .dock-btn{padding:11px}
 }
 </style>
 </head>
@@ -795,6 +1554,7 @@ footer{
       <span class="utility-item">• সপ্তাহে ৬ দিন নিয়মিত পাঠদান</span>
     </div>
     <div class="utility-right">
+      <span class="status-pill" id="liveOpenStatus"><span class="status-dot"></span> শনি – বৃহস্পতি: সকাল ৬:৩০ – সন্ধ্যা ৬:৩০</span>
       <span class="admit-badge"><span class="pulse-dot"></span> ভর্তি চলছে (১ম–১২শ শ্রেণি)</span>
       <span class="utility-item">হটলাইন: <a href="tel:01337720491">01337720491</a></span>
     </div>
@@ -802,6 +1562,7 @@ footer{
 </div>
 
 <header class="site-header" id="siteHeader">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="header-inner">
     <a href="#" class="brand">
       <svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true">
@@ -815,30 +1576,58 @@ footer{
       </span>
     </a>
 
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="মেনু খুলুন" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-        <path d="M4 7h16M4 12h16M4 17h16"/>
-      </svg>
-    </button>
-
     <nav class="nav-links" id="navLinks" aria-label="মূল নেভিগেশন">
-      <a href="#rules">নিয়ম-কানুন</a>
+      <a href="#notices">নোটিশ</a>
+      <a href="#programs">প্রোগ্রাম</a>
+      <a href="#routine">রুটিন</a>
       <a href="#features">বৈশিষ্ট্য</a>
       <a href="#gpa">জিপিএ হিসাব</a>
+      <a href="#faq">প্রশ্নোত্তর</a>
       <a href="#contact">যোগাযোগ</a>
       <a href="admin.html" class="nav-admin">অ্যাডমিন</a>
       <a href="#admit" class="nav-cta">ভর্তি আবেদন</a>
     </nav>
+
+    <div class="header-tools">
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="ডার্ক মোড চালু করুন" title="ডার্ক / লাইট মোড">🌙</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="মেনু খুলুন" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<!-- Live Scrolling Notice Ticker -->
+<div class="ticker-bar" aria-label="সর্বশেষ ঘোষণা">
+  <div class="ticker-inner">
+    <span class="ticker-label">📢 সর্বশেষ</span>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="tickerTrack">
+        <a href="#admit" class="ticker-item">১ম থেকে ১২শ শ্রেণির নতুন ব্যাচে ভর্তি চলছে — অনলাইনে আবেদন করুন</a>
+        <span class="ticker-sep">✦</span>
+        <a href="#programs" class="ticker-item">বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য রয়েছে বিশেষ স্পেশাল ব্যাচ</a>
+        <span class="ticker-sep">✦</span>
+        <a href="#notices" class="ticker-item">প্রতি সপ্তাহে অধ্যায়ভিত্তিক পরীক্ষা ও অভিভাবকদের সাথে ফলাফল শেয়ার করা হয়</a>
+        <span class="ticker-sep">✦</span>
+        <a href="#admit" class="ticker-item">১ম থেকে ১২শ শ্রেণির নতুন ব্যাচে ভর্তি চলছে — অনলাইনে আবেদন করুন</a>
+        <span class="ticker-sep">✦</span>
+        <a href="#programs" class="ticker-item">বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য রয়েছে বিশেষ স্পেশাল ব্যাচ</a>
+        <span class="ticker-sep">✦</span>
+        <a href="#notices" class="ticker-item">প্রতি সপ্তাহে অধ্যায়ভিত্তিক পরীক্ষা ও অভিভাবকদের সাথে ফলাফল শেয়ার করা হয়</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <main>
   <!-- Editorial Hero Section -->
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <div class="bismillah">বিসমিল্লাহির রহমানির রহিম</div>
-        <h1>প্রতিদিন এক ধাপ এগিয়ে</h1>
+        <div class="bismillah">বিসমিল্লাহির রহমানির রহিম • জ্ঞান ও নৈতিকতায় অবিরাম অগ্রগতি</div>
+        <h1>ভিত্তি হোক মজবুত,<br><span class="hero-accent">লক্ষ্য হোক আকাশছোঁয়া</span></h1>
         <p class="lead">১ম থেকে ১২শ শ্রেণি পর্যন্ত অভিজ্ঞ শিক্ষকমণ্ডলীর তত্ত্বাবধানে সুশৃঙ্খল, নিয়মিত ও মানসম্মত পাঠদান।</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#admit">
@@ -889,33 +1678,47 @@ footer{
     </div>
   </section>
 
-  <!-- Key Highlights -->
-  <div class="stats" aria-label="মূল তথ্য">
-    <div class="stat-card">
-      <div class="stat-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+  <!-- Live Exam Countdown & Daily Study Tip Hub -->
+  <section class="section reveal" id="countdown" style="margin-top:24px">
+    <div class="exam-hub">
+      <div class="countdown-card">
+        <div class="cd-head">
+          <h2 class="cd-title">⏳ পরীক্ষার প্রস্তুতি কাউন্টডাউন</h2>
+          <div class="cd-tabs" id="cdTabs" role="tablist" aria-label="পরীক্ষা নির্বাচন">
+            <button type="button" class="cd-tab active" data-cd="weekly">সাপ্তাহিক টেস্ট</button>
+            <button type="button" class="cd-tab" data-cd="ssc">এসএসসি</button>
+            <button type="button" class="cd-tab" data-cd="hsc">এইচএসসি</button>
+            <button type="button" class="cd-tab" data-cd="annual">বার্ষিক</button>
+          </div>
+        </div>
+        <div class="cd-grid" aria-live="polite">
+          <div class="cd-box"><b id="cdDays">০</b><span>দিন</span></div>
+          <div class="cd-box"><b id="cdHours">০</b><span>ঘণ্টা</span></div>
+          <div class="cd-box"><b id="cdMins">০</b><span>মিনিট</span></div>
+          <div class="cd-box"><b id="cdSecs">০</b><span>সেকেন্ড</span></div>
+        </div>
+        <p class="cd-sub" id="cdSub">আগামী বৃহস্পতিবারের অধ্যায়ভিত্তিক মূল্যায়ন পরীক্ষার বাকি সময়।</p>
       </div>
-      <div><b>১ম – ১২শ</b><span>সকল শ্রেণির পাঠদান</span></div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-      </div>
-      <div><b>সপ্তাহে ৬ দিন</b><span>নিয়মিত পাঠদান</span></div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      </div>
-      <div><b>অধ্যায়ভিত্তিক</b><span>পরীক্ষা ও মূল্যায়ন</span></div>
-    </div>
-  </div>
 
-  <!-- Founder Section -->
-  <section class="section reveal">
+      <div class="tip-card">
+        <div class="tip-head">
+          <span class="tip-badge">💡 আজকের পাঠ-পরামর্শ</span>
+          <button type="button" class="tip-next" id="nextTipBtn">নতুন পরামর্শ ↻</button>
+        </div>
+        <p class="tip-quote" id="tipQuote">“প্রতিদিন অল্প হলেও নিয়মিত গণিত অনুশীলন করলে পরীক্ষার আগে কখনোই চাপ মনে হয় না।”</p>
+        <div class="tip-foot">
+          <span class="tip-author" id="tipAuthor">— অগ্রগতি স্টাডি গাইড</span>
+          <a href="#gpa" style="font-size:13.5px;font-weight:700;color:var(--navy-soft)">জিপিএ হিসাব দেখুন →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder & Faculty Section -->
+  <section class="section reveal" id="teachers">
     <div class="section-head">
-      <span class="section-tag">পরিচালনা পর্ষদ</span>
-      <h2>প্রতিষ্ঠাতা ও পরিচালক</h2>
+      <span class="section-tag">পরিচালনা ও শিক্ষকমণ্ডলী</span>
+      <h2>প্রতিষ্ঠাতা, পরিচালক ও শিক্ষকমণ্ডলী</h2>
     </div>
     <div class="founder-card">
       <div class="founder-media">
@@ -937,6 +1740,108 @@ footer{
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           সরাসরি যোগাযোগ: 01337720491
         </a>
+      </div>
+    </div>
+    <div id="facultyGrid" class="faculty-grid">
+      <div class="faculty-card">
+        <div class="faculty-head">
+          <div class="faculty-avatar">গ</div>
+          <div><h4>গণিত ও বিজ্ঞান বিভাগ</h4><span class="faculty-role">অভিজ্ঞ বিষয়ভিত্তিক শিক্ষক</span></div>
+        </div>
+        <p class="faculty-sub">নবম–দ্বাদশ শ্রেণির উচ্চতর ও সাধারণ গণিত, পদার্থবিজ্ঞান এবং রসায়নের স্পেশাল ব্যাচ পরিচালনা।</p>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-head">
+          <div class="faculty-avatar">ই</div>
+          <div><h4>বাংলা ও ইংরেজি বিভাগ</h4><span class="faculty-role">দক্ষ বিষয়ভিত্তিক শিক্ষক</span></div>
+        </div>
+        <p class="faculty-sub">ইংরেজি গ্রামার, বাংলা দ্বিতীয় পত্র ও সৃজনশীল লেখার দক্ষতা বৃদ্ধিতে বিশেষ অনুশীলন।</p>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-head">
+          <div class="faculty-avatar">শ</div>
+          <div><h4>প্রাথমিক ও জুনিয়র বিভাগ</h4><span class="faculty-role">যত্নশীল তত্ত্বাবধায়ক</span></div>
+        </div>
+        <p class="faculty-sub">১ম থেকে ৮ম শ্রেণির সকল বিষয়ের মৌলিক ভিত্তি গঠন, হাতের লেখা ও নিয়মিত শ্রেণি মূল্যায়ন।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Class & Program Explorer -->
+  <section class="section reveal" id="programs">
+    <div class="section-head">
+      <span class="section-tag">শ্রেণিভিত্তিক পাঠ্যক্রম</span>
+      <h2>আপনার শ্রেণি নির্বাচন করে বিস্তারিত দেখুন</h2>
+      <p>প্রতিটি শ্রেণির উপযোগী পাঠদান পদ্ধতি, বিষয়সমূহ ও ব্যাচের সময়সূচি এক নজরে</p>
+    </div>
+
+    <div class="prog-tabs" id="progTabs" role="tablist" aria-label="শ্রেণি বিভাগ">
+      <button type="button" class="prog-tab active" data-prog="primary" role="tab" aria-selected="true">১ম – ৫ম শ্রেণি</button>
+      <button type="button" class="prog-tab" data-prog="junior" role="tab" aria-selected="false">৬ষ্ঠ – ৮ম শ্রেণি</button>
+      <button type="button" class="prog-tab" data-prog="ssc" role="tab" aria-selected="false">৯ম – ১০ম (এসএসসি)</button>
+      <button type="button" class="prog-tab" data-prog="hsc" role="tab" aria-selected="false">১১শ – ১২শ (এইচএসসি)</button>
+    </div>
+
+    <div class="prog-card" id="progDisplay"></div>
+  </section>
+
+  <!-- Class Routine & Batch Schedule -->
+  <section class="section reveal" id="routine">
+    <div class="section-head">
+      <span class="section-tag">সময়সূচি</span>
+      <h2>ব্যাচের সময়সূচি ও ক্লাস রুটিন</h2>
+      <p>সপ্তাহে ৬ দিন (শনি – বৃহস্পতি) নিয়মিত শ্রেণিভিত্তিক ব্যাচে পাঠদান করা হয়</p>
+    </div>
+    <div class="routine-wrap">
+      <div class="routine-scroll">
+        <table class="routine-table">
+          <thead>
+            <tr>
+              <th>শ্রেণি / বিভাগ</th>
+              <th>ব্যাচের নাম</th>
+              <th>ক্লাসের দিন</th>
+              <th>সময়</th>
+              <th>বিশেষত্ব</th>
+            </tr>
+          </thead>
+          <tbody id="routineBody">
+            <tr>
+              <td><span class="routine-cls">১ম – ৫ম শ্রেণি</span></td>
+              <td>প্রাথমিক ব্যাচ</td>
+              <td>শনি – বৃহস্পতি</td>
+              <td class="routine-time">সকাল ৭:৩০ – ৯:০০</td>
+              <td>সকল বিষয় ও হাতের লেখা অনুশীলন</td>
+            </tr>
+            <tr>
+              <td><span class="routine-cls">৬ষ্ঠ – ৮ম শ্রেণি</span></td>
+              <td>জুনিয়র ব্যাচ</td>
+              <td>শনি – বৃহস্পতি</td>
+              <td class="routine-time">বিকেল ৩:০০ – ৪:৩০</td>
+              <td>সকল বিষয় + সাপ্তাহিক ক্লাস টেস্ট</td>
+            </tr>
+            <tr>
+              <td><span class="routine-cls">৯ম – ১০ম (বিজ্ঞান)</span></td>
+              <td>বিজ্ঞান স্পেশাল ব্যাচ</td>
+              <td>শনি – বৃহস্পতি</td>
+              <td class="routine-time">সকাল ৬:৩০ – ৮:৩০</td>
+              <td>গণিত, পদার্থ, রসায়ন ও জীববিজ্ঞান</td>
+            </tr>
+            <tr>
+              <td><span class="routine-cls">৯ম – ১০ম (মানবিক)</span></td>
+              <td>মাধ্যমিক ব্যাচ</td>
+              <td>শনি – বৃহস্পতি</td>
+              <td class="routine-time">বিকেল ৪:৩০ – ৬:০০</td>
+              <td>সাধারণ গণিত, বাংলা ২য় ও মানবিক বিষয়</td>
+            </tr>
+            <tr>
+              <td><span class="routine-cls">১১শ – ১২শ শ্রেণি</span></td>
+              <td>কলেজ স্পেশাল ব্যাচ</td>
+              <td>সপ্তাহে ৬ দিন</td>
+              <td class="routine-time">আলোচনা সাপেক্ষে</td>
+              <td>বিষয়ভিত্তিক প্রস্তুতি ও মডেল টেস্ট</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -991,24 +1896,123 @@ footer{
     </ol>
   </section>
 
+  <!-- Top Achievers Section -->
+  <section class="section reveal" id="achievers">
+    <div class="section-head">
+      <span class="section-tag">গর্বিত অর্জন</span>
+      <h2>কৃতি শিক্ষার্থী ও সাফল্য</h2>
+      <p>নিয়মিত অধ্যবসায় ও অধ্যায়ভিত্তিক মূল্যায়নে আমাদের শিক্ষার্থীদের ধারাবাহিক সাফল্য</p>
+    </div>
+    <div id="achieverGrid" class="achiever-grid">
+      <div class="achiever-card">
+        <div class="achiever-top"><span class="achiever-badge">GPA 5.00 (A+)</span><span class="achiever-year">এসএসসি</span></div>
+        <h4>বিজ্ঞান বিভাগ — মেধাতালিকা</h4>
+        <p class="achiever-exam">স্পেশাল ব্যাচের শিক্ষার্থীদের গণিত ও বিজ্ঞান বিষয়ে সর্বোচ্চ সাফল্য।</p>
+      </div>
+      <div class="achiever-card">
+        <div class="achiever-top"><span class="achiever-badge">শতভাগ উত্তীর্ণ</span><span class="achiever-year">বার্ষিক ও বোর্ড</span></div>
+        <h4>১ম – ১০ম শ্রেণির ধারাবাহিক অর্জন</h4>
+        <p class="achiever-exam">সাপ্তাহিক অধ্যায়ভিত্তিক পরীক্ষা ও কমন সাজেশনের মাধ্যমে নিশ্চিত ভালো ফলাফল।</p>
+      </div>
+      <div class="achiever-card">
+        <div class="achiever-top"><span class="achiever-badge">আদর্শ শিক্ষার্থী</span><span class="achiever-year">নৈতিকতা ও শৃঙ্খলা</span></div>
+        <h4>শিক্ষা ও শৃঙ্খলার সমন্বয়</h4>
+        <p class="achiever-exam">পাঠ্যবইয়ের পাশাপাশি সাধারণ জ্ঞান, নিয়মানুবর্তিতা ও আদর্শ চরিত্র গঠন।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Admission Roadmap -->
+  <section class="section reveal" id="roadmap">
+    <div class="section-head">
+      <span class="section-tag">ভর্তি নির্দেশিকা</span>
+      <h2>৩টি সহজ ধাপে ভর্তি প্রক্রিয়া</h2>
+      <p>কোনো ঝামেলা ছাড়াই দ্রুত আপনার সন্তানের সঠিক ব্যাচে ভর্তি নিশ্চিত করুন</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">০১</span>
+        <h3>অনলাইন আবেদন বা কল</h3>
+        <p>নিচের ফরমটি পূরণ করে বিনামূল্যে আবেদন পাঠান অথবা সরাসরি 01337720491 নম্বরে কল করুন।</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">০২</span>
+        <h3>শ্রেণি ও ব্যাচ নির্ধারণ</h3>
+        <p>শিক্ষার্থীর শ্রেণি, বিভাগ ও সুবিধাজনক সময় অনুযায়ী উপযুক্ত ব্যাচ ও রুটিন ঠিক করে দেওয়া হয়।</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">০৩</span>
+        <h3>নিয়মিত পাঠদান ও মূল্যায়ন</h3>
+        <p>সপ্তাহে ৬ দিন নিয়মিত ক্লাস, অধ্যায়ভিত্তিক পরীক্ষা এবং অভিভাবক আপডেটের মাধ্যমে অগ্রগতি নিশ্চিত করা হয়।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parent & Student Testimonials -->
+  <section class="section reveal" id="reviews">
+    <div class="section-head">
+      <span class="section-tag">আস্থা ও ভালোবাসা</span>
+      <h2>অভিভাবক ও শিক্ষার্থীদের মতামত</h2>
+      <p>আমাদের নিয়মিত পাঠদান, শৃঙ্খলা ও যত্নশীল তত্ত্বাবধান নিয়ে সবার অভিজ্ঞতা</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div>
+          <div class="review-stars" aria-label="৫ স্টার রেটিং">★★★★★</div>
+          <p class="review-text">“এখানে প্রতি সপ্তাহে অধ্যায়ভিত্তিক পরীক্ষা নেওয়া হয় এবং অনুপস্থিত থাকলে সাথে সাথেই অভিভাবককে জানানো হয়। এতে ছেলের পড়াশোনায় অনেক শৃঙ্খলা এসেছে।”</p>
+        </div>
+        <div class="review-meta">
+          <div class="review-avatar">অ</div>
+          <div><b>অভিভাবক (দশম শ্রেণি)</b><small>খাশিয়াল, কালিয়া</small></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div>
+          <div class="review-stars" aria-label="৫ স্টার রেটিং">★★★★★</div>
+          <p class="review-text">“গণিত ও বিজ্ঞান বিভাগে আমার আগে অনেক ভয় ছিল। স্পেশাল ব্যাচে জয়নুল স্যারের সহজ ব্যাখ্যা আর কমন সাজেশনের কারণে এখন পরীক্ষায় দারুণ নম্বর পাচ্ছি।”</p>
+        </div>
+        <div class="review-meta">
+          <div class="review-avatar">শ</div>
+          <div><b>বিজ্ঞান বিভাগের শিক্ষার্থী</b><small>এসএসসি পরীক্ষার্থী</small></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div>
+          <div class="review-stars" aria-label="৫ স্টার রেটিং">★★★★★</div>
+          <p class="review-text">“পাঠ্যবইয়ের পাশাপাশি আদব-কায়দা, সময়ানুবর্তিতা ও নৈতিক শিক্ষার ওপর জোর দেওয়া হয়—যা একজন অভিভাবক হিসেবে আমাকে সবচেয়ে বেশি আশ্বস্ত করেছে।”</p>
+        </div>
+        <div class="review-meta">
+          <div class="review-avatar">ম</div>
+          <div><b>অভিভাবক (৭ম শ্রেণি)</b><small>উত্তর পাড়া, খাশিয়াল</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Interactive Tools: GPA Calculator & Admission Form -->
   <section class="section reveal">
     <div class="tools-grid">
-      <!-- GPA Calculator -->
+      <!-- GPA Calculator (2 Modes: Quick + SSC/HSC 4th Subject) -->
       <div class="panel panel-gpa" id="gpa">
         <div class="panel-head">
           <h2>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16.01" y2="18"/></svg>
-            জিপিএ হিসাব
+            স্মার্ট জিপিএ হিসাব
           </h2>
-          <p>নম্বরগুলো কমা দিয়ে লিখুন (চতুর্থ বিষয় ছাড়া)। বাংলা বা ইংরেজি যেকোনো সংখ্যায় লিখতে পারবেন।</p>
+          <p>সাধারণ দ্রুত হিসাব অথবা ৪র্থ বিষয়সহ SSC/HSC বোর্ড নিয়মে জিপিএ বের করুন।</p>
         </div>
 
+        <div class="gpa-mode-tabs" id="gpaModeTabs" role="tablist">
+          <button type="button" class="gpa-mode-btn active" data-mode="quick">দ্রুত হিসাব (কমা দিয়ে)</button>
+          <button type="button" class="gpa-mode-btn" data-mode="board">বোর্ড মোড (৪র্থ বিষয়সহ)</button>
+        </div>
+
+        <!-- Mode 1: Quick Comma Input -->
         <form id="g" class="form-stack" novalidate>
           <div class="field">
-            <label for="marks">প্রাপ্ত নম্বরসমূহ</label>
+            <label for="marks">প্রাপ্ত নম্বরসমূহ (চতুর্থ বিষয় ছাড়া)</label>
             <input id="marks" placeholder="যেমন: 85, 72, 64 অথবা ৮৫, ৭২, ৬৪" autocomplete="off" required>
-            <span class="field-hint">প্রতিটি বিষয়ের নম্বর ০ থেকে ১০০ এর মধ্যে হতে হবে।</span>
+            <span class="field-hint">বাংলা বা ইংরেজি যেকোনো সংখ্যায় ০ থেকে ১০০ এর মধ্যে নম্বর লিখুন।</span>
             <button type="button" id="gpaSample" class="sample-link">নমুনা নম্বর দিয়ে পরীক্ষা করুন</button>
           </div>
           <div class="btn-row">
@@ -1016,6 +2020,26 @@ footer{
             <button type="button" id="gpaReset" class="btn btn-soft" style="flex:0 0 auto">মুছুন</button>
           </div>
           <output id="res" class="gpa-output" aria-live="polite"></output>
+        </form>
+
+        <!-- Mode 2: SSC/HSC Subject-by-Subject + 4th Subject Bonus -->
+        <form id="gBoard" class="form-stack" hidden novalidate>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong style="font-size:14px;color:var(--navy)">আবশ্যিক ও নৈর্বাচনিক বিষয়সমূহ</strong>
+              <button type="button" id="addSubBtn" class="sample-link" style="margin:0">+ নতুন বিষয় যোগ</button>
+            </div>
+            <div id="subRows" class="sub-rows"></div>
+            <div class="fourth-box field">
+              <label for="fourthMark">চতুর্থ / ঐচ্ছিক বিষয়ের নম্বর (ঐচ্ছিক — ২.০০ এর বেশি পয়েন্ট বোনাস হিসেবে যোগ হবে)</label>
+              <input id="fourthMark" type="text" inputmode="decimal" placeholder="যেমন: 82 (না থাকলে ফাঁকা রাখুন)">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-navy">বোর্ড জিপিএ হিসাব করুন</button>
+            <button type="button" id="boardReset" class="btn btn-soft" style="flex:0 0 auto">রিসেট</button>
+          </div>
+          <output id="resBoard" class="gpa-output" aria-live="polite"></output>
         </form>
 
         <div class="grade-legend" aria-label="গ্রেডিং স্কেল">
@@ -1033,16 +2057,15 @@ footer{
       <div class="panel panel-admit" id="admit">
         <div class="panel-head">
           <h2>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
             ভর্তির আবেদন
           </h2>
-          <p>নিচের ফরমটি পূরণ করে অনলাইনে আবেদন করুন। আমরা দ্রুত আপনার সাথে যোগাযোগ করব।</p>
+          <p>নিচের ফরমটি পূরণ করে সাবমিট করুন — আমাদের পক্ষ থেকে দ্রুত যোগাযোগ করা হবে।</p>
         </div>
-
         <form id="f" class="form-stack" novalidate>
           <div class="field">
             <label for="n">শিক্ষার্থীর নাম</label>
-            <input id="n" maxlength="80" placeholder="পূর্ণ নাম লিখুন" autocomplete="name" required>
+            <input id="n" maxlength="80" placeholder="শিক্ষার্থীর পূর্ণ নাম লিখুন" required>
           </div>
           <div class="field">
             <label for="c">শ্রেণি নির্বাচন করুন</label>
@@ -1054,16 +2077,47 @@ footer{
           </div>
           <div class="field">
             <label for="m">অভিভাবকের মোবাইল নম্বর</label>
-            <input id="m" type="tel" inputmode="tel" placeholder="যেমন: 01XXXXXXXXX" required>
-            <span class="field-hint">১১ থেকে ১৪ সংখ্যার সচল মোবাইল নম্বর দিন।</span>
+            <input id="m" type="tel" placeholder="01XXXXXXXXX" required>
+            <span class="field-hint">বাংলা বা ইংরেজি সংখ্যায় ১১ সংখ্যার মোবাইল নম্বর দিন।</span>
           </div>
           <div class="admit-note">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--navy)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            অনলাইন আবেদন সম্পূর্ণ ফ্রি — আবেদন করার পর আমাদের পক্ষ থেকে দ্রুত কল করা হবে।
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>অনলাইন আবেদন সম্পূর্ণ বিনামূল্যে। তথ্য জমা দেওয়ার পর সরাসরি কল করা হবে।</span>
           </div>
-          <button type="submit" class="btn btn-primary" id="submitBtn">আবেদন সাবমিট করুন</button>
+          <button type="submit" id="submitBtn" class="btn btn-primary">আবেদন সাবমিট করুন</button>
           <output id="o" class="form-status" aria-live="polite"></output>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parent FAQ Accordion -->
+  <section class="section reveal" id="faq">
+    <div class="section-head">
+      <span class="section-tag">অভিভাবকদের সাধারণ জিজ্ঞাসা</span>
+      <h2>সচরাচর জিজ্ঞাসিত প্রশ্নোত্তর</h2>
+      <p>ভর্তি, পাঠদান, পরীক্ষা ও নিরাপত্তা নিয়ে আপনার যেকোনো প্রশ্নের দ্রুত উত্তর</p>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open">
+        <button type="button" class="faq-q">নতুন ব্যাচে কীভাবে ভর্তি হওয়া যাবে?<span class="faq-icon">+</span></button>
+        <div class="faq-a">এই ওয়েবসাইটের “ভর্তির আবেদন” ফরমটি পূরণ করে বিনামূল্যে অনলাইন আবেদন করতে পারেন। আবেদন পাওয়ার পর আমাদের পক্ষ থেকে অভিভাবকের নম্বরে কল করে ব্যাচের সময় ও ভর্তি প্রক্রিয়া নিশ্চিত করা হবে। এছাড়া সরাসরি কোচিং অফিসে এসেও ভর্তি হওয়া যাবে।</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">সপ্তাহে কয়দিন ক্লাস হয় এবং কোন দিন ছুটি থাকে?<span class="faq-icon">+</span></button>
+        <div class="faq-a">শনিবার থেকে বৃহস্পতিবার পর্যন্ত সপ্তাহে নিয়মিত ৬ দিন পাঠদান করা হয়। শুক্রবার সাপ্তাহিক ছুটি থাকে (তবে বিশেষ মডেল টেস্ট বা পরীক্ষার আগে প্রয়োজনে অতিরিক্ত ক্লাস নেওয়া হয়)।</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য কি আলাদা ব্যবস্থা আছে?<span class="faq-icon">+</span></button>
+        <div class="faq-a">হ্যাঁ, নবম ও দশম শ্রেণির বিজ্ঞান বিভাগের ছাত্র-ছাত্রীদের জন্য আলাদা স্পেশাল ব্যাচে সাধারণ গণিত, উচ্চতর গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞানের বিশেষ যত্নসহকারে পাঠদান করা হয়।</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">সন্তানের অনুপস্থিতি বা পরীক্ষার ফলাফল অভিভাবক কীভাবে জানবেন?<span class="faq-icon">+</span></button>
+        <div class="faq-a">আমাদের ডিজিটাল ম্যানেজমেন্ট সিস্টেমের মাধ্যমে প্রতিদিন হাজিরা ও অধ্যায়ভিত্তিক পরীক্ষার নম্বর সংরক্ষণ করা হয়। কোনো শিক্ষার্থী অনুপস্থিত থাকলে অথবা পরীক্ষার ফলাফল প্রকাশ হলে সরাসরি ফোন, হোয়াটসঅ্যাপ বা এসএমএস-এর মাধ্যমে অভিভাবককে জানানো হয়।</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">একাদশ ও দ্বাদশ শ্রেণির কোন কোন বিষয় পড়ানো হয়?<span class="faq-icon">+</span></button>
+        <div class="faq-a">একাদশ ও দ্বাদশ শ্রেণির বিষয়ভিত্তিক ব্যাচ ও সময়সূচি শিক্ষার্থীদের চাহিদা অনুযায়ী নির্ধারণ করা হয়। বিস্তারিত জানতে সরাসরি 01337720491 নম্বরে যোগাযোগ করার অনুরোধ রইল।</div>
       </div>
     </div>
   </section>
@@ -1082,6 +2136,9 @@ footer{
         <div>
           <h3>কোচিং সেন্টারের ঠিকানা</h3>
           <p>খাশিয়াল (উত্তর পাড়া) খেয়াঘাট, খাশিয়াল, কালিয়া, নড়াইল</p>
+          <div class="phone-list">
+            <button type="button" class="phone-chip" id="copyAddrBtn" style="border-style:dashed;cursor:pointer">📋 ঠিকানা কপি করুন</button>
+          </div>
         </div>
       </div>
 
@@ -1090,13 +2147,31 @@ footer{
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         </div>
         <div>
-          <h3>ফোন নম্বর</h3>
+          <h3>ফোন ও হোয়াটসঅ্যাপ</h3>
           <div class="phone-list">
-            <a class="phone-chip" href="tel:01337720491">01337720491</a>
-            <a class="phone-chip" href="tel:01772118047">01772118047</a>
+            <a class="phone-chip" href="tel:01337720491">📞 01337720491</a>
+            <a class="phone-chip" href="tel:01772118047">📞 01772118047</a>
+            <a class="phone-chip" target="_blank" rel="noopener noreferrer" style="background:#ecfdf5;border-color:#a7f3d0;color:#15803d" href="https://wa.me/8801337720491?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%85%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%97%E0%A6%A4%E0%A6%BF%20%E0%A6%95%E0%A7%8B%E0%A6%9A%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4">💬 হোয়াটসঅ্যাপ</a>
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Google Map Location -->
+    <div class="map-card">
+      <div class="map-head">
+        <h3>গুগল ম্যাপে আমাদের অবস্থান</h3>
+        <a class="phone-chip" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Khashial+Kheyaghat+Kalia+Narail+Bangladesh">
+          গুগল ম্যাপে দিকনির্দেশনা দেখুন ↗
+        </a>
+      </div>
+      <iframe
+        class="map-frame"
+        title="অগ্রগতি কোচিং সেন্টার — খাশিয়াল, কালিয়া, নড়াইল"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Khashial,Kalia,Narail,Bangladesh&t=&z=14&ie=UTF8&iwloc=&output=embed">
+      </iframe>
     </div>
   </section>
 </main>
@@ -1118,8 +2193,10 @@ footer{
     <div class="footer-col">
       <h4>দ্রুত লিংক</h4>
       <ul>
+        <li><a href="#notices">নোটিশ বোর্ড</a></li>
+        <li><a href="#routine">ক্লাস রুটিন</a></li>
         <li><a href="#rules">পড়ানোর নিয়ম-কানুন</a></li>
-        <li><a href="#features">আমাদের বৈশিষ্ট্য</a></li>
+        <li><a href="#achievers">কৃতি শিক্ষার্থী</a></li>
         <li><a href="#gpa">জিপিএ হিসাব</a></li>
         <li><a href="#admit">অনলাইন ভর্তি আবেদন</a></li>
         <li><a href="admin.html">অ্যাডমিন প্যানেল</a></li>
@@ -1137,7 +2214,7 @@ footer{
   </div>
   <div class="footer-copy">
     <span>© ২০২৬ অগ্রগতি কোচিং সেন্টার • সর্বস্বত্ব সংরক্ষিত</span>
-    <span>প্রতিদিন এক ধাপ এগিয়ে</span>
+    <span>ভিত্তি হোক মজবুত, লক্ষ্য হোক আকাশছোঁয়া</span>
   </div>
 </footer>
 
@@ -1145,17 +2222,276 @@ footer{
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
 </button>
 
+<!-- Floating Quick Contact Dock -->
+<div class="quick-dock" aria-label="দ্রুত যোগাযোগ">
+  <a class="dock-btn dock-wa" target="_blank" rel="noopener noreferrer" aria-label="হোয়াটসঅ্যাপে মেসেজ করুন" href="https://wa.me/8801337720491?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%85%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%97%E0%A6%A4%E0%A6%BF%20%E0%A6%95%E0%A7%8B%E0%A6%9A%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>হোয়াটসঅ্যাপ</span>
+  </a>
+  <a class="dock-btn dock-call" href="tel:01337720491" aria-label="সরাসরি কল করুন">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>কল করুন</span>
+  </a>
+</div>
+
+<div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
+
 <script>
+// Toast helper & safe clipboard copy
+let siteToastTimer = null;
+function showSiteToast(msg) {
+  const el = document.getElementById('siteToast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(siteToastTimer);
+  siteToastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function copyTextSafe(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showSiteToast('ক্লিপবোর্ডে কপি করা হয়েছে!');
+  } catch (_) {
+    showSiteToast('কপি করা যায়নি');
+  }
+  document.body.removeChild(ta);
+}
+
+document.getElementById('copyAddrBtn').addEventListener('click', () => {
+  copyTextSafe('অগ্রগতি কোচিং সেন্টার, খাশিয়াল (উত্তর পাড়া) খেয়াঘাট, খাশিয়াল, কালিয়া, নড়াইল। মোবাইল: 01337720491');
+});
+
+// Live Bangladesh Coaching Open/Closed Status (Sat-Thu, 6:30 AM - 6:30 PM Asia/Dhaka)
+(function updateLiveStatus() {
+  try {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Dhaka',
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(now);
+    const wd = parts.find(p => p.type === 'weekday')?.value || '';
+    const hr = Number(parts.find(p => p.type === 'hour')?.value || 0);
+    const mn = Number(parts.find(p => p.type === 'minute')?.value || 0);
+    const mins = hr * 60 + mn;
+    const isFriday = wd === 'Fri';
+    const isOpen = !isFriday && mins >= 390 && mins <= 1110; // 6:30 - 18:30
+    const pill = document.getElementById('liveOpenStatus');
+    if (pill) {
+      pill.classList.toggle('closed', !isOpen);
+      pill.innerHTML = isOpen
+        ? '<span class="status-dot"></span> এখন খোলা আছে (সকাল ৬:৩০ – সন্ধ্যা ৬:৩০)'
+        : isFriday
+          ? '<span class="status-dot"></span> আজ সাপ্তাহিক ছুটি • শনিবার সকাল ৬:৩০-এ খুলবে'
+          : '<span class="status-dot"></span> এখন বন্ধ • আগামীকাল সকাল ৬:৩০-এ খুলবে';
+    }
+  } catch (_) {}
+})();
+
+// Interactive Class & Program Explorer
+const PROGRAMS = {
+  primary: {
+    badge: 'প্রাথমিক ভিত্তি গঠন',
+    title: '১ম থেকে ৫ম শ্রেণি — প্রাথমিক ব্যাচ',
+    desc: 'শিশুদের পাঠ্যবইয়ের প্রতি আগ্রহ তৈরি, সুন্দর হাতের লেখা এবং বাংলা, ইংরেজি ও গণিতের মজবুত ভিত্তি গড়ে তোলা হয়।',
+    subjects: ['বাংলা', 'ইংরেজি', 'গণিত', 'বিজ্ঞান ও সমাজ', 'ধর্ম ও নৈতিক শিক্ষা', 'হাতের লেখা ও সাধারণ জ্ঞান'],
+    days: 'শনিবার – বৃহস্পতিবার (৬ দিন)',
+    time: 'সকাল ৭:৩০ – ৯:০০',
+    exam: 'প্রতি সপ্তাহে শ্রেণি মূল্যায়ন',
+    defaultCls: '৫ম'
+  },
+  junior: {
+    badge: 'মাধ্যমিক প্রস্তুতির ভিত্তি',
+    title: '৬ষ্ঠ থেকে ৮ম শ্রেণি — জুনিয়র ব্যাচ',
+    desc: 'গণিত ও ইংরেজি গ্রামারের দুর্বলতা দূর করে প্রতিটি বিষয়ের অধ্যায়ভিত্তিক প্রস্তুতি ও নিয়মিত ক্লাস টেস্ট নেওয়া হয়।',
+    subjects: ['বাংলা ১ম ও ২য়', 'ইংরেজি গ্রামার', 'গণিত', 'বিজ্ঞান', 'আইসিটি', 'সাধারণ জ্ঞান ও শৃঙ্খলা'],
+    days: 'শনিবার – বৃহস্পতিবার (৬ দিন)',
+    time: 'বিকেল ৩:০০ – ৪:৩০',
+    exam: 'অধ্যায়ভিত্তিক সাপ্তাহিক পরীক্ষা',
+    defaultCls: '৮ম'
+  },
+  ssc: {
+    badge: 'বোর্ড পরীক্ষা স্পেশাল',
+    title: '৯ম ও ১০ম শ্রেণি — এসএসসি ব্যাচ (বিজ্ঞান ও মানবিক)',
+    desc: 'বিজ্ঞান বিভাগের জন্য আলাদা স্পেশাল ব্যাচ এবং মানবিক বিভাগের সকল বিষয়ে সর্বাধিক কমন সাজেশনসহ বোর্ড-মানের প্রস্তুতি।',
+    subjects: ['সাধারণ ও উচ্চতর গণিত', 'বাংলা ২য় পত্র', 'ইংরেজি', 'পদার্থ, রসায়ন ও জীববিজ্ঞান', 'মানবিক সকল বিষয়', 'মডেল টেস্ট ও সাজেশন'],
+    days: 'শনিবার – বৃহস্পতিবার (৬ দিন)',
+    time: 'বিজ্ঞান: সকাল ৬:৩০ | মানবিক: বিকেল ৪:৩০',
+    exam: 'অধ্যায়ভিত্তিক + বোর্ড মডেল টেস্ট',
+    defaultCls: 'দশম'
+  },
+  hsc: {
+    badge: 'কলেজ ও উচ্চ মাধ্যমিক',
+    title: 'একাদশ ও দ্বাদশ শ্রেণি — এইচএসসি ব্যাচ',
+    desc: 'কলেজ শিক্ষার্থীদের জন্য বিষয়ভিত্তিক গভীর বিশ্লেষণ, সৃজনশীল ও নৈর্ব্যক্তিক কৌশল এবং নিয়মিত বোর্ড-স্ট্যান্ডার্ড মূল্যায়ন।',
+    subjects: ['গণিত ও বিজ্ঞান বিষয়সমূহ', 'ইংরেজি ও বাংলা', 'আইসিটি', 'মানবিক শাখার বিষয়সমূহ', 'সর্বাধিক কমন সাজেশন'],
+    days: 'সপ্তাহে ৬ দিন',
+    time: 'ব্যাচ ও আলোচনা সাপেক্ষে',
+    exam: 'অধ্যায়ভিত্তিক ও পূর্ণাঙ্গ মডেল টেস্ট',
+    defaultCls: 'একাদশ'
+  }
+};
+
+function renderProgram(key) {
+  const p = PROGRAMS[key] || PROGRAMS.primary;
+  document.querySelectorAll('#progTabs .prog-tab').forEach(b => {
+    const active = b.dataset.prog === key;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active);
+  });
+  document.getElementById('progDisplay').innerHTML = `
+    <div>
+      <span class="prog-badge">${p.badge}</span>
+      <h3>${p.title}</h3>
+      <p class="prog-desc">${p.desc}</p>
+      <div class="prog-chips">${p.subjects.map(s => `<span class="prog-chip">✓ ${s}</span>`).join('')}</div>
+      <button type="button" class="btn btn-primary" data-apply-cls="${p.defaultCls}">এই বিভাগে ভর্তির আবেদন করুন →</button>
+    </div>
+    <div class="prog-box">
+      <div class="prog-meta-row"><span>ক্লাসের দিন</span><b>${p.days}</b></div>
+      <div class="prog-meta-row"><span>সম্ভাব্য সময়</span><b>${p.time}</b></div>
+      <div class="prog-meta-row"><span>মূল্যায়ন পদ্ধতি</span><b>${p.exam}</b></div>
+      <div class="prog-meta-row"><span>অভিভাবক যোগাযোগ</span><b>সরাসরি ও ডিজিটাল আপডেট</b></div>
+    </div>`;
+}
+
+renderProgram('primary');
+document.getElementById('progTabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-prog]');
+  if (btn) renderProgram(btn.dataset.prog);
+});
+document.getElementById('progDisplay').addEventListener('click', e => {
+  const btn = e.target.closest('[data-apply-cls]');
+  if (!btn) return;
+  const clsSel = document.getElementById('c');
+  if (clsSel) clsSel.value = btn.dataset.applyCls;
+  document.getElementById('admit').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => document.getElementById('n').focus(), 400);
+  showSiteToast(`ভর্তি ফরমে "${btn.dataset.applyCls}" শ্রেণি নির্বাচন করা হয়েছে`);
+});
+
+// FAQ Accordion
+document.getElementById('faqList').addEventListener('click', e => {
+  const btn = e.target.closest('.faq-q');
+  if (!btn) return;
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('#faqList .faq-item').forEach(el => el.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+});
+
 // Header scroll shadow, back-to-top button & mobile menu
 const siteHeader = document.getElementById('siteHeader');
+const scrollProgress = document.getElementById('scrollProgress');
+const themeToggle = document.getElementById('themeToggle');
 const menuBtn = document.getElementById('menuBtn');
 const navLinks = document.getElementById('navLinks');
 const toTop = document.getElementById('toTop');
+
+// Dark / Light Theme Toggle with LocalStorage persistence
+function applyTheme(mode) {
+  const isDark = mode === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeToggle.textContent = isDark ? '☀️' : '🌙';
+  themeToggle.setAttribute('aria-label', isDark ? 'লাইট মোড চালু করুন' : 'ডার্ক মোড চালু করুন');
+}
+try {
+  const savedTheme = localStorage.getItem('agragati-theme');
+  if (savedTheme) applyTheme(savedTheme);
+} catch (_) {}
+
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('agragati-theme', next); } catch (_) {}
+  showSiteToast(next === 'dark' ? 'ডার্ক মোড চালু হয়েছে' : 'লাইট মোড চালু হয়েছে');
+});
+
+// Live Exam Countdown & Daily Study Tips
+const enToBn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+let activeCdKey = 'weekly';
+
+function getNextTarget(key) {
+  const now = new Date();
+  if (key === 'weekly') {
+    const t = new Date(now);
+    const day = t.getDay(); // 4 = Thursday
+    let add = (4 - day + 7) % 7;
+    t.setDate(t.getDate() + add);
+    t.setHours(15, 0, 0, 0);
+    if (t <= now) t.setDate(t.getDate() + 7);
+    return { target: t, label: 'আগামী বৃহস্পতিবারের সাপ্তাহিক অধ্যায়ভিত্তিক পরীক্ষার বাকি সময়।' };
+  }
+  const presets = {
+    ssc: { m: 1, d: 15, text: 'সম্ভাব্য এসএসসি বোর্ড পরীক্ষার প্রস্তুতির বাকি সময়।' },
+    hsc: { m: 5, d: 26, text: 'সম্ভাব্য এইচএসসি বোর্ড পরীক্ষার প্রস্তুতির বাকি সময়।' },
+    annual: { m: 10, d: 20, text: 'বার্ষিক পরীক্ষার চূড়ান্ত প্রস্তুতির বাকি সময়।' }
+  };
+  const cfg = presets[key] || presets.ssc;
+  let target = new Date(now.getFullYear(), cfg.m, cfg.d, 10, 0, 0);
+  if (target <= now) target = new Date(now.getFullYear() + 1, cfg.m, cfg.d, 10, 0, 0);
+  return { target, label: cfg.text };
+}
+
+function updateCountdown() {
+  const { target, label } = getNextTarget(activeCdKey);
+  const diff = Math.max(0, target.getTime() - Date.now());
+  const days = Math.floor(diff / 86400000);
+  const hrs = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cdDays').textContent = enToBn(days);
+  document.getElementById('cdHours').textContent = enToBn(String(hrs).padStart(2, '0'));
+  document.getElementById('cdMins').textContent = enToBn(String(mins).padStart(2, '0'));
+  document.getElementById('cdSecs').textContent = enToBn(String(secs).padStart(2, '0'));
+  document.getElementById('cdSub').textContent = label;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+document.getElementById('cdTabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-cd]');
+  if (!btn) return;
+  activeCdKey = btn.dataset.cd;
+  document.querySelectorAll('#cdTabs .cd-tab').forEach(b => b.classList.toggle('active', b === btn));
+  updateCountdown();
+});
+
+const STUDY_TIPS = [
+  { q: '“প্রতিদিন অল্প হলেও নিয়মিত গণিত অনুশীলন করলে পরীক্ষার আগে কখনোই চাপ মনে হয় না।”', a: '— গণিত ও বিজ্ঞান প্রস্তুতি টিপস' },
+  { q: '“কোনো অধ্যায় পড়ে শেষ করার পর বই বন্ধ করে মূল সূত্র ও পয়েন্টগুলো খাতায় লিখে দেখো—এতে স্মৃতিতে স্থায়ী হয়।”', a: '— সক্রিয় অনুশীলন কৌশল' },
+  { q: '“সময়ের সঠিক ব্যবহার এবং নিয়মিত ক্লাসে উপস্থিতি ভালো ফলাফলের সবচেয়ে বড় চাবিকাঠি।”', a: '— অগ্রগতি শৃঙ্খলা বার্তা' },
+  { q: '“ইংরেজি গ্রামার মুখস্থ না করে প্রতিদিন ৫টি করে নিজের বাক্য তৈরি করলে লেখা অনেক সুন্দর ও নির্ভুল হয়।”', a: '— ইংরেজি দক্ষতা টিপস' },
+  { q: '“প্রতিটি সাপ্তাহিক পরীক্ষায় ভুল করা প্রশ্নগুলো আলাদা খাতায় নোট রাখলে বোর্ড পরীক্ষায় পূর্ণ নম্বর পাওয়া সহজ হয়।”', a: '— অধ্যায়ভিত্তিক মূল্যায়ন গাইড' }
+];
+let tipIdx = new Date().getDate() % STUDY_TIPS.length;
+function renderTip() {
+  const t = STUDY_TIPS[tipIdx];
+  document.getElementById('tipQuote').textContent = t.q;
+  document.getElementById('tipAuthor').textContent = t.a;
+}
+renderTip();
+document.getElementById('nextTipBtn').addEventListener('click', () => {
+  tipIdx = (tipIdx + 1) % STUDY_TIPS.length;
+  renderTip();
+});
 
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
   siteHeader.classList.toggle('scrolled', y > 12);
   toTop.classList.toggle('show', y > 420);
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  if (scrollProgress && docH > 0) {
+    scrollProgress.style.width = Math.min(100, Math.max(0, (y / docH) * 100)) + '%';
+  }
 }, { passive: true });
 
 toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -1184,7 +2520,7 @@ if ('IntersectionObserver' in window) {
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-  const sections = ['rules', 'features', 'gpa', 'admit', 'contact']
+  const sections = ['notices', 'teachers', 'programs', 'routine', 'rules', 'features', 'achievers', 'gpa', 'admit', 'faq', 'contact']
     .map(id => document.getElementById(id))
     .filter(Boolean);
   const navObs = new IntersectionObserver(entries => {
@@ -1284,6 +2620,115 @@ gpaReset.addEventListener('click', () => {
   marksInput.focus();
 });
 
+// 2-Mode GPA Calculator Switch + SSC/HSC Board Mode with 4th Subject Bonus
+const gBoard = document.getElementById('gBoard');
+const subRows = document.getElementById('subRows');
+const resBoard = document.getElementById('resBoard');
+const fourthMark = document.getElementById('fourthMark');
+
+function createSubRow(name = '', mark = '') {
+  const row = document.createElement('div');
+  row.className = 'sub-row';
+  row.innerHTML = `
+    <input type="text" class="sub-name" placeholder="বিষয়ের নাম (যেমন: গণিত)" value="${name}">
+    <input type="text" inputmode="decimal" class="sub-mark" placeholder="নম্বর (০-১০০)" value="${mark}">
+    <button type="button" class="sub-del" title="বাদ দিন">×</button>`;
+  subRows.appendChild(row);
+}
+
+function initBoardRows() {
+  subRows.innerHTML = '';
+  ['বাংলা', 'ইংরেজি', 'গণিত', 'বিজ্ঞান / বিভাগীয় ১', 'বিভাগীয় ২'].forEach(s => createSubRow(s, ''));
+}
+initBoardRows();
+
+document.getElementById('gpaModeTabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-mode]');
+  if (!btn) return;
+  const isBoard = btn.dataset.mode === 'board';
+  document.querySelectorAll('#gpaModeTabs .gpa-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+  g.hidden = isBoard;
+  gBoard.hidden = !isBoard;
+});
+
+document.getElementById('addSubBtn').addEventListener('click', () => createSubRow('', ''));
+subRows.addEventListener('click', e => {
+  const del = e.target.closest('.sub-del');
+  if (del && subRows.children.length > 1) del.parentElement.remove();
+});
+
+document.getElementById('boardReset').addEventListener('click', () => {
+  initBoardRows();
+  fourthMark.value = '';
+  resBoard.className = 'gpa-output';
+  resBoard.innerHTML = '';
+});
+
+gBoard.addEventListener('submit', e => {
+  e.preventDefault();
+  const rows = [...subRows.querySelectorAll('.sub-row')];
+  const items = [];
+  for (let i = 0; i < rows.length; i++) {
+    const rawM = bnToEn(rows[i].querySelector('.sub-mark').value).trim();
+    if (!rawM) continue;
+    const val = Number(rawM);
+    if (Number.isNaN(val) || val < 0 || val > 100) {
+      resBoard.className = 'gpa-output show warn';
+      resBoard.innerHTML = 'প্রতিটি বিষয়ের নম্বর ০ থেকে ১০০ এর মধ্যে হতে হবে।';
+      return;
+    }
+    const nm = rows[i].querySelector('.sub-name').value.trim() || `বিষয় ${i + 1}`;
+    items.push({ nm, m: val, ...getGradeInfo(val) });
+  }
+  if (!items.length) {
+    resBoard.className = 'gpa-output show warn';
+    resBoard.innerHTML = 'কমপক্ষে একটি বিষয়ের নম্বর লিখুন।';
+    return;
+  }
+
+  let bonus = 0;
+  let fourthHtml = '';
+  const fRaw = bnToEn(fourthMark.value).trim();
+  if (fRaw) {
+    const fVal = Number(fRaw);
+    if (Number.isNaN(fVal) || fVal < 0 || fVal > 100) {
+      resBoard.className = 'gpa-output show warn';
+      resBoard.innerHTML = 'চতুর্থ বিষয়ের নম্বর ০ থেকে ১০০ এর মধ্যে হতে হবে।';
+      return;
+    }
+    const fg = getGradeInfo(fVal);
+    bonus = Math.max(0, fg.pt - 2);
+    fourthHtml = `<span class="gpa-chip" style="border-color:#eab308;background:#fef9e7">৪র্থ বিষয়: ${fVal} (${fg.lg}, বোনাস +${bonus.toFixed(1)})</span>`;
+  }
+
+  const chipsHtml = items.map(x => `<span class="gpa-chip ${x.pt === 0 ? 'is-f' : ''}">${x.nm}: ${x.m} (${x.lg})</span>`).join('') + fourthHtml;
+  if (items.some(x => x.pt === 0)) {
+    resBoard.className = 'gpa-output show fail';
+    resBoard.innerHTML = `
+      <div class="gpa-score-row">
+        <span class="gpa-big">অকৃতকার্য (F)</span>
+        <span class="gpa-grade-pill">আবশ্যিক বিষয়ে অকৃতকার্য</span>
+      </div>
+      <div class="gpa-chips">${chipsHtml}</div>`;
+    return;
+  }
+
+  const basePts = items.reduce((s, x) => s + x.pt, 0);
+  const withoutFourth = basePts / items.length;
+  const finalGpa = Math.min(5.0, (basePts + bonus) / items.length);
+  const pct = Math.min(100, Math.round((finalGpa / 5) * 100));
+
+  resBoard.className = 'gpa-output show pass';
+  resBoard.innerHTML = `
+    <div class="gpa-score-row">
+      <span class="gpa-big">চূড়ান্ত জিপিএ: ${finalGpa.toFixed(2)}</span>
+      <span class="gpa-grade-pill">গ্রেড: ${overallLetter(finalGpa)} • ${items.length}টি বিষয়${bonus > 0 ? ' + ৪র্থ' : ''}</span>
+    </div>
+    ${bonus > 0 ? `<div style="font-size:13px;margin-top:4px;font-weight:600">৪র্থ বিষয় ছাড়া: ${withoutFourth.toFixed(2)} → বোনাসসহ: ${finalGpa.toFixed(2)}</div>` : ''}
+    <div class="gpa-bar"><span style="width:${pct}%"></span></div>
+    <div class="gpa-chips">${chipsHtml}</div>`;
+});
+
 // Prevent native page reload if user submits before Firebase module finishes loading
 const admitFormGuard = document.getElementById('f');
 admitFormGuard.addEventListener('submit', e => {
@@ -1298,7 +2743,7 @@ admitFormGuard.addEventListener('submit', e => {
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { initializeFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeFirestore, collection, doc, getDoc, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyDpydGANZWIKIZP1iJ1kSjojbjBp9XOTqE",
@@ -1311,6 +2756,76 @@ const app = initializeApp({
 
 // Auto-detect long polling so writes work reliably on all mobile networks & browsers
 const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
+
+// Load live Notices, Routine, Teachers & Achievers from Firestore (falls back silently to defaults)
+(async function loadPublicContent() {
+  try {
+    const nSnap = await getDocs(collection(db, 'notices'));
+    const list = nSnap.docs.map(d => d.data()).filter(x => x && x.title);
+    if (list.length) {
+      list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      const typeLabel = { urgent: 'জরুরি', exam: 'পরীক্ষা', holiday: 'ছুটি', general: 'সাধারণ' };
+      document.getElementById('noticeList').innerHTML = list.map(item => {
+        const t = ['urgent', 'exam', 'holiday'].includes(item.type) ? item.type : 'general';
+        return `<div class="notice-row ${t}">
+          <div class="notice-main">
+            <span class="notice-tag">${esc(typeLabel[t] || 'নোটিশ')}</span>
+            <span class="notice-text">${esc(item.title)}</span>
+          </div>
+          ${item.date ? `<span class="notice-date">${esc(item.date)}</span>` : ''}
+        </div>`;
+      }).join('');
+
+      // Sync scrolling notice ticker with live notices
+      const ticker = document.getElementById('tickerTrack');
+      if (ticker) {
+        const itemsHtml = list.map(item => `<a href="#notices" class="ticker-item">${esc(item.title)}</a>`).join('<span class="ticker-sep">✦</span>');
+        ticker.innerHTML = itemsHtml + '<span class="ticker-sep">✦</span>' + itemsHtml;
+      }
+    }
+  } catch (_) {}
+
+  try {
+    const sSnap = await getDoc(doc(db, 'site_content', 'public'));
+    if (!sSnap.exists()) return;
+    const data = sSnap.data() || {};
+
+    if (Array.isArray(data.routines) && data.routines.length) {
+      document.getElementById('routineBody').innerHTML = data.routines.map(r => `
+        <tr>
+          <td><span class="routine-cls">${esc(r.cls)}</span></td>
+          <td>${esc(r.batch)}</td>
+          <td>${esc(r.days)}</td>
+          <td class="routine-time">${esc(r.time)}</td>
+          <td>${esc(r.note || '')}</td>
+        </tr>`).join('');
+    }
+
+    if (Array.isArray(data.teachers) && data.teachers.length) {
+      document.getElementById('facultyGrid').innerHTML = data.teachers.map(t => `
+        <div class="faculty-card">
+          <div class="faculty-head">
+            <div class="faculty-avatar">${esc((t.name || 'শ').trim().charAt(0))}</div>
+            <div><h4>${esc(t.name)}</h4><span class="faculty-role">${esc(t.role || 'শিক্ষক')}</span></div>
+          </div>
+          <p class="faculty-sub">${esc(t.subject || '')}${t.edu ? `<br>${esc(t.edu)}` : ''}</p>
+        </div>`).join('');
+    }
+
+    if (Array.isArray(data.achievers) && data.achievers.length) {
+      document.getElementById('achieverGrid').innerHTML = data.achievers.map(a => `
+        <div class="achiever-card">
+          <div class="achiever-top">
+            <span class="achiever-badge">${esc(a.result)}</span>
+            <span class="achiever-year">${esc(a.year || '')}</span>
+          </div>
+          <h4>${esc(a.name)}</h4>
+          <p class="achiever-exam">${esc(a.exam || '')}</p>
+        </div>`).join('');
+    }
+  } catch (_) {}
+})();
 
 const f = document.getElementById('f');
 const n = document.getElementById('n');
@@ -1352,9 +2867,11 @@ f.addEventListener('submit', async e => {
       phone: phoneVal,
       at: serverTimestamp()
     });
+    const submittedCls = c.value;
     f.reset();
+    const waConfirmMsg = `আসসালামু আলাইকুম। আমি অগ্রগতি কোচিং সেন্টারের ওয়েবসাইটে ভর্তির আবেদন করেছি।\nশিক্ষার্থীর নাম: ${nameVal}\nশ্রেণি: ${submittedCls}\nমোবাইল: ${phoneVal}`;
     o.className = 'form-status show success';
-    o.textContent = 'আপনার আবেদন সফলভাবে জমা হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।';
+    o.innerHTML = `আপনার আবেদন সফলভাবে জমা হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।<br><a target="_blank" rel="noopener noreferrer" href="https://wa.me/8801337720491?text=${encodeURIComponent(waConfirmMsg)}" style="display:inline-block;margin-top:8px;color:inherit;text-decoration:underline;font-weight:700">💬 দ্রুত নিশ্চিত করতে হোয়াটসঅ্যাপেও পাঠাতে পারেন →</a>`;
   } catch (err) {
     console.error('Application submit failed:', err);
     const code = err && err.code ? ` (${err.code})` : '';
