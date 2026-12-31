@@ -1177,6 +1177,90 @@ tbody tr.is-left{background:#fafafa;opacity:.82}
 
     <div class="split-grid">
       <section class="card">
+        <div class="card-head"><h2 class="card-title">নতুন খরচ যুক্ত করুন</h2></div>
+        <form id="expForm" class="form-grid" style="grid-template-columns:1fr 1fr">
+          <label class="field">খরচের তারিখ *<input name="date" type="date" required></label>
+          <label class="field">খাত *
+            <select name="category">
+              <option>রুম ভাড়া</option>
+              <option>শিক্ষক সম্মানী</option>
+              <option>বিদ্যুৎ ও ইন্টারনেট বিল</option>
+              <option>ফটোকপি ও সাজেশন</option>
+              <option>স্টেশনারি ও বোর্ড</option>
+              <option>অন্যান্য</option>
+            </select>
+          </label>
+          <label class="field" style="grid-column:1 / -1">বিবরণ *<input name="title" placeholder="যেমন: মে মাসের বিদ্যুৎ বিল / সাজেশন ফটোকপি" required></label>
+          <label class="field" style="grid-column:1 / -1">টাকার পরিমাণ *<input name="amount" type="number" min="1" placeholder="যেমন: 1200" required></label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-navy">খরচ সংরক্ষণ করুন</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">মাসিক খরচের তালিকা <span class="count-pill" id="expCount">0</span></h2>
+        </div>
+        <div class="scroll">
+          <table style="min-width:480px">
+            <thead><tr><th>তারিখ</th><th>খাত ও বিবরণ</th><th>পরিমাণ</th><th></th></tr></thead>
+            <tbody id="expTb"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: EXAMS & RESULTS ==================== -->
+  <div id="tab-exams" hidden>
+    <div id="examPermAlert" class="perm-alert" hidden></div>
+
+    <div class="split-grid">
+      <div>
+        <section class="card">
+          <div class="card-head"><h2 class="card-title">নতুন অধ্যায়ভিত্তিক পরীক্ষা</h2></div>
+          <form id="examForm" class="form-grid" style="grid-template-columns:1fr 1fr">
+            <label class="field" style="grid-column:1 / -1">পরীক্ষার নাম *<input name="title" placeholder="যেমন: অধ্যায় ৩ ক্লাস টেস্ট / মাসিক মডেল টেস্ট" required></label>
+            <label class="field">শ্রেণি *<select name="cls" id="examClsSelect" required></select></label>
+            <label class="field">বিষয় *<input name="subject" placeholder="যেমন: সাধারণ গণিত" required></label>
+            <label class="field">তারিখ *<input name="date" type="date" required></label>
+            <label class="field">পূর্ণমান *<input name="total" type="number" min="1" value="50" required></label>
+            <div class="form-actions"><button type="submit" class="btn btn-navy">পরীক্ষা তৈরি করুন</button></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2 class="card-title">পরীক্ষার তালিকা <span class="count-pill" id="examCount">0</span></h2></div>
+          <div id="examList" class="cms-list"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" id="examSheetTitle">নম্বর এন্ট্রি ও মেধাতালিকা</h2>
+            <small id="examSheetSub" style="color:var(--muted)">বাম পাশ থেকে যেকোনো একটি পরীক্ষা নির্বাচন করুন</small>
+          </div>
+          <div class="card-actions" id="examSheetActions" hidden>
+            <button type="button" class="btn btn-green btn-sm" id="saveMarksBtn">নম্বর সংরক্ষণ</button>
+            <button type="button" class="btn btn-navy btn-sm" id="printExamBtn">ফলাফল প্রিন্ট</button>
+            <button type="button" class="btn btn-danger-soft btn-sm" id="delExamBtn">পরীক্ষা মুছুন</button>
+          </div>
+        </div>
+        <div id="examSheetBody">
+          <div class="empty-note">কোনো পরীক্ষা নির্বাচন করা হয়নি।</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: WEBSITE CMS, NOTICES & BACKUP ==================== -->
+  <div id="tab-site" hidden>
+    <div id="sitePermAlert" class="perm-alert" hidden></div>
+
+    <div class="split-grid">
+      <section class="card">
         <div class="card-head"><h2 class="card-title">মূল সাইট সেটিংস ও পরিচালকের ছবি</h2></div>
         <form id="siteSettingsForm" class="form-grid" style="grid-template-columns:1fr 1fr">
           <label class="field" style="grid-column:1 / -1">পরিচালকের ছবির ডিরেক্ট লিংক (URL)
@@ -1612,6 +1696,38 @@ window.addEventListener('offline', () => { updateNetState(); toast('ইন্ট
 updateNetState();
 
 // Sync Dark/Light Theme with Main Website (shared 'agragati-theme' key)
+function applyAdminTheme(mode) {
+  const isDark = mode === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  $('adminThemeBtn').textContent = isDark ? '☀️' : '🌙';
+}
+try {
+  const savedTheme = localStorage.getItem('agragati-theme');
+  if (savedTheme) applyAdminTheme(savedTheme);
+} catch (_) {}
+
+$('adminThemeBtn').onclick = () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyAdminTheme(next);
+  try { localStorage.setItem('agragati-theme', next); } catch (_) {}
+  toast(next === 'dark' ? 'ডার্ক মোড চালু হয়েছে।' : 'লাইট মোড চালু হয়েছে।');
+};
+
+// Live Bangladesh Coaching Open/Closed Status in Topbar
+(function updateAdminOpenStatus() {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Dhaka', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+    }).formatToParts(new Date());
+    const wd = parts.find(p => p.type === 'weekday')?.value || '';
+    const hr = Number(parts.find(p => p.type === 'hour')?.value || 0);
+    const mn = Number(parts.find(p => p.type === 'minute')?.value || 0);
+    const mins = hr * 60 + mn;
+    const isOpen = wd !== 'Fri' && mins >= 390 && mins <= 1110;
+    $('adminOpenStatus').textContent = isOpen ? 'কোচিং খোলা' : (wd === 'Fri' ? 'সাপ্তাহিক ছুটি' : 'কোচিং বন্ধ');
+  } catch (_) {}
+})();
+
 // Tab Switching (Synced across Desktop Top Tabs & Mobile Bottom Nav)
 function switchTab(tabName) {
   document.querySelectorAll('#mainTabs .tab-btn, #mobileNav .mb-item').forEach(btn => {
@@ -2274,7 +2390,7 @@ function updatePromoPreview() {
 }
 
 $('openPromoBtn').onclick = () => {
-  $('promoFrom').value = '৯ম';
+  $('promoFrom').value = 'নবম';
   $('promoTo').value = 'দশম';
   $('promoFee').value = '';
   updatePromoPreview();
@@ -2517,6 +2633,35 @@ $('tb').onclick = e => {
       setTimeout(() => {
         if (b.isConnected && b.dataset.sure) {
           delete b.dataset.sure;
+          b.className = 'btn btn-danger-soft btn-sm';
+          b.textContent = 'মুছুন';
+        }
+      }, 4000);
+      return;
+    }
+    if (edit === s.id) resetEditor(true);
+    deleteDoc(ref(s.id)).then(() => toast(`${s.name}-এর তথ্য মুছে ফেলা হয়েছে।`)).catch(fail);
+    return;
+  }
+
+  if (a === 'ed') {
+    from = null;
+    edit = s.id;
+    for (const k of ['name', 'roll', 'father', 'mother', 'phone', 'altPhone', 'address', 'school', 'cls', 'group', 'batch', 'date', 'fee', 'admitFee', 'status', 'leftDate', 'note']) {
+      if (f[k]) f[k].value = s[k] ?? (k === 'status' ? 'active' : '');
+    }
+    $('leftDateWrap').hidden = (s.status || 'active') !== 'left';
+    $('ft').textContent = 'তথ্য সম্পাদনা';
+    $('saveBtn').textContent = 'পরিবর্তন সংরক্ষণ করুন';
+    $('modeText').textContent = `সম্পাদনা করা হচ্ছে: ${s.name}`;
+    $('modeBanner').hidden = false;
+    $('formCard').classList.add('editing-mode');
+    setFormOpen(true);
+    $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => f.name.focus(), 220);
+  }
+};
+
 for (const id of ['q', 'fc', 'fb', 'fst', 'm', 'd', 'st', 'sortBy']) {
   $(id).oninput = draw;
 }
@@ -2608,16 +2753,6 @@ const drawA = () => {
   pill.classList.toggle('has-items', sorted.length > 0);
   $('mbAppDot').hidden = sorted.length === 0;
   $('mbAppDot').textContent = sorted.length > 9 ? '9+' : sorted.length;
-  }
-  document.body.removeChild(ta);
-};
-
-// ==================== ONLINE APPLICATIONS ====================
-const drawA = () => {
-  const sorted = [...A].sort((a, b) => appTimeMs(b.at) - appTimeMs(a.at));
-  const pill = $('an');
-  pill.textContent = sorted.length;
-  pill.classList.toggle('has-items', sorted.length > 0);
 
   if (!sorted.length) {
     $('apps').innerHTML = `<div class="empty-note">নতুন কোনো অনলাইন আবেদন নেই।</div>`;
