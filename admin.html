@@ -10,25 +10,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0b2a55;
-  --navy-deep:#071d3d;
-  --navy-soft:#19437e;
-  --gold:#f2b632;
-  --gold-hover:#e2a31b;
-  --gold-tint:#fef7e3;
-  --bg:#f1f5fb;
+  --navy:#0b2545;
+  --navy-deep:#06172e;
+  --navy-soft:#163d6e;
+  --gold:#eab308;
+  --gold-dark:#ca8a04;
+  --gold-tint:#fef9e7;
+  --bg:#f4f7fb;
   --surface:#ffffff;
-  --text:#10233e;
-  --muted:#5a6d87;
-  --border:#dce4f0;
+  --surface-alt:#f8fafc;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
   --green:#15803d;
-  --green-bg:#ecfdf3;
-  --red:#b91c1c;
-  --red-bg:#fef2f2;
+  --green-bg:#ecfdf5;
+  --green-border:#a7f3d0;
+  --red:#be123c;
+  --red-bg:#fff1f2;
+  --red-border:#fecdd3;
   --amber:#b45309;
   --amber-bg:#fffbeb;
-  --shadow-sm:0 2px 10px rgba(11,42,85,.05);
-  --shadow-md:0 10px 28px rgba(11,42,85,.09);
+  --shadow-xs:0 1px 2px rgba(15,23,42,.04);
+  --shadow-sm:0 2px 10px rgba(11,37,69,.05);
+  --shadow-md:0 10px 28px rgba(11,37,69,.09);
   --radius:16px;
 }
 *{box-sizing:border-box}
@@ -36,7 +41,8 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font:15.5px/1.6 'Hind Siliguri',system-ui,-apple-system,sans-serif;
+  font:15px/1.6 'Hind Siliguri',system-ui,-apple-system,sans-serif;
+  font-variant-numeric:tabular-nums;
   -webkit-font-smoothing:antialiased;
 }
 a{color:var(--navy);text-decoration:none}
@@ -44,39 +50,49 @@ button,input,select{font:inherit}
 [hidden]{display:none !important}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* Top Header */
+/* Topbar */
 .topbar{
   position:sticky;
   top:0;
   z-index:40;
-  background:var(--navy);
+  background:linear-gradient(90deg,var(--navy-deep),var(--navy));
   color:#fff;
-  border-bottom:4px solid var(--gold);
-  box-shadow:0 4px 18px rgba(7,29,61,.18);
+  border-bottom:3px solid var(--gold);
+  box-shadow:0 4px 20px rgba(6,23,46,.16);
 }
 .topbar-inner{
-  max-width:1180px;
+  max-width:1240px;
   margin:0 auto;
-  padding:11px 18px;
+  padding:11px 20px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
+  gap:14px;
   flex-wrap:wrap;
 }
 .brand{
   display:flex;
   align-items:center;
   gap:11px;
-  font-size:19px;
-  font-weight:700;
+  min-width:0;
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.2}
+.brand-name{font-size:18.5px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand-sub{font-size:12px;color:rgba(255,255,255,.72);display:flex;align-items:center;gap:7px;margin-top:2px}
+.live-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#22c55e;
+  box-shadow:0 0 0 3px rgba(34,197,94,.25);
+  display:inline-block;
 }
 .brand-badge{
-  font-size:12px;
-  background:rgba(242,182,50,.2);
-  color:var(--gold);
-  border:1px solid rgba(242,182,50,.45);
-  padding:2px 9px;
+  font-size:11.5px;
+  background:rgba(234,179,8,.18);
+  color:#fde047;
+  border:1px solid rgba(234,179,8,.4);
+  padding:1px 9px;
   border-radius:999px;
   font-weight:600;
 }
@@ -87,17 +103,22 @@ button,input,select{font:inherit}
   gap:6px;
   padding:7px 14px;
   border-radius:10px;
-  font-size:14.5px;
+  font-size:14px;
   font-weight:600;
-  border:1px solid rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.08);
   color:#fff;
   cursor:pointer;
-  transition:background .15s ease;
+  transition:all .16s ease;
 }
-.top-btn:hover{background:rgba(255,255,255,.18)}
-.top-btn.primary{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
-.top-btn.primary:hover{background:var(--gold-hover)}
+.top-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32)}
+.top-btn.primary{
+  background:var(--gold);
+  color:var(--navy-deep);
+  border-color:var(--gold);
+  box-shadow:0 4px 14px rgba(234,179,8,.28);
+}
+.top-btn.primary:hover{background:#facc15}
 
 /* Login View */
 .login-wrap{
@@ -105,22 +126,49 @@ button,input,select{font:inherit}
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:20px;
-  background:radial-gradient(circle at 80% 10%,#1d4b8f 0%,var(--navy) 55%,var(--navy-deep) 100%);
+  padding:24px 18px;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(30,78,140,.45),transparent 50%),
+    radial-gradient(circle at 15% 85%,rgba(234,179,8,.14),transparent 45%),
+    linear-gradient(145deg,var(--navy-deep) 0%,var(--navy) 60%,#123561 100%);
+  position:relative;
+}
+.login-wrap::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:26px 26px;
+  pointer-events:none;
 }
 .login-card{
+  position:relative;
+  z-index:1;
   width:100%;
-  max-width:390px;
+  max-width:410px;
   background:#fff;
-  border-radius:24px;
-  padding:32px 26px;
-  box-shadow:0 24px 60px rgba(0,0,0,.28);
+  border-radius:22px;
+  padding:34px 28px 28px;
+  box-shadow:0 28px 64px rgba(2,10,24,.36);
   text-align:center;
   border-top:5px solid var(--gold);
 }
-.login-card h1{margin:12px 0 4px;font-size:24px;color:var(--navy)}
+.login-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--navy-soft);
+  background:#eff6ff;
+  border:1px solid #dbeafe;
+  padding:3px 12px;
+  border-radius:999px;
+  margin-top:10px;
+}
+.login-card h1{margin:10px 0 4px;font-size:24px;color:var(--navy);letter-spacing:-.2px}
 .login-sub{margin:0 0 22px;color:var(--muted);font-size:14.5px}
-.login-form{display:grid;gap:12px;text-align:left}
+.login-form{display:grid;gap:14px;text-align:left}
 .pw-wrap{position:relative}
 .pw-wrap input{padding-right:44px}
 .pw-toggle{
@@ -136,7 +184,7 @@ button,input,select{font:inherit}
   border-radius:8px;
   display:inline-flex;
 }
-.pw-toggle:hover{background:#eef3fa;color:var(--navy)}
+.pw-toggle:hover{background:#f1f5f9;color:var(--navy)}
 .login-error{
   display:block;
   min-height:20px;
@@ -149,49 +197,66 @@ button,input,select{font:inherit}
   display:inline-flex;
   align-items:center;
   gap:6px;
-  margin-top:14px;
+  margin-top:12px;
   font-size:14px;
   font-weight:600;
   color:var(--muted);
+  padding:6px 12px;
+  border-radius:8px;
 }
-.login-back:hover{color:var(--navy)}
+.login-back:hover{color:var(--navy);background:#f1f5f9}
 
 /* Main Workspace */
-main{max-width:1180px;margin:0 auto;padding:18px 18px 56px}
+main{max-width:1240px;margin:0 auto;padding:20px 20px 64px}
+
+/* Print-only Header */
+.print-header{display:none}
 
 /* KPI Grid */
 .kpi-grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:14px;
-  margin-bottom:16px;
+  margin-bottom:14px;
 }
 .kpi-card{
   background:var(--surface);
   border-radius:var(--radius);
   padding:16px 18px;
   border:1px solid var(--border);
-  box-shadow:var(--shadow-sm);
+  box-shadow:var(--shadow-xs);
   display:flex;
-  align-items:center;
-  gap:14px;
+  flex-direction:column;
+  gap:10px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .16s ease,box-shadow .16s ease;
 }
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.kpi-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--navy)}
+.kpi-card.kpi-green::before{background:var(--green)}
+.kpi-card.kpi-red::before{background:var(--red)}
+.kpi-card.kpi-gold::before{background:var(--gold)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .kpi-icon{
-  flex:0 0 46px;
-  height:46px;
-  border-radius:13px;
+  flex:0 0 42px;
+  height:42px;
+  border-radius:12px;
   display:flex;
   align-items:center;
   justify-content:center;
 }
-.kpi-icon.navy{background:#e8effa;color:var(--navy)}
+.kpi-icon.navy{background:#eef4fc;color:var(--navy)}
 .kpi-icon.green{background:var(--green-bg);color:var(--green)}
 .kpi-icon.red{background:var(--red-bg);color:var(--red)}
-.kpi-icon.gold{background:var(--gold-tint);color:#9a6700}
-.kpi-label{font-size:13.5px;color:var(--muted);line-height:1.25}
-.kpi-val{font-size:22px;font-weight:700;color:var(--navy);line-height:1.3}
+.kpi-icon.gold{background:var(--gold-tint);color:#a16207}
+.kpi-label{font-size:13px;font-weight:600;color:var(--muted);line-height:1.25}
+.kpi-val{font-size:23px;font-weight:700;color:var(--navy);line-height:1.2;margin-top:3px}
 .kpi-val.green{color:var(--green)}
 .kpi-val.red{color:var(--red)}
+.kpi-foot{font-size:12.5px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kpi-prog{height:5px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:4px}
+.kpi-prog span{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:999px;transition:width .35s ease}
 
 /* Class Filter Pills */
 .class-bar{
@@ -204,29 +269,30 @@ main{max-width:1180px;margin:0 auto;padding:18px 18px 56px}
   border:1px solid var(--border);
   background:#fff;
   color:var(--navy);
-  padding:5px 12px;
+  padding:5px 13px;
   border-radius:999px;
   font-size:13.5px;
   font-weight:600;
   cursor:pointer;
   transition:all .15s ease;
+  box-shadow:var(--shadow-xs);
 }
-.cls-pill:hover{border-color:var(--navy);background:#f5f9ff}
+.cls-pill:hover{border-color:var(--navy-soft);background:#f8fbff}
 .cls-pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.cls-pill span{opacity:.78;font-weight:500;margin-left:3px}
+.cls-pill span{opacity:.75;font-weight:500;margin-left:3px}
 
 /* Cards / Sections */
 .card{
   background:var(--surface);
   border-radius:var(--radius);
-  padding:18px 20px;
-  margin:14px 0;
+  padding:20px 22px;
+  margin:16px 0;
   border:1px solid var(--border);
-  box-shadow:var(--shadow-sm);
+  box-shadow:var(--shadow-xs);
 }
 .card.editing-mode{
   border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(242,182,50,.22),var(--shadow-md);
+  box-shadow:0 0 0 3px rgba(234,179,8,.2),var(--shadow-md);
 }
 .card-head{
   display:flex;
@@ -234,28 +300,30 @@ main{max-width:1180px;margin:0 auto;padding:18px 18px 56px}
   justify-content:space-between;
   gap:12px;
   flex-wrap:wrap;
-  margin-bottom:14px;
+  margin-bottom:16px;
 }
 .card-head.collapsed{margin-bottom:0}
 .card-title{
   margin:0;
-  font-size:18px;
+  font-size:17.5px;
+  font-weight:700;
   color:var(--navy);
   display:flex;
   align-items:center;
   gap:9px;
 }
+.card-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .count-pill{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   min-width:26px;
-  height:24px;
+  height:23px;
   padding:0 8px;
   border-radius:999px;
-  font-size:13px;
+  font-size:12.5px;
   font-weight:700;
-  background:#e8effa;
+  background:#eef4fc;
   color:var(--navy);
 }
 .count-pill.has-items{background:var(--gold);color:var(--navy-deep)}
@@ -263,21 +331,21 @@ main{max-width:1180px;margin:0 auto;padding:18px 18px 56px}
 /* Inputs & Buttons */
 input,select{
   width:100%;
-  padding:10px 12px;
+  padding:9.5px 12px;
   border:1.5px solid var(--border);
   border-radius:10px;
-  background:#fbfdff;
+  background:var(--surface-alt);
   color:var(--text);
-  font-size:15.5px;
+  font-size:15px;
   transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
 }
 input:focus,select:focus{
   outline:none;
   border-color:var(--navy);
   background:#fff;
-  box-shadow:0 0 0 3px rgba(11,42,85,.1);
+  box-shadow:0 0 0 3px rgba(11,37,69,.09);
 }
-label.field{display:block;font-size:13.5px;font-weight:600;color:var(--navy)}
+label.field{display:block;font-size:13px;font-weight:600;color:var(--navy)}
 label.field input,label.field select{margin-top:4px}
 
 .btn{
@@ -288,7 +356,7 @@ label.field input,label.field select{margin-top:4px}
   padding:9px 16px;
   border-radius:10px;
   border:1px solid transparent;
-  font-size:14.5px;
+  font-size:14px;
   font-weight:600;
   cursor:pointer;
   transition:all .15s ease;
@@ -298,13 +366,13 @@ label.field input,label.field select{margin-top:4px}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-navy:hover{background:var(--navy-soft)}
 .btn-gold{background:var(--gold);color:var(--navy-deep)}
-.btn-gold:hover{background:var(--gold-hover)}
-.btn-soft{background:#f1f5fb;color:var(--navy);border-color:var(--border)}
-.btn-soft:hover{background:#e3ecf8}
-.btn-danger-soft{background:var(--red-bg);color:var(--red);border-color:#fecaca}
-.btn-danger-soft:hover{background:#fee2e2}
+.btn-gold:hover{background:#facc15}
+.btn-soft{background:var(--surface-alt);color:var(--navy);border-color:var(--border)}
+.btn-soft:hover{background:#eaf0f8;border-color:var(--border-strong)}
+.btn-danger-soft{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}
+.btn-danger-soft:hover{background:#ffe4e6}
 .btn-danger{background:var(--red);color:#fff}
-.btn-sm{padding:6px 11px;font-size:13.5px;border-radius:8px}
+.btn-sm{padding:6px 11px;font-size:13px;border-radius:8px}
 
 /* Grid Layouts */
 .form-grid{
@@ -325,11 +393,11 @@ label.field input,label.field select{margin-top:4px}
   background:var(--amber-bg);
   border:1px solid #fde68a;
   color:var(--amber);
-  padding:8px 13px;
+  padding:9px 14px;
   border-radius:10px;
   font-size:14px;
   font-weight:600;
-  margin-bottom:12px;
+  margin-bottom:14px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -339,21 +407,23 @@ label.field input,label.field select{margin-top:4px}
 /* Online Applications */
 .apps-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(285px,1fr));
   gap:12px;
 }
 .app-card{
-  background:#f8fbff;
+  background:var(--surface-alt);
   border:1px solid var(--border);
   border-left:4px solid var(--gold);
   border-radius:12px;
-  padding:13px 14px;
+  padding:14px;
   display:flex;
   flex-direction:column;
   gap:10px;
+  transition:box-shadow .15s ease;
 }
+.app-card:hover{box-shadow:var(--shadow-sm)}
 .app-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.app-name{font-weight:700;font-size:16px;color:var(--navy)}
+.app-name{font-weight:700;font-size:15.5px;color:var(--navy)}
 .app-meta{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px}
 .app-meta a{color:var(--navy);font-weight:600}
 .app-actions{display:flex;gap:8px}
@@ -361,29 +431,54 @@ label.field input,label.field select{margin-top:4px}
 .empty-note{
   text-align:center;
   color:var(--muted);
-  padding:14px;
-  background:#f8fafd;
+  padding:18px;
+  background:var(--surface-alt);
   border-radius:12px;
-  border:1px dashed var(--border);
+  border:1px dashed var(--border-strong);
   font-size:14.5px;
 }
 
 /* Filter Toolbar */
 .filter-bar{
   display:grid;
-  grid-template-columns:1.5fr 1fr 1fr 1fr 1.15fr;
+  grid-template-columns:1.6fr 1fr 1fr 1fr 1.15fr;
   gap:10px;
   margin-bottom:12px;
 }
-.table-meta{
+.quick-tabs{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
   flex-wrap:wrap;
-  margin-bottom:10px;
-  font-size:14px;
+  padding:10px 12px;
+  background:var(--surface-alt);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:12px;
+}
+.seg-group{display:flex;gap:6px;flex-wrap:wrap}
+.seg-btn{
+  border:1px solid transparent;
+  background:transparent;
   color:var(--muted);
+  padding:5px 12px;
+  border-radius:8px;
+  font-size:13.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.seg-btn:hover{color:var(--navy);background:#e2e8f066}
+.seg-btn.active{background:#fff;color:var(--navy);border-color:var(--border);box-shadow:var(--shadow-xs)}
+.table-meta{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:13.5px;
+  color:var(--muted);
+  font-weight:500;
 }
 
 /* Table */
@@ -392,44 +487,46 @@ label.field input,label.field select{margin-top:4px}
   border:1px solid var(--border);
   border-radius:12px;
 }
-table{border-collapse:collapse;width:100%;min-width:860px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:880px;background:#fff}
 thead th{
-  background:#f5f8fd;
-  color:var(--navy);
-  font-size:13.5px;
+  background:var(--surface-alt);
+  color:var(--muted);
+  font-size:12.5px;
   font-weight:700;
-  padding:11px 12px;
+  letter-spacing:.2px;
+  padding:11px 13px;
   text-align:left;
-  border-bottom:1.5px solid var(--border);
+  border-bottom:1px solid var(--border);
   white-space:nowrap;
 }
 tbody td{
-  padding:12px;
-  border-bottom:1px solid #edf2f8;
+  padding:13px;
+  border-bottom:1px solid #f1f5f9;
   vertical-align:top;
   font-size:14.5px;
 }
 tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#fafcff}
+tbody tr:hover{background:#f8fbff}
 
 /* Student Cell Styling */
-.stu-main{display:flex;align-items:flex-start;gap:10px}
+.stu-main{display:flex;align-items:flex-start;gap:11px}
 .stu-avatar{
-  flex:0 0 36px;
-  height:36px;
-  border-radius:10px;
-  background:#e8effa;
+  flex:0 0 38px;
+  height:38px;
+  border-radius:11px;
+  background:linear-gradient(135deg,#e2ecf9,#d6e4f7);
   color:var(--navy);
   font-weight:700;
   font-size:16px;
   display:flex;
   align-items:center;
   justify-content:center;
-  margin-top:2px;
+  margin-top:1px;
+  border:1px solid #cbdcf3;
 }
 .stu-name{font-weight:700;color:var(--navy);font-size:15.5px;line-height:1.3}
 .stu-sub{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
-.stu-phone{display:inline-flex;align-items:center;gap:4px;color:var(--navy-soft);font-weight:600;margin-top:2px}
+.stu-phone{display:inline-flex;align-items:center;gap:4px;color:var(--navy-soft);font-weight:600;margin-top:3px;font-size:13.5px}
 .stu-phone:hover{text-decoration:underline}
 
 .cls-badge{
@@ -437,32 +534,32 @@ tbody tr:hover{background:#fafcff}
   background:#eef4fc;
   color:var(--navy);
   font-weight:700;
-  font-size:13px;
+  font-size:12.5px;
   padding:3px 10px;
   border-radius:999px;
   white-space:nowrap;
 }
-.fee-tag{font-size:12.5px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.fee-tag{font-size:12.5px;color:var(--muted);margin-top:5px;white-space:nowrap;font-weight:600}
 .date-txt{font-size:13.5px;color:var(--text);white-space:nowrap}
 
 /* Payment Status Buttons */
 .pay-btn{
   border:0;
   border-radius:999px;
-  padding:6px 14px;
-  font-size:13.5px;
+  padding:5px 13px;
+  font-size:13px;
   font-weight:700;
   cursor:pointer;
   display:inline-flex;
   align-items:center;
-  gap:5px;
+  gap:6px;
   transition:all .15s ease;
   white-space:nowrap;
 }
-.pay-btn.paid{background:var(--green-bg);color:var(--green);border:1px solid #86efac}
-.pay-btn.paid:hover{background:#dcfce7}
-.pay-btn.due{background:var(--red-bg);color:var(--red);border:1px solid #fca5a5}
-.pay-btn.due:hover{background:#fee2e2}
+.pay-btn.paid{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.pay-btn.paid:hover{background:#d1fae5}
+.pay-btn.due{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+.pay-btn.due:hover{background:#ffe4e6}
 .pay-btn.confirm{background:var(--amber);color:#fff;border-color:var(--amber)}
 .pay-date{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 .na-badge{
@@ -470,7 +567,7 @@ tbody tr:hover{background:#fafcff}
   font-size:12.5px;
   color:var(--muted);
   background:#f1f5f9;
-  padding:3px 9px;
+  padding:3px 10px;
   border-radius:999px;
 }
 
@@ -479,15 +576,16 @@ tbody tr:hover{background:#fafcff}
   display:inline-flex;
   align-items:center;
   gap:4px;
-  font-size:13px;
+  font-size:12.5px;
   font-weight:700;
   color:var(--green);
   background:var(--green-bg);
-  padding:3px 9px;
+  border:1px solid var(--green-border);
+  padding:3px 10px;
   border-radius:999px;
 }
-.due-amt{font-weight:700;color:var(--red);font-size:14.5px}
-.due-months{font-size:12px;color:var(--muted);margin-top:2px;max-width:170px;line-height:1.4}
+.due-amt{font-weight:700;color:var(--red);font-size:14px}
+.due-months{font-size:12px;color:var(--muted);margin-top:3px;max-width:170px;line-height:1.4}
 
 /* Attendance Toggle */
 .abs-toggle{
@@ -495,23 +593,23 @@ tbody tr:hover{background:#fafcff}
   align-items:center;
   gap:7px;
   padding:5px 10px;
-  border-radius:9px;
+  border-radius:8px;
   border:1px solid var(--border);
   background:#fff;
-  font-size:13.5px;
+  font-size:13px;
   font-weight:600;
   cursor:pointer;
   user-select:none;
   transition:all .15s ease;
 }
-.abs-toggle input{width:16px;height:16px;margin:0;accent-color:var(--red);cursor:pointer}
-.abs-toggle.is-abs{background:var(--red-bg);border-color:#fca5a5;color:var(--red)}
+.abs-toggle input{width:15px;height:15px;margin:0;accent-color:var(--red);cursor:pointer}
+.abs-toggle.is-abs{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
 .abs-details{margin-top:6px;font-size:12.5px;color:var(--muted)}
 .abs-details summary{cursor:pointer;font-weight:600;color:var(--navy-soft)}
 .abs-list{
   margin-top:4px;
   padding:6px 8px;
-  background:#f8fafd;
+  background:var(--surface-alt);
   border-radius:8px;
   border:1px solid var(--border);
   max-height:110px;
@@ -523,6 +621,7 @@ tbody tr:hover{background:#fafcff}
 
 /* Backup Bar */
 .backup-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.backup-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .file-btn{
   position:relative;
   overflow:hidden;
@@ -531,10 +630,10 @@ tbody tr:hover{background:#fafcff}
   gap:7px;
   padding:9px 16px;
   border-radius:10px;
-  border:1.5px dashed #b4c5de;
-  background:#f8fbff;
+  border:1.5px dashed #94a3b8;
+  background:var(--surface-alt);
   color:var(--navy);
-  font-size:14.5px;
+  font-size:14px;
   font-weight:600;
   cursor:pointer;
   transition:background .15s ease,border-color .15s ease;
@@ -559,9 +658,9 @@ tbody tr:hover{background:#fafcff}
   color:#fff;
   padding:11px 18px;
   border-radius:12px;
-  font-size:14.5px;
+  font-size:14px;
   font-weight:600;
-  box-shadow:0 12px 30px rgba(7,29,61,.28);
+  box-shadow:0 14px 34px rgba(6,23,46,.3);
   border-left:4px solid var(--gold);
   opacity:0;
   transform:translateY(14px);
@@ -570,7 +669,49 @@ tbody tr:hover{background:#fafcff}
   max-width:calc(100vw - 36px);
 }
 .toast.show{opacity:1;transform:translateY(0)}
-.toast.err{border-left-color:#ef4444;background:#7f1d1d}
+.toast.err{border-left-color:#fb7185;background:#881337}
+
+/* Custom Confirmation Modal */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:120;
+  background:rgba(6,23,46,.58);
+  backdrop-filter:blur(4px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.modal-box{
+  width:100%;
+  max-width:400px;
+  background:#fff;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 24px 54px rgba(6,23,46,.32);
+  border-top:4px solid var(--gold);
+}
+.modal-box h3{margin:0 0 8px;color:var(--navy);font-size:18px}
+.modal-box p{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+
+/* Print Report Stylesheet */
+@media print{
+  body{background:#fff;color:#000;font-size:12px}
+  .topbar,.class-bar,#appsCard,#formCard,#backupCard,.filter-bar,.quick-tabs,.card-actions,.row-actions,.toast,.modal-backdrop,th:last-child,td:last-child{display:none !important}
+  main{max-width:none;padding:0}
+  .print-header{display:block;border-bottom:2px solid #0b2545;padding-bottom:10px;margin-bottom:14px}
+  .print-header h1{margin:0;font-size:20px;color:#0b2545}
+  .print-header p{margin:3px 0 0;font-size:12.5px;color:#334155}
+  .kpi-grid{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .kpi-card{box-shadow:none;border:1px solid #cbd5e1;padding:10px}
+  .card{box-shadow:none;border:0;padding:0;margin:0}
+  .scroll{border:1px solid #cbd5e1;overflow:visible}
+  table{min-width:0}
+  th,td{padding:7px 8px;border-bottom:1px solid #cbd5e1}
+  .stu-avatar{display:none}
+}
 
 /* Responsive Design */
 @media(max-width:1024px){
@@ -588,7 +729,7 @@ tbody tr:hover{background:#fafcff}
     border-radius:16px;
     padding:14px;
     margin-bottom:12px;
-    box-shadow:var(--shadow-sm);
+    box-shadow:var(--shadow-xs);
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:10px 12px;
@@ -596,25 +737,25 @@ tbody tr:hover{background:#fafcff}
   tbody tr:hover{background:#fff}
   tbody td{padding:0;border:0}
   tbody td[colspan]{grid-column:1 / -1;text-align:center;padding:18px}
-  td:nth-child(1){grid-column:1 / -1;padding-bottom:10px;border-bottom:1px solid #edf2f8}
+  td:nth-child(1){grid-column:1 / -1;padding-bottom:10px;border-bottom:1px solid #f1f5f9}
   td:nth-child(2)::before{content:"শ্রেণি ও বেতন";display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
   td:nth-child(3)::before{content:"ভর্তির তারিখ";display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
   td:nth-child(4)::before{content:"এই মাসের বেতন";display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
   td:nth-child(5)::before{content:"মোট বকেয়া";display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
-  td:nth-child(6){grid-column:1 / -1;padding-top:8px;border-top:1px solid #edf2f8}
+  td:nth-child(6){grid-column:1 / -1;padding-top:8px;border-top:1px solid #f1f5f9}
   td:nth-child(7){grid-column:1 / -1;padding-top:6px}
   .row-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .row-actions .btn{width:100%;min-height:40px}
 }
 @media(max-width:560px){
   .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .kpi-card{padding:13px;gap:10px}
-  .kpi-icon{flex:0 0 38px;height:38px;border-radius:10px}
+  .kpi-card{padding:13px}
+  .kpi-icon{flex:0 0 36px;height:36px;border-radius:10px}
   .kpi-val{font-size:18px}
   .filter-bar{grid-template-columns:1fr}
   .card{padding:15px}
   .topbar-inner{padding:10px 14px}
-  .brand{font-size:17px}
+  .brand-name{font-size:16.5px}
   .top-actions{width:100%;justify-content:space-between}
   .top-btn{flex:1;justify-content:center;padding:8px 10px;font-size:13.5px}
   input,select{font-size:16px;min-height:44px}
@@ -627,9 +768,15 @@ tbody tr:hover{background:#fafcff}
 <header class="topbar" hidden>
   <div class="topbar-inner">
     <div class="brand">
-      <img alt="" width="38" height="38" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0iIzBiMmE1NSIgc3Ryb2tlPSIjZjJiNjMyIiBzdHJva2Utd2lkdGg9IjYiLz48cGF0aCBmaWxsPSIjZjJiNjMyIiBkPSJNMzAgNjZoMTR2LTEzaDE2VjQwaDE2VjI3aDE0djM5eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMiA3MnEyMi03IDM2IDV2MjBxLTE0LTExLTM2LTZ6TTk4IDcycS0yMi03LTM2IDV2MjBxMTQtMTEgMzYtNnoiLz48L3N2Zz4K">
-      <span>অগ্রগতি কোচিং</span>
-      <span class="brand-badge">অ্যাডমিন</span>
+      <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="57" fill="#0b2545" stroke="#eab308" stroke-width="6"/>
+        <path fill="#eab308" d="M30 66h14V53h16V40h16V27h14v39z"/>
+        <path fill="#fff" d="M22 72q22-7 36 5v20q-14-11-36-6zM98 72q-22-7-36 5v20q14-11 36-6z"/>
+      </svg>
+      <div class="brand-txt">
+        <div class="brand-name">অগ্রগতি কোচিং <span class="brand-badge">অ্যাডমিন পোর্টাল</span></div>
+        <div class="brand-sub"><span class="live-dot"></span> লাইভ সিঙ্ক সক্রিয় • <span id="todayBadge"></span></div>
+      </div>
     </div>
     <div class="top-actions">
       <button type="button" class="top-btn primary" id="quickAdd">+ নতুন ভর্তি</button>
@@ -642,9 +789,14 @@ tbody tr:hover{background:#fafcff}
 <!-- Login Screen -->
 <section id="lock" class="login-wrap">
   <div class="login-card">
-    <img alt="" width="82" height="82" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0iIzBiMmE1NSIgc3Ryb2tlPSIjZjJiNjMyIiBzdHJva2Utd2lkdGg9IjYiLz48cGF0aCBmaWxsPSIjZjJiNjMyIiBkPSJNMzAgNjZoMTR2LTEzaDE2VjQwaDE2VjI3aDE0djM5eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMiA3MnEyMi03IDM2IDV2MjBxLTE0LTExLTM2LTZ6TTk4IDcycS0yMi03LTM2IDV2MjBxMTQtMTEgMzYtNnoiLz48L3N2Zz4K">
+    <svg width="78" height="78" viewBox="0 0 120 120" aria-hidden="true" style="display:block;margin:0 auto">
+      <circle cx="60" cy="60" r="57" fill="#0b2545" stroke="#eab308" stroke-width="6"/>
+      <path fill="#eab308" d="M30 66h14V53h16V40h16V27h14v39z"/>
+      <path fill="#fff" d="M22 72q22-7 36 5v20q-14-11-36-6zM98 72q-22-7-36 5v20q14-11 36-6z"/>
+    </svg>
+    <div class="login-pill">সুরক্ষিত অ্যাডমিন পোর্টাল</div>
     <h1>অ্যাডমিন লগইন</h1>
-    <p class="login-sub">অগ্রগতি কোচিং সেন্টার ম্যানেজমেন্ট প্যানেল</p>
+    <p class="login-sub">অগ্রগতি কোচিং সেন্টার ম্যানেজমেন্ট ড্যাশবোর্ড</p>
     <form id="lf" class="login-form">
       <label class="field">ইমেইল
         <input id="em" type="email" placeholder="admin@example.com" autocomplete="username" required>
@@ -666,6 +818,11 @@ tbody tr:hover{background:#fafcff}
 
 <!-- Dashboard Workspace -->
 <main hidden>
+  <div class="print-header">
+    <h1>অগ্রগতি কোচিং সেন্টার — শিক্ষার্থী, বেতন ও হাজিরা রিপোর্ট</h1>
+    <p id="printMeta"></p>
+  </div>
+
   <!-- KPI Summary Cards -->
   <div id="sum" class="kpi-grid"></div>
   <div id="clsBar" class="class-bar" aria-label="শ্রেণিভিত্তিক ফিল্টার"></div>
@@ -677,7 +834,10 @@ tbody tr:hover{background:#fafcff}
         অনলাইন আবেদন
         <span class="count-pill" id="an">0</span>
       </h2>
-      <button type="button" class="btn btn-soft btn-sm" id="toggleApps">লুকান</button>
+      <div class="card-actions">
+        <button type="button" class="btn btn-soft btn-sm" id="refreshApps">রিফ্রেশ</button>
+        <button type="button" class="btn btn-soft btn-sm" id="toggleApps">লুকান</button>
+      </div>
     </div>
     <div id="appsWrap">
       <div id="apps"></div>
@@ -715,7 +875,13 @@ tbody tr:hover{background:#fafcff}
   <section class="card">
     <div class="card-head">
       <h2 class="card-title">শিক্ষার্থী তালিকা, বেতন ও হাজিরা</h2>
-      <button type="button" class="btn btn-soft btn-sm" id="clearFilters" hidden>ফিল্টার রিসেট</button>
+      <div class="card-actions">
+        <button type="button" class="btn btn-soft btn-sm" id="clearFilters" hidden>ফিল্টার রিসেট</button>
+        <button type="button" class="btn btn-navy btn-sm" id="printBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          প্রিন্ট রিপোর্ট
+        </button>
+      </div>
     </div>
 
     <div class="filter-bar">
@@ -741,9 +907,17 @@ tbody tr:hover{background:#fafcff}
       </label>
     </div>
 
-    <div class="table-meta">
-      <span id="listCount"></span>
-      <span id="activeMonthLabel"></span>
+    <div class="quick-tabs">
+      <div class="seg-group" id="quickSeg" role="group" aria-label="দ্রুত ফিল্টার">
+        <button type="button" class="seg-btn active" data-st="">সব শিক্ষার্থী</button>
+        <button type="button" class="seg-btn" data-st="due">বেতন বাকি</button>
+        <button type="button" class="seg-btn" data-st="paid">পরিশোধিত</button>
+        <button type="button" class="seg-btn" data-st="abs">অনুপস্থিত</button>
+      </div>
+      <div class="table-meta">
+        <span id="listCount"></span>
+        <span id="activeMonthLabel"></span>
+      </div>
     </div>
 
     <div class="scroll">
@@ -765,7 +939,7 @@ tbody tr:hover{background:#fafcff}
   </section>
 
   <!-- Backup Section -->
-  <section class="card">
+  <section class="card" id="backupCard">
     <div class="card-head">
       <h2 class="card-title">ডেটা ব্যাকআপ ও রিস্টোর</h2>
     </div>
@@ -777,15 +951,28 @@ tbody tr:hover{background:#fafcff}
         <input id="im" type="file" accept=".json">
       </label>
     </div>
+    <p class="backup-note">নিরাপত্তার জন্য নিয়মিত ব্যাকআপ ডাউনলোড করে সংরক্ষণ করুন।</p>
   </section>
 </main>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<!-- Confirmation Dialog -->
+<div id="confirmModal" class="modal-backdrop" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">নিশ্চিত করুন</h3>
+    <p id="confirmMsg"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-soft btn-sm" id="confirmCancel">বাতিল</button>
+      <button type="button" class="btn btn-danger btn-sm" id="confirmOk">হ্যাঁ, এগিয়ে যান</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, arrayUnion, arrayRemove, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeFirestore, collection, doc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot, arrayUnion, arrayRemove, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyDpydGANZWIKIZP1iJ1kSjojbjBp9XOTqE",
@@ -797,7 +984,7 @@ const app = initializeApp({
 });
 
 const auth = getAuth(app);
-const db = getFirestore(app);
+const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
 const ref = id => doc(db, 'students', id);
 const $ = id => document.getElementById(id);
 const f = $('f');
@@ -813,6 +1000,7 @@ let from = null;
 let openDetails = null;
 let stop = null;
 let stopA = null;
+let appsLoadedOnce = false;
 let old = [];
 let toastTimer = null;
 
@@ -836,6 +1024,40 @@ function toast(msg, isErr = false) {
   toastTimer = setTimeout(() => { el.className = 'toast'; }, 3200);
 }
 
+function askConfirm(message) {
+  return new Promise(resolve => {
+    const modal = $('confirmModal');
+    $('confirmMsg').textContent = message;
+    modal.hidden = false;
+    const cleanup = ans => {
+      modal.hidden = true;
+      $('confirmOk').onclick = null;
+      $('confirmCancel').onclick = null;
+      resolve(ans);
+    };
+    $('confirmOk').onclick = () => cleanup(true);
+    $('confirmCancel').onclick = () => cleanup(false);
+  });
+}
+
+function appTimeMs(at) {
+  if (!at) return Date.now();
+  if (typeof at.toMillis === 'function') return at.toMillis();
+  if (typeof at.toDate === 'function') return at.toDate().getTime();
+  const parsed = Date.parse(at);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+function fmtAppDate(at) {
+  if (!at) return 'এইমাত্র';
+  try {
+    const d = typeof at.toDate === 'function' ? at.toDate() : new Date(at);
+    return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('bn-BD');
+  } catch (_) {
+    return '';
+  }
+}
+
 const fail = e => toast('তথ্য সংরক্ষণ বা আনা যায়নি: ' + (e.code || e.message), true);
 
 // Populate class selects & default dates
@@ -843,6 +1065,16 @@ f.cls.innerHTML = C.map(c => `<option>${c}</option>`).join('');
 $('fc').innerHTML = '<option value="">সব শ্রেণি</option>' + f.cls.innerHTML;
 f.date.value = $('d').value = today;
 $('m').value = today.slice(0, 7);
+$('todayBadge').textContent = new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+$('printBtn').onclick = () => window.print();
+
+// Quick status segmented buttons
+$('quickSeg').onclick = e => {
+  const btn = e.target.closest('[data-st]');
+  if (!btn) return;
+  $('st').value = btn.dataset.st;
+  draw();
+};
 
 // Form panel expand/collapse helper
 function setFormOpen(isOpen) {
@@ -911,6 +1143,11 @@ function draw() {
   const hasFilter = Boolean(qVal || fcVal || stVal);
   $('clearFilters').hidden = !hasFilter;
 
+  // Sync segmented quick-filter buttons
+  document.querySelectorAll('#quickSeg .seg-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.st === stVal);
+  });
+
   const L = S.filter(s => {
     const hay = `${s.name || ''} ${s.father || ''} ${s.mother || ''} ${s.phone || ''}`.toLowerCase();
     const matchQ = !qVal || hay.includes(qVal);
@@ -926,26 +1163,61 @@ function draw() {
   }).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'bn'));
 
   const totalDue = S.reduce((t, s) => t + unpaid(s).length * Number(s.fee || 0), 0);
+  const dueStudents = S.filter(s => unpaid(s).length > 0).length;
+  const eligibleThisMonth = S.filter(s => mo >= (s.date || '').slice(0, 7));
+  const paidThisMonthCount = eligibleThisMonth.filter(s => s.paid && s.paid[mo]).length;
+  const expectedThisMonth = eligibleThisMonth.reduce((t, s) => t + Number(s.fee || 0), 0);
   const gotThisMonth = S.reduce((t, s) => t + (s.paid && s.paid[mo] ? Number(s.paid[mo].amt || 0) : 0), 0);
+  const pctCollected = expectedThisMonth > 0 ? Math.min(100, Math.round((gotThisMonth / expectedThisMonth) * 100)) : 0;
+  const absTodayCount = S.filter(s => Array.isArray(s.abs) && s.abs.includes(d)).length;
   const monthLabel = fmtMonth(mo);
+
+  $('printMeta').textContent = `মাস: ${monthLabel} | হাজিরার তারিখ: ${d} | প্রিন্ট: ${today} | শ্রেণি: ${fcVal || 'সব শ্রেণি'}`;
 
   // KPI Cards
   $('sum').innerHTML = `
     <div class="kpi-card">
-      <div class="kpi-icon navy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-      <div><div class="kpi-label">মোট ছাত্র-ছাত্রী</div><div class="kpi-val">${S.length} জন</div></div>
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-label">মোট ছাত্র-ছাত্রী</div>
+          <div class="kpi-val">${S.length} জন</div>
+        </div>
+        <div class="kpi-icon navy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      </div>
+      <div class="kpi-foot"><span>এই তারিখে অনুপস্থিত: <b>${absTodayCount} জন</b></span></div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-icon green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-      <div><div class="kpi-label">${esc(monthLabel)} আদায়</div><div class="kpi-val green">৳ ${fmtNum(gotThisMonth)}</div></div>
+    <div class="kpi-card kpi-green">
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-label">${esc(monthLabel)} আদায়</div>
+          <div class="kpi-val green">৳ ${fmtNum(gotThisMonth)}</div>
+        </div>
+        <div class="kpi-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      </div>
+      <div>
+        <div class="kpi-foot"><span>পরিশোধ: ${paidThisMonthCount}/${eligibleThisMonth.length} জন</span><b>${pctCollected}%</b></div>
+        <div class="kpi-prog"><span style="width:${pctCollected}%"></span></div>
+      </div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-icon red"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-      <div><div class="kpi-label">মোট বকেয়া</div><div class="kpi-val red">৳ ${fmtNum(totalDue)}</div></div>
+    <div class="kpi-card kpi-red">
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-label">মোট বকেয়া</div>
+          <div class="kpi-val red">৳ ${fmtNum(totalDue)}</div>
+        </div>
+        <div class="kpi-icon red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      </div>
+      <div class="kpi-foot"><span>বকেয়া আছে: <b>${dueStudents} জন</b> শিক্ষার্থীর</span></div>
     </div>
-    <div class="kpi-card" style="cursor:pointer" onclick="document.getElementById('appsCard').scrollIntoView({behavior:'smooth'})">
-      <div class="kpi-icon gold"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-      <div><div class="kpi-label">অনলাইন আবেদন</div><div class="kpi-val">${A.length} টি</div></div>
+    <div class="kpi-card kpi-gold" style="cursor:pointer" onclick="document.getElementById('appsCard').scrollIntoView({behavior:'smooth'})">
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-label">অনলাইন আবেদন</div>
+          <div class="kpi-val">${A.length} টি</div>
+        </div>
+        <div class="kpi-icon gold"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      </div>
+      <div class="kpi-foot"><span>${A.length ? 'পর্যালোচনার জন্য ক্লিক করুন →' : 'সব আবেদন নিষ্পত্তি হয়েছে'}</span></div>
     </div>`;
 
   // Class Filter Pills
@@ -982,7 +1254,7 @@ function draw() {
           <div>
             <div class="stu-name">${esc(s.name)}</div>
             <div class="stu-sub">পিতা: ${esc(s.father)}${s.mother ? ` • মাতা: ${esc(s.mother)}` : ''}</div>
-            ${s.phone ? `<a class="stu-phone" href="tel:${esc(s.phone)}">📞 ${esc(s.phone)}</a>` : ''}
+            ${s.phone ? `<a class="stu-phone" href="tel:${esc(s.phone)}">${esc(s.phone)}</a>` : ''}
           </div>
         </div>
       </td>
@@ -1162,7 +1434,7 @@ $('im').onchange = async e => {
     if (!Array.isArray(x) || !x.every(s => s.id && typeof s.name === 'string' && typeof s.date === 'string' && s.paid && Array.isArray(s.abs))) {
       throw new Error('invalid');
     }
-    if (S.length && !confirm('বর্তমান তথ্য মুছে ব্যাকআপ বসবে। ঠিক আছে?')) {
+    if (S.length && !(await askConfirm('বর্তমান তথ্য মুছে ব্যাকআপ বসবে। ঠিক আছে?'))) {
       e.target.value = '';
       return;
     }
@@ -1181,14 +1453,17 @@ $('im').onchange = async e => {
 
 // Online Applications Renderer
 const drawA = () => {
+  const sorted = [...A].sort((a, b) => appTimeMs(b.at) - appTimeMs(a.at));
   const pill = $('an');
-  pill.textContent = A.length;
-  pill.classList.toggle('has-items', A.length > 0);
+  pill.textContent = sorted.length;
+  pill.classList.toggle('has-items', sorted.length > 0);
 
-  if (!A.length) {
+  if (!sorted.length) {
     $('apps').innerHTML = `<div class="empty-note">নতুন কোনো অনলাইন আবেদন নেই।</div>`;
   } else {
-    $('apps').innerHTML = `<div class="apps-grid">` + A.map(a => `
+    $('apps').innerHTML = `<div class="apps-grid">` + sorted.map(a => {
+      const dateStr = fmtAppDate(a.at);
+      return `
       <div class="app-card">
         <div class="app-top">
           <span class="app-name">${esc(a.name)}</span>
@@ -1196,15 +1471,35 @@ const drawA = () => {
         </div>
         <div class="app-meta">
           <a href="tel:${esc(a.phone)}">📞 ${esc(a.phone)}</a>
-          ${a.at ? `<span>📅 ${esc(a.at.toDate().toLocaleDateString('bn-BD'))}</span>` : ''}
+          ${dateStr ? `<span>📅 ${esc(dateStr)}</span>` : ''}
         </div>
         <div class="app-actions">
           <button type="button" class="btn btn-navy btn-sm" data-k="add" data-i="${esc(a.key)}">ভর্তি ফরমে নিন</button>
           <button type="button" class="btn btn-danger-soft btn-sm" data-k="del" data-i="${esc(a.key)}">মুছুন</button>
         </div>
-      </div>`).join('') + `</div>`;
+      </div>`;
+    }).join('') + `</div>`;
   }
   if (S.length || !document.querySelector('main').hidden) draw();
+};
+
+// Manual Refresh Button for Applications
+$('refreshApps').onclick = async () => {
+  const btn = $('refreshApps');
+  btn.disabled = true;
+  btn.textContent = 'লোড হচ্ছে...';
+  try {
+    const snap = await getDocs(collection(db, 'applications'));
+    A = snap.docs.map(x => ({ ...x.data(), key: x.id }));
+    drawA();
+    toast(`আবেদন তালিকা হালনাগাদ হয়েছে (${A.length}টি)।`);
+  } catch (e) {
+    $('apps').innerHTML = `<div class="empty-note" style="color:var(--red);border-color:#fca5a5">আবেদন আনা যায়নি: ${esc(e.code || e.message)}</div>`;
+    fail(e);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'রিফ্রেশ';
+  }
 };
 
 $('apps').onclick = e => {
@@ -1276,6 +1571,7 @@ onAuthStateChanged(auth, u => {
   if (stop) stop();
   if (stopA) stopA();
   stop = stopA = null;
+  appsLoadedOnce = false;
   A = [];
   from = null;
   $('apps').innerHTML = '';
@@ -1285,9 +1581,20 @@ onAuthStateChanged(auth, u => {
   if (!u) return;
 
   stopA = onSnapshot(collection(db, 'applications'), q => {
+    const prevCount = A.length;
     A = q.docs.map(x => ({ ...x.data(), key: x.id }));
     drawA();
-  }, fail);
+    if (appsLoadedOnce && A.length > prevCount) {
+      $('appsWrap').hidden = false;
+      $('appsHead').classList.remove('collapsed');
+      $('toggleApps').textContent = 'লুকান';
+      toast('নতুন একটি অনলাইন আবেদন এসেছে!');
+    }
+    appsLoadedOnce = true;
+  }, e => {
+    $('apps').innerHTML = `<div class="empty-note" style="color:var(--red);border-color:#fca5a5">আবেদন লোড করা যায়নি (${esc(e.code || e.message)})</div>`;
+    fail(e);
+  });
 
   stop = onSnapshot(collection(db, 'students'), q => {
     S = q.docs.map(x => x.data());
