@@ -2,13 +2,14 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>অগ্রগতি কোচিং সেন্টার</title>
 <meta name="description" content="অগ্রগতি কোচিং সেন্টার — ১ম থেকে ১২শ শ্রেণি পর্যন্ত নিয়মিত পাঠদান, অধ্যায়ভিত্তিক পরীক্ষা ও আদর্শ শিক্ষার্থী তৈরির বিশ্বস্ত প্রতিষ্ঠান।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ==================== DESIGN TOKENS & THEME ==================== */
 :root{
   --navy:#0b2545;
   --navy-deep:#06172e;
@@ -66,7 +67,7 @@ a{color:var(--navy);text-decoration:none}
 button,input,select{font:inherit}
 [hidden]{display:none !important}
 
-/* Utility Bar */
+/* ==================== UTILITY BAR & HEADER ==================== */
 .utility-bar{background:#06172e;color:#e2e8f0;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.08)}
 .utility-inner{max-width:1160px;margin:auto;padding:7px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .utility-left,.utility-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -77,7 +78,6 @@ button,input,select{font:inherit}
 .admit-badge{background:rgba(234,179,8,.16);color:#fde047;border:1px solid rgba(234,179,8,.35)}
 .status-dot,.pulse-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 
-/* Header */
 .site-header{
   position:sticky;top:0;z-index:45;
   background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -103,18 +103,18 @@ button,input,select{font:inherit}
 }
 .menu-btn{display:none}
 
-/* Ticker */
+/* ==================== NOTICE TICKER ==================== */
 .ticker-bar{background:var(--surface);border-bottom:1px solid var(--border)}
 .ticker-inner{max-width:1160px;margin:auto;padding:7px 18px;display:flex;align-items:center;gap:12px}
 .ticker-label{flex:0 0 auto;background:#0b2545;color:#fde047;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
 .ticker-viewport{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.ticker-track{display:flex;gap:18px;white-space:nowrap;width:max-content;animation:tick 26s linear infinite}
+.ticker-track{display:flex;gap:18px;white-space:nowrap;width:max-content;animation:tick 28s linear infinite}
 .ticker-track:hover{animation-play-state:paused}
 .ticker-item{font-size:13.5px;font-weight:600;color:var(--text)}
 .ticker-sep{color:var(--gold)}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* Main & Multi-page Views */
+/* ==================== MAIN VIEWS & BUTTONS ==================== */
 main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .page-view{display:none;animation:fadeUp .22s ease}
 .page-view.active{display:block}
@@ -129,7 +129,6 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .page-hero-strip h2{margin:0 0 4px;font-size:clamp(21px,3vw,28px);color:#fff}
 .page-hero-strip p{margin:0;color:rgba(255,255,255,.82);font-size:14.5px}
 
-/* Buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   border:1.5px solid transparent;border-radius:12px;
@@ -141,9 +140,10 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 [data-theme="dark"] .btn-navy{background:#2563eb;color:#fff}
 .btn-outline-light{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.08)}
 .btn-soft{background:var(--surface-alt);color:var(--text);border-color:var(--border)}
+.btn-wa{background:#16a34a;color:#fff}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap}
 
-/* Hero */
+/* ==================== HERO & STATS ==================== */
 .hero{
   background:
     radial-gradient(circle at 86% 14%,rgba(234,179,8,.22),transparent 42%),
@@ -177,7 +177,6 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .track-item small{display:block;font-size:12.5px;color:rgba(255,255,255,.76)}
 .track-tag{flex:0 0 auto;background:var(--gold);color:#06172e;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
 
-/* Stats & Notices */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-28px 16px 0;position:relative;z-index:2}
 .stat-card{
   background:var(--surface);border:1px solid var(--border);border-radius:16px;
@@ -187,7 +186,8 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .stat-card b{display:block;font-size:17px;color:var(--navy)}
 .stat-card span{font-size:13px;color:var(--muted)}
 
-.section{margin-top:46px}
+/* ==================== SECTIONS, NOTICES & PORTAL ==================== */
+.section{margin-top:44px}
 .section-head{text-align:center;margin-bottom:24px}
 .section-tag{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--gold-tint);color:#b45309;font-size:12.5px;font-weight:700;margin-bottom:6px}
 .section-head h2{margin:0 0 6px;font-size:clamp(22px,3vw,30px);color:var(--navy)}
@@ -211,7 +211,6 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .notice-row.urgent .notice-tag{background:var(--red);color:#fff}
 .notice-date{font-size:12.5px;color:var(--muted);font-weight:600}
 
-/* Home Portal Grid */
 .portal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .portal-card{
   background:var(--surface);border:1px solid var(--border);border-radius:20px;
@@ -224,7 +223,7 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .portal-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
 .portal-link{font-size:13.5px;font-weight:700;color:var(--navy-soft)}
 
-/* Countdown & Study Tips */
+/* ==================== COUNTDOWN & STUDY TIPS ==================== */
 .exam-hub{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
 .countdown-card{
   background:linear-gradient(135deg,#06172e,#0b2545);color:#fff;
@@ -247,7 +246,7 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .tip-quote{margin:0 0 14px;font-size:16.5px;font-weight:600;color:var(--navy);line-height:1.65}
 .tip-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 
-/* Programs & Routine */
+/* ==================== PROGRAMS, ROUTINE & CARDS ==================== */
 .prog-tabs,.res-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .prog-tab,.res-tab{border:1.5px solid var(--border);background:var(--surface);color:var(--muted);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer}
 .prog-tab.active,.res-tab.active{background:#0b2545;color:#fde047;border-color:#0b2545}
@@ -273,7 +272,6 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .routine-cls{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--gold-tint);color:#b45309;font-weight:700;font-size:13px}
 .routine-time{font-weight:700;color:var(--navy)}
 
-/* Cards Grids */
 .card-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
 .rule-item,.feature-item{
   background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--gold);
@@ -298,7 +296,7 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .achiever-card h4,.fee-card h3,.step-card h3,.res-card h3{margin:4px 0;color:var(--navy)}
 .achiever-exam,.fee-note,.step-card p,.res-note{margin:0;font-size:14px;color:var(--muted)}
 
-/* Fees & Estimator */
+/* ==================== FEES & ADMISSION ==================== */
 .fee-card.featured{border:2px solid var(--gold);box-shadow:var(--shadow-md)}
 .fee-ribbon{position:absolute;top:-11px;right:16px;background:var(--gold);color:#06172e;padding:2px 11px;border-radius:999px;font-size:12px;font-weight:700}
 .fee-cls-tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
@@ -319,10 +317,9 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .est-output b{display:block;font-size:26px;color:#fde047;line-height:1.2}
 .est-output span{font-size:12.5px;color:rgba(255,255,255,.88)}
 .fee-disclaimer{text-align:center;font-size:13.5px;color:var(--muted);margin-top:14px}
-
 .step-num{width:40px;height:40px;border-radius:12px;background:var(--gold);color:#06172e;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
 
-/* Forms, Panels, GPA, Quiz & Pomodoro */
+/* ==================== FORMS, QUIZ, TIMER & GPA ==================== */
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:26px;box-shadow:var(--shadow-sm)}
 .panel-head{margin-bottom:18px}
 .panel-head h2{margin:0 0 4px;font-size:22px;color:var(--navy)}
@@ -353,7 +350,7 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .quiz-opt{border:1.5px solid var(--border);background:var(--surface-alt);color:var(--text);padding:11px 13px;border-radius:12px;text-align:left;font-weight:600;cursor:pointer}
 .quiz-opt.correct{background:var(--green-bg);border-color:var(--green);color:var(--green)}
 .quiz-opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red)}
-.quiz-exp{padding:10px 12px;border-radius:11px;background:var(--surface-alt);font-size:13.5px;font-weight:600}
+.quiz-exp{padding:10px 12px;border-radius:11px;background:var(--surface-alt);font-size:13.5px;font-weight:600;margin-top:12px}
 .quiz-score-box{text-align:center;padding:18px 8px}
 .quiz-score-box b{font-size:34px;color:var(--navy)}
 
@@ -379,7 +376,7 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .sub-row{display:grid;grid-template-columns:1.2fr .8fr 38px;gap:8px}
 .sub-del{border:1px solid var(--border);background:var(--red-bg);color:var(--red);border-radius:10px;font-size:18px;font-weight:700;cursor:pointer}
 .fourth-box{padding:12px;border-radius:12px;background:var(--gold-tint);border:1px dashed var(--gold)}
-.gpa-output{display:none;padding:14px;border-radius:14px;margin-top:4px}
+.gpa-output{display:none;padding:14px;border-radius:14px;margin-top:8px}
 .gpa-output.show{display:block}
 .gpa-output.pass{background:var(--green-bg);color:var(--green)}
 .gpa-output.fail{background:var(--red-bg);color:var(--red)}
@@ -394,19 +391,19 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .gpa-chip.is-f{border-color:var(--red);color:var(--red)}
 .grade-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)}
 
-/* Founder, Faculty, Reviews, FAQ, Contact */
+/* ==================== ABOUT, FAQ & CONTACT ==================== */
 .founder-card{
   background:var(--surface);border:1px solid var(--border);border-left:6px solid #0b2545;
   border-radius:22px;padding:28px;display:flex;align-items:center;gap:26px;box-shadow:var(--shadow-sm);margin-bottom:18px;
 }
-.founder-media img{width:154px;height:154px;border-radius:50%;object-fit:cover;object-position:center 20%;border:5px solid var(--gold);display:block}
+.founder-media img{width:154px;height:154px;border-radius:50%;object-fit:cover;object-position:center 20%;border:5px solid var(--gold);display:block;background:#0b2545}
 .founder-role{display:inline-block;padding:3px 11px;border-radius:999px;background:var(--gold-tint);color:#b45309;font-size:12.5px;font-weight:700}
 .founder-info h3{margin:6px 0 4px;font-size:24px;color:var(--navy)}
 .founder-cred{margin:0 0 12px;color:var(--muted);font-size:14.5px}
 .founder-quote{margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--gold);background:var(--surface-alt);border-radius:10px;font-style:italic;font-size:14.5px}
 .phone-chip{
   display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
-  background:var(--surface-alt);border:1px solid var(--border);font-weight:700;font-size:14px;color:var(--navy);
+  background:var(--surface-alt);border:1px solid var(--border);font-weight:700;font-size:14px;color:var(--navy);cursor:pointer;
 }
 .faculty-head,.review-meta{display:flex;align-items:center;gap:11px}
 .faculty-avatar,.review-avatar{
@@ -438,7 +435,7 @@ main{max-width:1160px;margin:auto;padding:22px 18px 46px}
 .map-head h3{margin:0;font-size:17px;color:var(--navy)}
 .map-frame{width:100%;height:300px;border:0;display:block}
 
-/* Footer & Floating Elements */
+/* ==================== FOOTER & FLOATING CONTROLS ==================== */
 footer{background:#06172e;color:#cbd5e1;margin-top:54px;border-top:5px solid var(--gold)}
 .footer-grid{max-width:1160px;margin:auto;padding:34px 18px 24px;display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:24px}
 .footer-brand{font-size:20px;font-weight:700;color:#fde047;margin-bottom:8px}
@@ -467,7 +464,7 @@ footer{background:#06172e;color:#cbd5e1;margin-top:54px;border-top:5px solid var
 .site-toast.show{opacity:1;transform:translate(-50%,0)}
 .mob-page-bar{display:none}
 
-/* Responsive */
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
 @media(max-width:960px){
   .hero-grid,.exam-hub,.prog-card,.hub-grid,.fee-estimator,.contact-grid,.footer-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr;margin:14px 0 0}
@@ -527,6 +524,7 @@ footer{background:#06172e;color:#cbd5e1;margin-top:54px;border-top:5px solid var
 </head>
 <body>
 
+<!-- ==================== TOP UTILITY BAR ==================== -->
 <div class="utility-bar">
   <div class="utility-inner">
     <div class="utility-left">
@@ -541,6 +539,7 @@ footer{background:#06172e;color:#cbd5e1;margin-top:54px;border-top:5px solid var
   </div>
 </div>
 
+<!-- ==================== STICKY HEADER ==================== -->
 <header class="site-header" id="siteHeader">
   <div class="scroll-progress" id="scrollProgress"></div>
   <div class="header-inner">
@@ -573,20 +572,21 @@ footer{background:#06172e;color:#cbd5e1;margin-top:54px;border-top:5px solid var
   </div>
 </header>
 
+<!-- ==================== SCROLLING NOTICE TICKER ==================== -->
 <div class="ticker-bar" aria-label="সর্বশেষ ঘোষণা">
   <div class="ticker-inner">
     <span class="ticker-label">📢 সর্বশেষ</span>
     <div class="ticker-viewport">
       <div class="ticker-track" id="tickerTrack">
-        <a href="#admit" class="ticker-item">১ম থেকে ১২শ শ্রেণির নতুন ব্যাচে ভর্তি চলছে — অনলাইনে আবেদন করুন</a>
+        <a href="#admit" data-go-page="admission" data-scroll="admit" class="ticker-item">১ম থেকে ১২শ শ্রেণির নতুন ব্যাচে ভর্তি চলছে — অনলাইনে আবেদন করুন</a>
         <span class="ticker-sep">✦</span>
-        <a href="#programs" class="ticker-item">বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য রয়েছে বিশেষ স্পেশাল ব্যাচ</a>
+        <a href="#programs" data-go-page="academics" class="ticker-item">বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য রয়েছে বিশেষ স্পেশাল ব্যাচ</a>
         <span class="ticker-sep">✦</span>
-        <a href="#notices" class="ticker-item">প্রতি সপ্তাহে অধ্যায়ভিত্তিক পরীক্ষা ও অভিভাবকদের সাথে ফলাফল শেয়ার করা হয়</a>
+        <a href="#notices" data-go-page="home" data-scroll="notices" class="ticker-item">প্রতি সপ্তাহে অধ্যায়ভিত্তিক পরীক্ষা ও অভিভাবকদের সাথে ফলাফল শেয়ার করা হয়</a>
         <span class="ticker-sep">✦</span>
-        <a href="#admit" class="ticker-item">১ম থেকে ১২শ শ্রেণির নতুন ব্যাচে ভর্তি চলছে — অনলাইনে আবেদন করুন</a>
+        <a href="#admit" data-go-page="admission" data-scroll="admit" class="ticker-item">১ম থেকে ১২শ শ্রেণির নতুন ব্যাচে ভর্তি চলছে — অনলাইনে আবেদন করুন</a>
         <span class="ticker-sep">✦</span>
-        <a href="#programs" class="ticker-item">বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য রয়েছে বিশেষ স্পেশাল ব্যাচ</a>
+        <a href="#programs" data-go-page="academics" class="ticker-item">বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য রয়েছে বিশেষ স্পেশাল ব্যাচ</a>
       </div>
     </div>
   </div>
@@ -602,8 +602,8 @@ footer{background:#06172e;color:#cbd5e1;margin-top:54px;border-top:5px solid var
           <h1>ভিত্তি হোক মজবুত,<br><span class="hero-accent" id="heroAccentText">লক্ষ্য হোক আকাশছোঁয়া</span></h1>
           <p class="lead">১ম থেকে ১২শ শ্রেণি পর্যন্ত অভিজ্ঞ শিক্ষকমণ্ডলীর তত্ত্বাবধানে সুশৃঙ্খল, নিয়মিত ও মানসম্মত পাঠদান।</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#admit">ভর্তি হতে চাই →</a>
-            <a class="btn btn-outline-light" href="tel:01337720491">📞 কল করুন: 01337720491</a>
+            <a class="btn btn-primary" href="#admit" data-go-page="admission" data-scroll="admit">ভর্তি হতে চাই →</a>
+            <a class="btn btn-outline-light" href="tel:01337720491" id="heroCallBtn">📞 কল করুন: 01337720491</a>
           </div>
           <div class="hero-trust">
             <span>✓ অভিজ্ঞ শিক্ষকমণ্ডলী</span>
@@ -620,4 +620,1181 @@ footer{background:#06172e;color:#cbd5e1;margin-top:54px;border-top:5px solid var
           </div>
         </div>
       </div>
-    </section
+    </section>
+
+    <!-- Highlight Stats -->
+    <div class="stats">
+      <div class="stat-card"><div class="stat-icon">🎓</div><div><b>১ম – ১২শ শ্রেণি</b><span>সকল শ্রেণি ও বিজ্ঞান স্পেশাল ব্যাচ</span></div></div>
+      <div class="stat-card"><div class="stat-icon">📅</div><div><b>সপ্তাহে ৬ দিন</b><span>শনি থেকে বৃহস্পতিবার নিয়মিত পাঠদান</span></div></div>
+      <div class="stat-card"><div class="stat-icon">📝</div><div><b>অধ্যায়ভিত্তিক পরীক্ষা</b><span>নিয়মিত মূল্যায়ন ও অভিভাবক রিপোর্ট</span></div></div>
+    </div>
+
+    <!-- Separate Page Portal Shortcuts -->
+    <section class="section">
+      <div class="section-head">
+        <span class="section-tag">আলাদা বিভাগসমূহ</span>
+        <h2>প্রয়োজনীয় সেবায় সরাসরি প্রবেশ করুন</h2>
+        <p>কোনো লম্বা স্ক্রল ছাড়াই প্রতিটি অংশ আলাদা পেজে সাজানো রয়েছে</p>
+      </div>
+      <div class="portal-grid">
+        <button type="button" class="portal-card" data-go-page="academics">
+          <div>
+            <div class="portal-ic">📚</div>
+            <h3>একাডেমিক ও রুটিন</h3>
+            <p>শ্রেণিভিত্তিক ব্যাচ, ক্লাস রুটিন, নিয়ম-কানুন ও আমাদের বৈশিষ্ট্য।</p>
+          </div>
+          <span class="portal-link">একাডেমিক দেখুন →</span>
+        </button>
+        <button type="button" class="portal-card" data-go-page="admission">
+          <div>
+            <div class="portal-ic">💳</div>
+            <h3>বেতন ও অনলাইন ভর্তি</h3>
+            <p>শ্রেণিভিত্তিক বেতন কাঠামো, বেতন ক্যালকুলেটর ও ভর্তি আবেদন ফরম।</p>
+          </div>
+          <span class="portal-link">ভর্তি ও বেতন →</span>
+        </button>
+        <button type="button" class="portal-card" data-go-page="tools">
+          <div>
+            <div class="portal-ic">🧠</div>
+            <h3>শিক্ষার্থী জোন</h3>
+            <p>বাড়ির কাজ, সাজেশন, দৈনিক কুইজ, ফোকাস টাইমার ও জিপিএ ক্যালকুলেটর।</p>
+          </div>
+          <span class="portal-link">শিক্ষার্থী জোন →</span>
+        </button>
+        <button type="button" class="portal-card" data-go-page="about">
+          <div>
+            <div class="portal-ic">📍</div>
+            <h3>পরিচিতি ও যোগাযোগ</h3>
+            <p>পরিচালক ও শিক্ষকমণ্ডলী, প্রশ্নোত্তর (FAQ), ফোন ও ম্যাপ লোকেশন।</p>
+          </div>
+          <span class="portal-link">যোগাযোগ করুন →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Live Notice Board -->
+    <section class="section" id="notices">
+      <div class="notice-board">
+        <div class="notice-top">
+          <h3 class="notice-title">📌 লাইভ নোটিশ বোর্ড</h3>
+          <span class="live-pill"><i></i> লাইভ আপডেট</span>
+        </div>
+        <div class="notice-list" id="noticeList">
+          <div class="notice-row urgent">
+            <div class="notice-main"><span class="notice-tag">জরুরি</span><span>১ম থেকে ১২শ শ্রেণির নতুন ব্যাচে ভর্তি চলছে — সরাসরি বা অনলাইনে আবেদন করুন।</span></div>
+            <span class="notice-date">সর্বশেষ</span>
+          </div>
+          <div class="notice-row exam">
+            <div class="notice-main"><span class="notice-tag">পরীক্ষা</span><span>প্রতি বৃহস্পতিবার অধ্যায়ভিত্তিক সাপ্তাহিক মূল্যায়ন পরীক্ষা অনুষ্ঠিত হয়।</span></div>
+            <span class="notice-date">নিয়মিত</span>
+          </div>
+          <div class="notice-row">
+            <div class="notice-main"><span class="notice-tag">সাধারণ</span><span>বিজ্ঞান বিভাগের ছাত্র-ছাত্রীদের জন্য স্পেশাল ব্যাচে নিবিড় পাঠদান চলছে।</span></div>
+            <span class="notice-date">তথ্য</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Countdown & Daily Study Tip -->
+    <section class="section">
+      <div class="exam-hub">
+        <div class="countdown-card">
+          <div class="cd-head">
+            <h3 class="cd-title" id="cdLabel">⏳ সাপ্তাহিক অধ্যায়ভিত্তিক টেস্ট</h3>
+            <div class="cd-tabs" id="cdTabs">
+              <button type="button" class="cd-tab active" data-cd="weekly">সাপ্তাহিক</button>
+              <button type="button" class="cd-tab" data-cd="ssc">এসএসসি</button>
+              <button type="button" class="cd-tab" data-cd="hsc">এইচএসসি</button>
+              <button type="button" class="cd-tab" data-cd="annual">বার্ষিক</button>
+            </div>
+          </div>
+          <div class="cd-grid">
+            <div class="cd-box"><b id="cdDays">00</b><span>দিন</span></div>
+            <div class="cd-box"><b id="cdHours">00</b><span>ঘণ্টা</span></div>
+            <div class="cd-box"><b id="cdMins">00</b><span>মিনিট</span></div>
+            <div class="cd-box"><b id="cdSecs">00</b><span>সেকেন্ড</span></div>
+          </div>
+          <p class="cd-sub" id="cdSub">প্রতি বৃহস্পতিবারের অধ্যায়ভিত্তিক পরীক্ষার জন্য এখন থেকেই প্রস্তুতি নিন।</p>
+        </div>
+
+        <div class="tip-card">
+          <div>
+            <div class="tip-head">
+              <span class="tip-badge">💡 আজকের পাঠ-পরামর্শ</span>
+              <button type="button" class="tip-next" id="nextTipBtn">পরের পরামর্শ ↻</button>
+            </div>
+            <p class="tip-quote" id="tipText">প্রতিদিন নতুন পড়া শেখার পাশাপাশি আগের দিনের পড়া অন্তত ২০ মিনিট রিভিশন দিন—এতে স্মৃতিশক্তি দ্বিগুণ হয়।</p>
+          </div>
+          <div class="tip-foot">
+            <span>— অগ্রগতি একাডেমিক গাইডলাইন</span>
+            <button type="button" class="sample-link" data-go-page="tools">ফোকাস টাইমার চালু করুন →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 2: ACADEMICS & ROUTINE ==================== -->
+  <div id="page-academics" class="page-view">
+    <div class="page-hero-strip">
+      <div>
+        <h2>📚 একাডেমিক কার্যক্রম ও ক্লাস রুটিন</h2>
+        <p>১ম থেকে ১২শ শ্রেণির বিষয়ভিত্তিক ব্যাচ, সময়সূচি, নিয়ম-কানুন ও সাফল্য</p>
+      </div>
+      <button type="button" class="btn btn-primary" data-go-page="admission" data-scroll="admit">ভর্তি আবেদন করুন →</button>
+    </div>
+
+    <!-- Interactive Class Program Explorer -->
+    <section id="programs">
+      <div class="section-head">
+        <span class="section-tag">শ্রেণিভিত্তিক ব্যাচ</span>
+        <h2>আপনার শ্রেণি নির্বাচন করে বিস্তারিত দেখুন</h2>
+      </div>
+      <div class="prog-tabs" id="progTabs">
+        <button type="button" class="prog-tab active" data-prog="p1">১ম – ৫ম শ্রেণি</button>
+        <button type="button" class="prog-tab" data-prog="p2">৬ষ্ঠ – ৮ম শ্রেণি</button>
+        <button type="button" class="prog-tab" data-prog="p3">৯ম – ১০ম (SSC)</button>
+        <button type="button" class="prog-tab" data-prog="p4">১১শ – ১২শ (HSC)</button>
+      </div>
+      <div class="prog-card" id="progCard"></div>
+    </section>
+
+    <!-- Class Routine -->
+    <section class="section" id="routine">
+      <div class="section-head">
+        <span class="section-tag">সাপ্তাহিক সময়সূচি</span>
+        <h2>ব্যাচের ক্লাস রুটিন</h2>
+        <p>শনিবার থেকে বৃহস্পতিবার সপ্তাহে ৬ দিন নিয়মিত ক্লাস</p>
+      </div>
+      <div class="routine-wrap">
+        <div class="routine-scroll">
+          <table class="routine-table">
+            <thead><tr><th>শ্রেণি</th><th>ব্যাচ</th><th>দিন</th><th>সময়</th><th>বিশেষত্ব</th></tr></thead>
+            <tbody id="routineBody">
+              <tr><td><span class="routine-cls">১ম – ৫ম</span></td><td>প্রাথমিক ব্যাচ</td><td>শনি – বৃহস্পতি</td><td class="routine-time">সকাল ৭:৩০ – ৯:০০</td><td>সকল বিষয় ও হাতের লেখা</td></tr>
+              <tr><td><span class="routine-cls">৬ষ্ঠ – ৮ম</span></td><td>জুনিয়র ব্যাচ</td><td>শনি – বৃহস্পতি</td><td class="routine-time">বিকেল ৩:০০ – ৪:৩০</td><td>সকল বিষয় + সাপ্তাহিক টেস্ট</td></tr>
+              <tr><td><span class="routine-cls">৯ম – ১০ম</span></td><td>বিজ্ঞান স্পেশাল ব্যাচ</td><td>শনি – বৃহস্পতি</td><td class="routine-time">সকাল ৬:৩০ – ৮:০০</td><td>গণিত, পদার্থ, রসায়ন ও জীববিজ্ঞান</td></tr>
+              <tr><td><span class="routine-cls">৯ম – ১০ম</span></td><td>মানবিক ও সাধারণ ব্যাচ</td><td>শনি – বৃহস্পতি</td><td class="routine-time">বিকেল ৪:৩০ – ৬:০০</td><td>সাধারণ গণিত, বাংলা ২য় ও মানবিক</td></tr>
+              <tr><td><span class="routine-cls">১১শ – ১২শ</span></td><td>উচ্চ মাধ্যমিক ব্যাচ</td><td>শনি – বৃহস্পতি</td><td class="routine-time">যোগাযোগ সাপেক্ষে</td><td>বিষয়ভিত্তিক প্রস্তুতি ও সাজেশন</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules -->
+    <section class="section" id="rules">
+      <div class="section-head">
+        <span class="section-tag">পাঠদান পদ্ধতি</span>
+        <h2>পড়ানোর নিয়ম-কানুন</h2>
+      </div>
+      <ul class="card-grid">
+        <li class="rule-item"><span class="rule-badge">১</span><p>১ম থেকে ৮ম শ্রেণি পর্যন্ত সকল বিষয় যত্নসহকারে পড়ানো হয়।</p></li>
+        <li class="rule-item"><span class="rule-badge">২</span><p>নবম ও দশম শ্রেণির সাধারণ গণিত ও বাংলা দ্বিতীয় পত্রসহ বিজ্ঞান ও মানবিক বিভাগের সকল বিষয় পড়ানো হয়।</p></li>
+        <li class="rule-item"><span class="rule-badge">৩</span><p>একাদশ ও দ্বাদশ শ্রেণির ছাত্র-ছাত্রীরাও ভর্তি হতে পারবে। বিষয় জানতে সরাসরি যোগাযোগ করুন।</p></li>
+        <li class="rule-item"><span class="rule-badge">৪</span><p>বিজ্ঞান বিভাগের ছাত্র-ছাত্রীদের জন্য আলাদা স্পেশাল ব্যাচে পড়ানো হয়।</p></li>
+        <li class="rule-item"><span class="rule-badge">৫</span><p>সকল পরীক্ষার জন্য প্রতিটি বিষয়ের সর্বাধিক কমন সাজেশন প্রণয়ন করে পড়ানো হয়।</p></li>
+      </ul>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head">
+        <span class="section-tag">কেন অগ্রগতি সেরা</span>
+        <h2>আমাদের বিশেষ বৈশিষ্ট্যসমূহ</h2>
+      </div>
+      <ol class="card-grid">
+        <li class="feature-item"><span class="feature-num">০১</span><p>প্রতিটি বিষয় অভিজ্ঞ ও যত্নশীল শিক্ষক দ্বারা পড়ানো হয়।</p></li>
+        <li class="feature-item"><span class="feature-num">০২</span><p>সপ্তাহে ছয়দিন নিয়মিত ক্লাস নেওয়া হয়।</p></li>
+        <li class="feature-item"><span class="feature-num">০৩</span><p>সকল পরীক্ষায় প্রতিটি বিষয়ের জন্য সর্বাধিক কমনের নিশ্চয়তা প্রদান করা হয়।</p></li>
+        <li class="feature-item"><span class="feature-num">০৪</span><p>প্রতিটি বিষয়ের অধ্যায়ভিত্তিক পরীক্ষার মাধ্যমে ছাত্র-ছাত্রীদের মূল্যায়ন করা হয়।</p></li>
+        <li class="feature-item"><span class="feature-num">০৫</span><p>সার্বক্ষণিক ছাত্র-ছাত্রীদের অভিভাবকের সাথে যোগাযোগ রাখা হয়।</p></li>
+        <li class="feature-item"><span class="feature-num">০৬</span><p>সুন্দর ও মনোরম পরিবেশে পড়ানো হয় এবং সার্বক্ষণিক নিরাপত্তা নিশ্চিত করা হয়।</p></li>
+        <li class="feature-item"><span class="feature-num">০৭</span><p>পাঠ্যবইয়ের পাশাপাশি সাধারণ জ্ঞান, আদব কায়দা, ভদ্রতা, নিয়মানুবর্তিতা, সময়ানুবর্তিতা ও ধর্মীয় আদেশ-নিষেধ শিক্ষা দেওয়া হয়।</p></li>
+        <li class="feature-item"><span class="feature-num">০৮</span><p>অগ্রগতি কোচিং সেন্টার একজন আদর্শ ছাত্র-ছাত্রী তৈরির উত্তম কারিগর।</p></li>
+      </ol>
+    </section>
+
+    <!-- Achievers -->
+    <section class="section" id="achievers">
+      <div class="section-head">
+        <span class="section-tag">সাফল্যের গল্প</span>
+        <h2>আমাদের কৃতি শিক্ষার্থী</h2>
+      </div>
+      <div class="achiever-grid" id="achieverGrid">
+        <article class="achiever-card"><div class="achiever-top"><span class="achiever-badge">GPA 5.00 (A+)</span><span class="achiever-year">এসএসসি</span></div><h4>তানভীর আহমেদ</h4><p class="achiever-exam">বিজ্ঞান বিভাগ — অধ্যায়ভিত্তিক নিয়মিত প্রস্তুতিতে শ্রেষ্ঠ সাফল্য</p></article>
+        <article class="achiever-card"><div class="achiever-top"><span class="achiever-badge">বৃত্তিপ্রাপ্ত</span><span class="achiever-year">অষ্টম শ্রেণি</span></div><h4>নুসরাত জাহান</h4><p class="achiever-exam">গণিত ও বিজ্ঞানে সর্বোচ্চ নম্বর অর্জন</p></article>
+        <article class="achiever-card"><div class="achiever-top"><span class="achiever-badge">GPA 5.00 (A+)</span><span class="achiever-year">এসএসসি</span></div><h4>মাহমুদুল হাসান</h4><p class="achiever-exam">মানবিক বিভাগ — বাংলা ও সাধারণ গণিতে অসাধারণ ফলাফল</p></article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 3: FEES & ADMISSION ==================== -->
+  <div id="page-admission" class="page-view">
+    <div class="page-hero-strip">
+      <div>
+        <h2>💳 শ্রেণিভিত্তিক বেতন ও অনলাইন ভর্তি</h2>
+        <p>স্বচ্ছ বেতন কাঠামো, সম্ভাব্য বেতন ক্যালকুলেটর এবং ১ মিনিটে অনলাইন ভর্তি আবেদন</p>
+      </div>
+      <a class="btn btn-primary" href="#admit">আবেদন ফরমে যান ↓</a>
+    </div>
+
+    <!-- Fee Structure -->
+    <section id="fees">
+      <div class="section-head">
+        <span class="section-tag">কার কত বেতন</span>
+        <h2>শ্রেণিভিত্তিক মাসিক বেতন কাঠামো</h2>
+        <p>সুলভ বেতনে সর্বোচ্চ মানসম্মত পাঠদান (মেধাবী ও একই পরিবারের শিক্ষার্থীদের জন্য বিশেষ ছাড়)</p>
+      </div>
+      <div class="fee-grid" id="feeGrid"></div>
+
+      <!-- Fee Estimator -->
+      <div class="fee-estimator">
+        <div class="est-head">
+          <h3>🧮 সম্ভাব্য মাসিক বেতন হিসাব করুন</h3>
+          <p>শ্রেণি ও ভাইবোন ছাড় নির্বাচন করে এক নজরে আনুমানিক বেতন দেখুন</p>
+        </div>
+        <div class="est-controls">
+          <select id="estClassSel" aria-label="শ্রেণি নির্বাচন"></select>
+          <label class="est-check"><input type="checkbox" id="estSibling"> একই পরিবারের ২য় সন্তান (১০% বিশেষ ছাড়)</label>
+        </div>
+        <div class="est-output">
+          <small>সম্ভাব্য মাসিক বেতন</small>
+          <b id="estMonthly">৳ ৫০০</b>
+          <span id="estAdmit">ভর্তি ফি: ৳ ৩০০</span>
+        </div>
+      </div>
+      <p class="fee-disclaimer">* বিশেষ প্রয়োজনে বা অসচ্ছল মেধাবী শিক্ষার্থীদের জন্য পরিচালকের সাথে আলোচনাসাপেক্ষে বেতন ছাড়ের ব্যবস্থা রয়েছে।</p>
+    </section>
+
+    <!-- 3 Easy Admission Steps -->
+    <section class="section">
+      <div class="section-head">
+        <span class="section-tag">ভর্তি প্রক্রিয়া</span>
+        <h2>মাত্র ৩টি সহজ ধাপে ভর্তি সম্পন্ন করুন</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">১</div><h3>অনলাইনে আবেদন</h3><p>নিচের ফরমে শিক্ষার্থীর নাম, শ্রেণি ও অভিভাবকের মোবাইল নম্বর লিখে সাবমিট করুন।</p></div>
+        <div class="step-card"><div class="step-num">২</div><h3>ব্যাচ ও সময় নির্ধারণ</h3><p>আমাদের অফিস থেকে কল করে আপনার সুবিধাজনক ব্যাচ ও ক্লাস রুটিন জানিয়ে দেওয়া হবে।</p></div>
+        <div class="step-card"><div class="step-num">৩</div><h3>নিয়মিত ক্লাস শুরু</h3><p>কোচিংয়ে এসে ভর্তি নিশ্চিত করে পরদিন থেকেই নিয়মিত ক্লাস ও পরীক্ষায় অংশ নিন।</p></div>
+      </div>
+    </section>
+
+    <!-- Online Admission Form -->
+    <section class="section" id="admit">
+      <div class="panel" style="max-width:620px;margin:auto">
+        <div class="panel-head">
+          <h2>📝 অনলাইন ভর্তির আবেদন ফরম</h2>
+          <p>তথ্যগুলো সঠিকভাবে পূরণ করে সাবমিট করুন — আমরা দ্রুত আপনার সাথে যোগাযোগ করব।</p>
+        </div>
+        <form id="admitForm" class="form-stack">
+          <div class="field">
+            <label for="n">শিক্ষার্থীর পূর্ণ নাম *</label>
+            <input id="n" maxlength="80" placeholder="যেমন: মোঃ তানভীর আহমেদ" required>
+          </div>
+          <div class="field">
+            <label for="c">শ্রেণি নির্বাচন করুন *</label>
+            <select id="c">
+              <option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option>
+              <option>৫ম</option><option>৬ষ্ঠ</option><option>৭ম</option><option>৮ম</option>
+              <option>নবম</option><option>দশম</option><option>একাদশ</option><option>দ্বাদশ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="m">অভিভাবকের মোবাইল নম্বর *</label>
+            <input id="m" type="tel" placeholder="01XXXXXXXXX" required>
+            <span class="field-hint">বাংলা বা ইংরেজি যেকোনো সংখ্যায় ১১ ডিজিটের মোবাইল নম্বর লিখুন</span>
+          </div>
+          <div class="admit-note">✓ আবেদন জমা দেওয়ার সাথে সাথে আমাদের অ্যাডমিন ড্যাশবোর্ডে পৌঁছে যাবে।</div>
+          <button type="submit" class="btn btn-primary" id="admitSubmitBtn">আবেদন জমা দিন →</button>
+          <output id="o" class="form-status" aria-live="polite"></output>
+          <a id="waAfterAdmit" class="btn btn-wa" target="_blank" rel="noopener noreferrer" hidden>💬 হোয়াটসঅ্যাপেও তথ্য পাঠান</a>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 4: STUDENT ZONE ==================== -->
+  <div id="page-tools" class="page-view">
+    <div class="page-hero-strip">
+      <div>
+        <h2>🧠 স্মার্ট শিক্ষার্থী জোন</h2>
+        <p>বাড়ির কাজ, সাজেশন, দৈনিক মেধা যাচাই কুইজ, ফোকাস টাইমার এবং বোর্ড জিপিএ ক্যালকুলেটর</p>
+      </div>
+    </div>
+
+    <!-- Homework & Suggestions -->
+    <section id="homework">
+      <div class="section-head">
+        <span class="section-tag">স্টাডি বোর্ড</span>
+        <h2>📚 বাড়ির কাজ, সাজেশন ও স্টাডি নোট</h2>
+      </div>
+      <div class="res-tabs" id="resTabs">
+        <button type="button" class="res-tab active" data-rcls="all">সব শ্রেণি</button>
+        <button type="button" class="res-tab" data-rcls="১ম–৫ম">১ম–৫ম</button>
+        <button type="button" class="res-tab" data-rcls="৬ষ্ঠ–৮ম">৬ষ্ঠ–৮ম</button>
+        <button type="button" class="res-tab" data-rcls="৯ম–১০ম">৯ম–১০ম</button>
+        <button type="button" class="res-tab" data-rcls="১১শ–১২শ">১১শ–১২শ</button>
+      </div>
+      <div class="res-grid" id="resGrid"></div>
+    </section>
+
+    <!-- Quiz & Focus Timer -->
+    <section class="section">
+      <div class="hub-grid">
+        <!-- Daily Quiz -->
+        <div class="quiz-card">
+          <div class="quiz-top">
+            <h3 style="margin:0;color:var(--navy)">🧠 দৈনিক মেধা যাচাই কুইজ</h3>
+            <span class="tip-badge" id="quizCounter">প্রশ্ন ১ / ৫</span>
+          </div>
+          <div class="quiz-prog-track"><div class="quiz-prog-fill" id="quizProg" style="width:20%"></div></div>
+          <div id="quizBody"></div>
+        </div>
+
+        <!-- Pomodoro Focus Timer -->
+        <div class="pomo-card">
+          <div>
+            <h3 style="margin:0 0 10px;color:#fff">⏱️ স্টুডেন্ট ফোকাস টাইমার</h3>
+            <div class="pomo-modes" id="pomoModes">
+              <button type="button" class="pomo-mode active" data-min="25">পড়া (২৫ মি.)</button>
+              <button type="button" class="pomo-mode" data-min="5">বিরতি (৫ মি.)</button>
+              <button type="button" class="pomo-mode" data-min="45">মডেল টেস্ট (৪৫ মি.)</button>
+            </div>
+          </div>
+          <div class="pomo-ring-wrap">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="8"/>
+              <circle id="pomoRing" cx="60" cy="60" r="52" fill="none" stroke="#eab308" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/>
+            </svg>
+            <div class="pomo-time">
+              <span id="pomoDisplay">25:00</span>
+              <small id="pomoLabel">মনোযোগ দিয়ে পড়ুন</small>
+            </div>
+          </div>
+          <div class="pomo-btns">
+            <button type="button" class="btn btn-primary" id="pomoStartBtn" style="padding:9px 20px">▶ শুরু করুন</button>
+            <button type="button" class="btn btn-outline-light" id="pomoResetBtn" style="padding:9px 16px">↺ রিসেট</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Mode GPA Calculator -->
+    <section class="section" id="gpa">
+      <div class="panel" style="max-width:680px;margin:auto">
+        <div class="panel-head">
+          <h2>📊 স্মার্ট জিপিএ (GPA) ক্যালকুলেটর</h2>
+          <p>বাংলা বা ইংরেজি সংখ্যায় নম্বর লিখে তাৎক্ষণিক গ্রেড ও চূড়ান্ত জিপিএ বের করুন</p>
+        </div>
+
+        <div class="gpa-mode-tabs">
+          <button type="button" class="gpa-mode-btn active" data-gmode="quick">⚡ দ্রুত হিসাব</button>
+          <button type="button" class="gpa-mode-btn" data-gmode="board">🎓 বোর্ড মোড (৪র্থ বিষয়সহ)</button>
+        </div>
+
+        <!-- Quick Mode -->
+        <form id="g" class="form-stack">
+          <div class="field">
+            <label for="marks">সকল বিষয়ের নম্বর কমা (,) দিয়ে লিখুন</label>
+            <input id="marks" placeholder="যেমন: 85, 74, 91, 68 বা ৮৫, ৭৪, ৯১" required>
+            <button type="button" class="sample-link" id="gpaSample">নমুনা নম্বর বসিয়ে পরীক্ষা করুন</button>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-navy">জিপিএ হিসাব করুন</button>
+            <button type="button" class="btn btn-soft" id="gpaReset">মুছুন</button>
+          </div>
+          <div id="res" class="gpa-output"></div>
+        </form>
+
+        <!-- Board Mode (With 4th Subject) -->
+        <form id="gBoard" class="form-stack" hidden>
+          <div class="sub-rows" id="subRows"></div>
+          <button type="button" class="btn btn-soft" id="addSubBtn" style="justify-self:start;padding:8px 14px;font-size:13.5px">+ আরেকটি বিষয় যোগ করুন</button>
+          <div class="fourth-box">
+            <div class="field">
+              <label for="fourthMark">চতুর্থ (ঐচ্ছিক) বিষয়ের নম্বর (ঐচ্ছিক)</label>
+              <input id="fourthMark" placeholder="যেমন: 82 (২.০০ পয়েন্টের বেশি অংশ বোনাস হিসেবে যোগ হবে)">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-navy">বোর্ড জিপিএ হিসাব করুন</button>
+            <button type="button" class="btn btn-soft" id="boardReset">রিসেট</button>
+          </div>
+          <div id="resBoard" class="gpa-output"></div>
+        </form>
+
+        <div class="grade-legend">
+          <span><b>A+ (5.0):</b> ৮০–১০০</span>
+          <span><b>A (4.0):</b> ৭০–৭৯</span>
+          <span><b>A- (3.5):</b> ৬০–৬৯</span>
+          <span><b>B (3.0):</b> ৫০–৫৯</span>
+          <span><b>C (2.0):</b> ৪০–৪৯</span>
+          <span><b>D (1.0):</b> ৩৩–৩৯</span>
+          <span><b>F (0.0):</b> ০–৩২</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 5: ABOUT & CONTACT ==================== -->
+  <div id="page-about" class="page-view">
+    <div class="page-hero-strip">
+      <div>
+        <h2>🏫 পরিচিতি, শিক্ষকমণ্ডলী ও যোগাযোগ</h2>
+        <p>প্রতিষ্ঠাতা ও পরিচালক, অভিভাবকদের মতামত, প্রশ্নোত্তর ও কোচিংয়ের ঠিকানা</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="shareSiteBtn">🔗 সাইট শেয়ার করুন</button>
+    </div>
+
+    <!-- Founder Card -->
+    <section>
+      <div class="founder-card">
+        <div class="founder-media">
+          <img id="founderPhoto" src="photo.jpg" alt="মোঃ জয়নুল আবেদীন" onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='image_16b841.jpg';}else{this.onerror=null;this.src='https://placehold.co/300x300/0b2545/eab308?text=%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A7%81%E0%A6%B2';}">
+        </div>
+        <div class="founder-info">
+          <span class="founder-role">প্রতিষ্ঠাতা ও পরিচালক</span>
+          <h3>মোঃ জয়নুল আবেদীন</h3>
+          <p class="founder-cred">ছাত্র, বিএসসি অনার্স, গণিত বিভাগ — গোপালগঞ্জ সরকারি কলেজ, গোপালগঞ্জ</p>
+          <blockquote class="founder-quote">“শুধু ভালো ফলাফল নয়—আমাদের লক্ষ্য প্রতিটি শিক্ষার্থীকে নৈতিকতা, শৃঙ্খলা ও আত্মবিশ্বাসের সাথে ভবিষ্যতের জন্য গড়ে তোলা।”</blockquote>
+          <div class="btn-row">
+            <a class="phone-chip" href="tel:01337720491" id="founderCallChip">📞 01337720491</a>
+            <a class="phone-chip" target="_blank" rel="noopener noreferrer" href="https://wa.me/8801337720491">💬 হোয়াটসঅ্যাপ</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Faculty -->
+      <div class="section-head" style="margin-top:34px">
+        <span class="section-tag">শিক্ষকমণ্ডলী</span>
+        <h2>অভিজ্ঞ শিক্ষক প্যানেল</h2>
+      </div>
+      <div class="faculty-grid" id="facultyGrid">
+        <div class="faculty-card"><div class="faculty-head"><div class="faculty-avatar">জ</div><div><h4>মোঃ জয়নুল আবেদীন</h4><span class="faculty-role">প্রতিষ্ঠাতা ও প্রধান শিক্ষক</span></div></div><p class="faculty-sub">বিষয়: গণিত, উচ্চতর গণিত ও বিজ্ঞান বিভাগ</p></div>
+        <div class="faculty-card"><div class="faculty-head"><div class="faculty-avatar">ই</div><div><h4>বিষয়ভিত্তিক ইংরেজি শিক্ষক</h4><span class="faculty-role">অভিজ্ঞ শিক্ষকমণ্ডলী</span></div></div><p class="faculty-sub">বিষয়: ইংরেজি ১ম ও ২য় পত্র (গ্রামার ও রাইটিং)</p></div>
+        <div class="faculty-card"><div class="faculty-head"><div class="faculty-avatar">বা</div><div><h4>বাংলা ও মানবিক প্যানেল</h4><span class="faculty-role">অভিজ্ঞ শিক্ষকমণ্ডলী</span></div></div><p class="faculty-sub">বিষয়: বাংলা ২য় পত্র ও মানবিক বিভাগের সকল বিষয়</p></div>
+      </div>
+    </section>
+
+    <!-- Guardian Reviews -->
+    <section class="section">
+      <div class="section-head">
+        <span class="section-tag">অভিভাবকদের আস্থা</span>
+        <h2>অভিভাবক ও শিক্ষার্থীদের মতামত</h2>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid">
+        <article class="review-card"><div><div class="review-stars">★★★★★</div><p class="review-text">“সপ্তাহে ৬ দিন নিয়মিত ক্লাস আর অধ্যায়ভিত্তিক পরীক্ষার কারণে আমার ছেলের গণিতের ভয় একদম কেটে গেছে।”</p></div><div class="review-meta"><div class="review-avatar">আ</div><div><b>মোঃ আব্দুর রহমান</b><small>অভিভাবক, দশম শ্রেণি</small></div></div></article>
+        <article class="review-card"><div><div class="review-stars">★★★★★</div><p class="review-text">“পড়াশোনার পাশাপাশি আদব-কায়দা ও শৃঙ্খলার প্রতি স্যারদের যত্ন দেখে আমি খুবই সন্তুষ্ট।”</p></div><div class="review-meta"><div class="review-avatar">সা</div><div><b>সালমা বেগম</b><small>অভিভাবক, অষ্টম শ্রেণি</small></div></div></article>
+        <article class="review-card"><div><div class="review-stars">★★★★★</div><p class="review-text">“কমন সাজেশন আর সাপ্তাহিক টেস্টের কারণে বোর্ড পরীক্ষায় দারুণ আত্মবিশ্বাস পেয়েছি।”</p></div><div class="review-meta"><div class="review-avatar">নু</div><div><b>নুসরাত জাহান</b><small>শিক্ষার্থী, বিজ্ঞান বিভাগ</small></div></div></article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <span class="section-tag">সাধারণ প্রশ্নোত্তর</span>
+        <h2>সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open"><button type="button" class="faq-q">কোন কোন শ্রেণির ছাত্র-ছাত্রী ভর্তি হতে পারবে?<span class="faq-icon">+</span></button><div class="faq-a">১ম শ্রেণি থেকে ১২শ শ্রেণি পর্যন্ত (বিজ্ঞান ও মানবিক বিভাগসহ) সকল ছাত্র-ছাত্রী ভর্তি হতে পারবে।</div></div>
+        <div class="faq-item"><button type="button" class="faq-q">সপ্তাহে কয়দিন ক্লাস হয় ও পরীক্ষা কীভাবে নেওয়া হয়?<span class="faq-icon">+</span></button><div class="faq-a">শুক্রবার বাদে সপ্তাহে ৬ দিন নিয়মিত পাঠদান হয় এবং প্রতি অধ্যায় শেষে লিখিত মূল্যায়ন পরীক্ষা নেওয়া হয়।</div></div>
+        <div class="faq-item"><button type="button" class="faq-q">একই পরিবারের একাধিক ভাইবোন পড়লে কি কোনো ছাড় আছে?<span class="faq-icon">+</span></button><div class="faq-a">হ্যাঁ, একই পরিবারের একাধিক সন্তান এবং অসচ্ছল মেধাবী শিক্ষার্থীদের জন্য বিশেষ বেতন ছাড়ের ব্যবস্থা রয়েছে।</div></div>
+        <div class="faq-item"><button type="button" class="faq-q">অনলাইনে আবেদন করার পর কীভাবে ভর্তি নিশ্চিত হবে?<span class="faq-icon">+</span></button><div class="faq-a">অনলাইনে আবেদন করার পর কোচিং অফিস থেকে আপনার নম্বরে যোগাযোগ করে ব্যাচের সময় জানিয়ে দেওয়া হবে।</div></div>
+      </div>
+    </section>
+
+    <!-- Contact & Google Map -->
+    <section class="section" id="contact">
+      <div class="section-head">
+        <span class="section-tag">সরাসরি যোগাযোগ</span>
+        <h2>কোচিংয়ের ঠিকানা ও ফোন নম্বর</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h3>ঠিকানা</h3>
+            <p style="margin:0 0 10px" id="addressText">খাশিয়াল (উত্তর পাড়া) খেয়াঘাট, খাশিয়াল, কালিয়া, নড়াইল</p>
+            <button type="button" class="phone-chip" id="copyAddressBtn">📋 ঠিকানা কপি করুন</button>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h3>ফোন ও হোয়াটসঅ্যাপ</h3>
+            <p style="margin:0;font-size:14px;color:var(--muted)">সকাল ৬:৩০ থেকে রাত ৯:০০ পর্যন্ত যোগাযোগ করতে পারবেন</p>
+            <div class="phone-list">
+              <a class="phone-chip" href="tel:01337720491" id="contactPhone1">📞 01337720491</a>
+              <a class="phone-chip" href="tel:01772118047" id="contactPhone2">📞 01772118047</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <div class="map-head">
+          <h3>🗺️ গুগল ম্যাপে অবস্থান (খাশিয়াল, কালিয়া, নড়াইল)</h3>
+          <a class="btn btn-soft" style="padding:7px 14px;font-size:13.5px" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Khashial,Kalia,Narail,Bangladesh">ম্যাপে খুলুন ↗</a>
+        </div>
+        <iframe class="map-frame" title="অগ্রগতি কোচিং সেন্টার অবস্থান" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Khashial,Kalia,Narail,Bangladesh&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">অগ্রগতি কোচিং সেন্টার</div>
+      <p class="footer-desc">ভিত্তি হোক মজবুত, লক্ষ্য হোক আকাশছোঁয়া — ১ম থেকে ১২শ শ্রেণি পর্যন্ত নিয়মিত পাঠদান, অধ্যায়ভিত্তিক পরীক্ষা ও আদর্শ শিক্ষার্থী তৈরির বিশ্বস্ত প্রতিষ্ঠান।</p>
+    </div>
+    <div class="footer-col">
+      <h4>দ্রুত লিংক</h4>
+      <ul>
+        <li><a href="#home" data-go-page="home">হোম পেজ</a></li>
+        <li><a href="#academics" data-go-page="academics">একাডেমিক ও রুটিন</a></li>
+        <li><a href="#admission" data-go-page="admission">বেতন ও অনলাইন ভর্তি</a></li>
+        <li><a href="#tools" data-go-page="tools">শিক্ষার্থী জোন (জিপিএ ও কুইজ)</a></li>
+        <li><a href="admin.html">অ্যাডমিন প্যানেল</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>যোগাযোগ</h4>
+      <ul>
+        <li>খাশিয়াল (উত্তর পাড়া) খেয়াঘাট, কালিয়া, নড়াইল</li>
+        <li>ফোন: <a href="tel:01337720491">01337720491</a>, <a href="tel:01772118047">01772118047</a></li>
+        <li>সময়: শনি – বৃহস্পতি (সকাল ৬:৩০ – সন্ধ্যা ৬:৩০)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <span>© ২০২৬–২০২৭ অগ্রগতি কোচিং সেন্টার। সর্বস্বত্ব সংরক্ষিত।</span>
+    <span>পরিচালক: মোঃ জয়নুল আবেদীন</span>
+  </div>
+</footer>
+
+<!-- Floating Quick Dock & Back-to-top -->
+<div class="quick-dock">
+  <a class="dock-btn dock-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/8801337720491?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%85%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%97%E0%A6%A4%E0%A6%BF%20%E0%A6%95%E0%A7%8B%E0%A6%9A%E0%A6%BF%E0%A6%82%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4">💬 <span>হোয়াটসঅ্যাপ</span></a>
+  <a class="dock-btn dock-call" href="tel:01337720491">📞 <span>কল করুন</span></a>
+</div>
+<button type="button" class="to-top" id="toTopBtn" aria-label="উপরে যান">↑</button>
+<div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
+
+<!-- Mobile Fixed Bottom Navigation -->
+<nav class="mob-page-bar" id="mobPageBar" aria-label="মোবাইল পেজ নেভিগেশন">
+  <button type="button" class="active" data-go-page="home"><span class="mp-ic">🏠</span>হোম</button>
+  <button type="button" data-go-page="academics"><span class="mp-ic">📚</span>একাডেমিক</button>
+  <button type="button" data-go-page="admission"><span class="mp-ic">📝</span>বেতন ও ভর্তি</button>
+  <button type="button" data-go-page="tools"><span class="mp-ic">🧠</span>শিক্ষার্থী</button>
+  <button type="button" data-go-page="about"><span class="mp-ic">📞</span>যোগাযোগ</button>
+</nav>
+
+<!-- ==================== INTERACTIVE SITE LOGIC ==================== -->
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const bnToEn = s => String(s ?? '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+const enToBn = s => String(s ?? '').replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = $('siteToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function copyText(txt, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(okMsg || 'কপি করা হয়েছে!'); }
+  catch (_) { showToast('কপি করা যায়নি'); }
+  document.body.removeChild(ta);
+}
+
+/* ---------- 1. Multi-Page View Switcher ---------- */
+function goToPage(pageId, scrollTarget) {
+  if (!$('page-' + pageId)) return;
+  document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active', v.id === 'page-' + pageId));
+  document.querySelectorAll('#navLinks a[data-go-page]').forEach(a => a.classList.toggle('active', a.dataset.goPage === pageId));
+  document.querySelectorAll('#mobPageBar button[data-go-page]').forEach(b => b.classList.toggle('active', b.dataset.goPage === pageId));
+  $('navLinks').classList.remove('open');
+  $('menuBtn').setAttribute('aria-expanded', 'false');
+
+  if (scrollTarget && $(scrollTarget)) {
+    setTimeout(() => $(scrollTarget).scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-go-page]');
+  if (!el) return;
+  e.preventDefault();
+  goToPage(el.dataset.goPage, el.dataset.scroll || null);
+});
+
+/* ---------- 2. Header Menu, Dark Mode & Scroll Progress ---------- */
+$('menuBtn').onclick = () => {
+  const open = $('navLinks').classList.toggle('open');
+  $('menuBtn').setAttribute('aria-expanded', String(open));
+};
+
+$('themeToggle').onclick = () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  $('themeToggle').textContent = isDark ? '🌙' : '☀️';
+};
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  $('siteHeader').classList.toggle('scrolled', y > 12);
+  $('toTopBtn').classList.toggle('show', y > 320);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  $('scrollProgress').style.width = max > 0 ? Math.min(100, (y / max) * 100) + '%' : '0%';
+}, { passive: true });
+$('toTopBtn').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+/* ---------- 3. Live Bangladesh Open/Closed Status ---------- */
+function updateLiveStatus() {
+  try {
+    const now = new Date();
+    const bdStr = now.toLocaleString('en-US', { timeZone: 'Asia/Dhaka', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+    const [dayPart, timePart] = bdStr.split(' ');
+    const [hh, mm] = (timePart || '09:00').split(':').map(Number);
+    const mins = hh * 60 + mm;
+    const isFriday = dayPart === 'Fri';
+    const isOpen = !isFriday && mins >= 390 && mins <= 1110; // 6:30 AM - 6:30 PM
+    const pill = $('liveOpenStatus');
+    pill.classList.toggle('closed', !isOpen);
+    pill.innerHTML = `<span class="status-dot"></span> ${isFriday ? 'আজ শুক্রবার — সাপ্তাহিক ছুটি' : (isOpen ? 'এখন খোলা আছে (সকাল ৬:৩০ – সন্ধ্যা ৬:৩০)' : 'এখন বন্ধ — শনি–বৃহস্পতি সকাল ৬:৩০')}`;
+  } catch (_) {}
+}
+updateLiveStatus();
+setInterval(updateLiveStatus, 60000);
+
+/* ---------- 4. Exam Countdown & Study Tips ---------- */
+let cdMode = 'weekly';
+const STUDY_TIPS = [
+  'প্রতিদিন নতুন পড়া শেখার পাশাপাশি আগের দিনের পড়া অন্তত ২০ মিনিট রিভিশন দিন—এতে স্মৃতিশক্তি দ্বিগুণ হয়।',
+  'গণিতের সূত্র মুখস্থ না করে প্রতিদিন অন্তত ৩টি সৃজনশীল অঙ্ক হাতে লিখে অনুশীলন করুন।',
+  'পড়ার সময় মোবাইল দূরে রেখে ২৫ মিনিট একাগ্রচিত্তে পড়ুন এবং ৫ মিনিট বিরতি নিন।',
+  'যেকোনো অধ্যায় শেষ হলেই নিজেকে নিজে একটি ছোট মডেল টেস্ট নিন—এতে পরীক্ষার ভয় দূর হয়।',
+  'সুন্দর হাতের লেখা ও পরিচ্ছন্ন উপস্থাপনা পরীক্ষায় অতিরিক্ত নম্বর পেতে দারুণ সাহায্য করে।'
+];
+let tipIdx = 0;
+$('nextTipBtn').onclick = () => {
+  tipIdx = (tipIdx + 1) % STUDY_TIPS.length;
+  $('tipText').textContent = STUDY_TIPS[tipIdx];
+};
+
+function getNextThursday() {
+  const d = new Date();
+  const diff = (4 - d.getDay() + 7) % 7 || 7;
+  d.setDate(d.getDate() + diff);
+  d.setHours(9, 0, 0, 0);
+  return d;
+}
+function getCountdownTarget(mode) {
+  const y = new Date().getFullYear();
+  if (mode === 'ssc') {
+    const t = new Date(`${y}-02-15T10:00:00+06:00`);
+    return t > new Date() ? t : new Date(`${y + 1}-02-15T10:00:00+06:00`);
+  }
+  if (mode === 'hsc') {
+    const t = new Date(`${y}-06-30T10:00:00+06:00`);
+    return t > new Date() ? t : new Date(`${y + 1}-06-30T10:00:00+06:00`);
+  }
+  if (mode === 'annual') {
+    const t = new Date(`${y}-11-25T10:00:00+06:00`);
+    return t > new Date() ? t : new Date(`${y + 1}-11-25T10:00:00+06:00`);
+  }
+  return getNextThursday();
+}
+const CD_META = {
+  weekly: ['⏳ সাপ্তাহিক অধ্যায়ভিত্তিক টেস্ট', 'প্রতি বৃহস্পতিবারের অধ্যায়ভিত্তিক পরীক্ষার জন্য এখন থেকেই প্রস্তুতি নিন।'],
+  ssc: ['🎓 এসএসসি বোর্ড পরীক্ষা', 'নিয়মিত মডেল টেস্ট ও কমন সাজেশন চর্চায় জিপিএ-৫ নিশ্চিত করুন।'],
+  hsc: ['🏛️ এইচএসসি বোর্ড পরীক্ষা', 'বিষয়ভিত্তিক গভীর প্রস্তুতি ও বিগত বছরের প্রশ্ন অনুশীলন করুন।'],
+  annual: ['📘 বার্ষিক চূড়ান্ত পরীক্ষা', 'সকল শ্রেণির সিলেবাস রিভিশন ও সৃজনশীল অনুশীলনের সেরা সময়।']
+};
+function tickCountdown() {
+  const diff = Math.max(0, getCountdownTarget(cdMode) - new Date());
+  const days = Math.floor(diff / 86400000);
+  const hrs = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  $('cdDays').textContent = enToBn(String(days).padStart(2, '0'));
+  $('cdHours').textContent = enToBn(String(hrs).padStart(2, '0'));
+  $('cdMins').textContent = enToBn(String(mins).padStart(2, '0'));
+  $('cdSecs').textContent = enToBn(String(secs).padStart(2, '0'));
+}
+$('cdTabs').onclick = e => {
+  const b = e.target.closest('[data-cd]');
+  if (!b) return;
+  cdMode = b.dataset.cd;
+  $('cdTabs').querySelectorAll('.cd-tab').forEach(x => x.classList.toggle('active', x === b));
+  $('cdLabel').textContent = CD_META[cdMode][0];
+  $('cdSub').textContent = CD_META[cdMode][1];
+  tickCountdown();
+};
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+/* ---------- 5. Interactive Class Program Explorer ---------- */
+const PROGRAMS = {
+  p1: { badge: 'প্রাথমিক স্তর', title: '১ম – ৫ম শ্রেণি (শক্ত ভিত্তি ব্যাচ)', desc: 'শিশুদের উপযোগী আনন্দময় পরিবেশে বাংলা, ইংরেজি, গণিতসহ সকল বিষয়ের শক্ত ভিত্তি ও সুন্দর হাতের লেখা অনুশীলন।', chips: ['বাংলা', 'ইংরেজি', 'গণিত', 'বিজ্ঞান', 'হাতের লেখা', 'আদব-কায়দা'], schedule: 'শনি – বৃহস্পতি (সকাল)', test: 'সাপ্তাহিক ও মাসিক', pickClass: '৫ম' },
+  p2: { badge: 'নিম্ন মাধ্যমিক', title: '৬ষ্ঠ – ৮ম শ্রেণি (জুনিয়র মেধা ব্যাচ)', desc: 'গণিত, ইংরেজি গ্রামার ও বিজ্ঞানের মৌলিক ধারণা পরিষ্কার করে বৃত্তি ও বোর্ড পরীক্ষার জন্য প্রস্তুত করা হয়।', chips: ['গণিত', 'ইংরেজি গ্রামার', 'সাধারণ বিজ্ঞান', 'বাংলা ২য় পত্র', 'আইসিটি'], schedule: 'শনি – বৃহস্পতি (বিকেল)', test: 'অধ্যায়ভিত্তিক লিখিত', pickClass: '৮ম' },
+  p3: { badge: 'মাধ্যমিক (SSC)', title: '৯ম – ১০ম শ্রেণি (বিজ্ঞান স্পেশাল ও মানবিক)', desc: 'বিজ্ঞান বিভাগের জন্য আলাদা স্পেশাল ব্যাচ এবং মানবিক বিভাগের সকল বিষয়সহ কমন সাজেশন ও মডেল টেস্ট।', chips: ['সাধারণ গণিত', 'উচ্চতর গণিত', 'পদার্থ ও রসায়ন', 'জীববিজ্ঞান', 'বাংলা ২য়', 'মানবিক সকল বিষয়'], schedule: 'সকাল ও বিকেল ব্যাচ', test: 'সৃজনশীল + MCQ টেস্ট', pickClass: 'দশম' },
+  p4: { badge: 'উচ্চ মাধ্যমিক (HSC)', title: '১১শ – ১২শ শ্রেণি (কলেজ ব্যাচ)', desc: 'উচ্চ মাধ্যমিকের গুরুত্বপূর্ণ বিষয়গুলোতে অভিজ্ঞ শিক্ষকদের তত্ত্বাবধানে অধ্যায়ভিত্তিক নিবিড় পাঠদান।', chips: ['উচ্চতর গণিত', 'আইসিটি', 'ইংরেজি', 'বিজ্ঞান ও মানবিক বিষয়'], schedule: 'ব্যাচভিত্তিক (যোগাযোগ সাপেক্ষে)', test: 'বোর্ড স্ট্যান্ডার্ড টেস্ট', pickClass: 'একাদশ' }
+};
+function renderProgram(key) {
+  const p = PROGRAMS[key] || PROGRAMS.p1;
+  $('progCard').innerHTML = `
+    <div>
+      <span class="prog-badge">${p.badge}</span>
+      <h3>${p.title}</h3>
+      <p class="prog-desc">${p.desc}</p>
+      <div class="prog-chips">${p.chips.map(c => `<span class="prog-chip">${c}</span>`).join('')}</div>
+      <button type="button" class="btn btn-primary" id="progAdmitBtn">এই শ্রেণিতে ভর্তি আবেদন করুন →</button>
+    </div>
+    <div class="prog-box">
+      <div class="prog-meta-row"><span>পাঠদান</span><b>সপ্তাহে ৬ দিন</b></div>
+      <div class="prog-meta-row"><span>সম্ভাব্য সময়</span><b>${p.schedule}</b></div>
+      <div class="prog-meta-row"><span>মূল্যায়ন</span><b>${p.test}</b></div>
+      <div class="prog-meta-row"><span>অভিভাবক রিপোর্ট</span><b>নিয়মিত যোগাযোগ</b></div>
+    </div>`;
+  $('progAdmitBtn').onclick = () => {
+    $('c').value = p.pickClass;
+    goToPage('admission', 'admit');
+  };
+}
+$('progTabs').onclick = e => {
+  const b = e.target.closest('[data-prog]');
+  if (!b) return;
+  $('progTabs').querySelectorAll('.prog-tab').forEach(x => x.classList.toggle('active', x === b));
+  renderProgram(b.dataset.prog);
+};
+renderProgram('p1');
+
+/* ---------- 6. Fee Structure & Estimator ---------- */
+let FEE_DATA = [
+  { title: '১ম – ৫ম শ্রেণি (প্রাথমিক)', classes: '১ম, ২য়, ৩য়, ৪র্থ, ৫ম', monthly: 500, admit: 300, note: 'সকল বিষয়, হাতের লেখা ও নৈতিক শিক্ষা' },
+  { title: '৬ষ্ঠ – ৮ম শ্রেণি (জুনিয়র)', classes: '৬ষ্ঠ, ৭ম, ৮ম', monthly: 700, admit: 400, note: 'সকল বিষয় + অধ্যায়ভিত্তিক সাপ্তাহিক টেস্ট' },
+  { title: '৯ম – ১০ম (বিজ্ঞান স্পেশাল)', classes: 'নবম, দশম', monthly: 1000, admit: 500, note: 'গণিত, পদার্থ, রসায়ন, জীববিজ্ঞান ও কমন সাজেশন', featured: true },
+  { title: '৯ম – ১০ম (মানবিক) / ১১শ–১২শ', classes: 'নবম, দশম, একাদশ, দ্বাদশ', monthly: 850, admit: 500, note: 'সাধারণ গণিত, বাংলা ২য় ও বিভাগীয় সকল বিষয়' }
+];
+function renderFees() {
+  $('feeGrid').innerHTML = FEE_DATA.map((item, idx) => `
+    <article class="fee-card ${item.featured ? 'featured' : ''}">
+      ${item.featured ? '<span class="fee-ribbon">জনপ্রিয় ব্যাচ</span>' : ''}
+      <div>
+        <span class="fee-cls-tag">${esc(item.classes)}</span>
+        <h3>${esc(item.title)}</h3>
+        <div class="fee-price-row"><span class="fee-amount">৳ ${enToBn(item.monthly)}</span><span class="fee-per">/ মাস</span></div>
+        <span class="fee-admit">ভর্তি ফি: ৳ ${enToBn(item.admit || 0)}</span>
+        <p class="fee-note">${esc(item.note || '')}</p>
+      </div>
+      <button type="button" class="btn btn-soft" data-pick-fee="${idx}" style="width:100%">ভর্তি আবেদন করুন →</button>
+    </article>`).join('');
+
+  $('estClassSel').innerHTML = FEE_DATA.map((f, i) => `<option value="${i}">${esc(f.title)} (৳ ${enToBn(f.monthly)})</option>`).join('');
+  updateEstimator();
+}
+function updateEstimator() {
+  const item = FEE_DATA[Number($('estClassSel').value) || 0] || FEE_DATA[0];
+  const discount = $('estSibling').checked ? 0.9 : 1;
+  const finalMonthly = Math.round((item.monthly || 0) * discount);
+  $('estMonthly').textContent = '৳ ' + enToBn(finalMonthly);
+  $('estAdmit').textContent = `ভর্তি ফি: ৳ ${enToBn(item.admit || 0)}${$('estSibling').checked ? ' (১০% ছাড় প্রয়োগ)' : ''}`;
+}
+$('estClassSel').onchange = updateEstimator;
+$('estSibling').onchange = updateEstimator;
+$('feeGrid').onclick = e => {
+  const b = e.target.closest('[data-pick-fee]');
+  if (!b) return;
+  const item = FEE_DATA[Number(b.dataset.pickFee)];
+  if (item && item.classes) {
+    const first = item.classes.split(',')[0].trim();
+    if ([...$('c').options].some(o => o.value === first)) $('c').value = first;
+  }
+  $('admit').scrollIntoView({ behavior: 'smooth' });
+};
+renderFees();
+
+/* ---------- 7. Student Zone: Homework / Suggestions ---------- */
+let RESOURCES = [
+  { title: 'সাধারণ গণিত — অনুশীলনী ৩.১ ও ৩.২ সৃজনশীল সাজেশন', cls: '৯ম–১০ম', type: 'সাজেশন', subject: 'সাধারণ গণিত', date: 'সর্বশেষ' },
+  { title: 'ইংরেজি ২য় পত্র — Tense ও Right Form of Verbs অনুশীলন', cls: '৬ষ্ঠ–৮ম', type: 'বাড়ির কাজ', subject: 'ইংরেজি', date: 'এই সপ্তাহ' },
+  { title: 'প্রাথমিক গণিত — ভগ্নাংশ ও গড় অধ্যায়ের অনুশীলনী', cls: '১ম–৫ম', type: 'বাড়ির কাজ', subject: 'গণিত', date: 'নিয়মিত' },
+  { title: 'উচ্চতর গণিত ও আইসিটি — গুরুত্বপূর্ণ বোর্ড প্রশ্ন ব্যাংক', cls: '১১শ–১২শ', type: 'নোট / শিট', subject: 'বিজ্ঞান ও আইসিটি', date: 'হালনাগাদ' }
+];
+let activeResCls = 'all';
+function renderResources() {
+  const list = activeResCls === 'all' ? RESOURCES : RESOURCES.filter(r => r.cls === activeResCls || r.cls === 'সকল শ্রেণি');
+  $('resGrid').innerHTML = list.map(r => `
+    <article class="res-card">
+      <div>
+        <div class="res-top"><span class="res-type">${esc(r.type || 'বাড়ির কাজ')}</span><span class="res-date">${esc(r.cls)} • ${esc(r.date || '')}</span></div>
+        <h3>${esc(r.title)}</h3>
+        <p class="res-note">বিষয়: ${esc(r.subject || 'সাধারণ')}</p>
+      </div>
+      ${r.link ? `<a class="btn btn-soft" style="padding:8px 14px;font-size:13.5px" target="_blank" rel="noopener noreferrer" href="${esc(r.link)}">বিস্তারিত দেখুন ↗</a>` : ''}
+    </article>`).join('') || '<p style="text-align:center;color:var(--muted)">এই শ্রেণির জন্য এখনো কোনো বাড়ির কাজ যুক্ত হয়নি।</p>';
+}
+$('resTabs').onclick = e => {
+  const b = e.target.closest('[data-rcls]');
+  if (!b) return;
+  activeResCls = b.dataset.rcls;
+  $('resTabs').querySelectorAll('.res-tab').forEach(x => x.classList.toggle('active', x === b));
+  renderResources();
+};
+renderResources();
+
+/* ---------- 8. Interactive Daily Quiz ---------- */
+let QUIZ_LIST = [
+  { q: 'একটি ত্রিভুজের তিন কোণের সমষ্টি কত ডিগ্রি?', opts: ['৯০°', '১৮০°', '২৭০°', '৩৬০°'], ans: 1, exp: 'যেকোনো ত্রিভুজের তিনটি অন্তঃস্থ কোণের সমষ্টি সর্বদা ১৮০°।' },
+  { q: 'বাংলাদেশের বিজয় দিবস কোন তারিখে পালিত হয়?', opts: ['২১ ফেব্রুয়ারি', '২৬ মার্চ', '১৬ ডিসেম্বর', '১৪ এপ্রিল'], ans: 2, exp: '১৯৭১ সালের ১৬ ডিসেম্বর বাংলাদেশ চূড়ান্ত বিজয় অর্জন করে।' },
+  { q: 'পানির রাসায়নিক সংকেত কোনটি?', opts: ['CO₂', 'H₂O', 'O₂', 'NaCl'], ans: 1, exp: 'দুইটি হাইড্রোজেন এবং একটি অক্সিজেন পরমাণু মিলে পানির অণু (H₂O) গঠিত হয়।' },
+  { q: 'কোনটি মৌলিক সংখ্যা (Prime Number)?', opts: ['৯', '১৫', '১৭', '২১'], ans: 2, exp: '১৭ কেবল ১ এবং ১৭ দ্বারা বিভাজ্য, তাই এটি মৌলিক সংখ্যা।' },
+  { q: '“অগ্রগতি” শব্দের সমার্থক অর্থ কী?', opts: ['পিছিয়ে পড়া', 'উন্নতি বা এগিয়ে যাওয়া', 'থেমে থাকা', 'অপেক্ষা'], ans: 1, exp: 'অগ্রগতি অর্থ ক্রমাগত উন্নতি ও সামনের দিকে এগিয়ে যাওয়া।' }
+];
+let qIdx = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  if (qIdx >= QUIZ_LIST.length) {
+    $('quizCounter').textContent = 'সম্পন্ন';
+    $('quizProg').style.width = '100%';
+    $('quizBody').innerHTML = `
+      <div class="quiz-score-box">
+        <p style="margin:0;color:var(--muted)">আপনার চূড়ান্ত স্কোর</p>
+        <b>${enToBn(qScore)} / ${enToBn(QUIZ_LIST.length)}</b>
+        <p style="margin:8px 0 16px">${qScore >= 4 ? 'অসাধারণ! আপনার প্রস্তুতি দারুণ।' : 'ভালো চেষ্টা! নিয়মিত অনুশীলনে আরও ভালো হবে।'}</p>
+        <button type="button" class="btn btn-primary" id="quizRetry">আবার খেলুন ↻</button>
+      </div>`;
+    $('quizRetry').onclick = () => { qIdx = 0; qScore = 0; qAnswered = false; renderQuiz(); };
+    return;
+  }
+  const item = QUIZ_LIST[qIdx];
+  $('quizCounter').textContent = `প্রশ্ন ${enToBn(qIdx + 1)} / ${enToBn(QUIZ_LIST.length)}`;
+  $('quizProg').style.width = `${((qIdx + 1) / QUIZ_LIST.length) * 100}%`;
+  $('quizBody').innerHTML = `
+    <p class="quiz-q">${esc(item.q)}</p>
+    <div class="quiz-opts">${item.opts.map((o, i) => `<button type="button" class="quiz-opt" data-opt="${i}">${['ক', 'খ', 'গ', 'ঘ'][i]}) ${esc(o)}</button>`).join('')}</div>
+    <div id="quizExp" class="quiz-exp" hidden></div>
+    <div style="margin-top:12px;text-align:right"><button type="button" class="btn btn-navy" id="quizNext" hidden style="padding:8px 18px;font-size:14px">পরবর্তী প্রশ্ন →</button></div>`;
+  qAnswered = false;
+}
+$('quizBody').onclick = e => {
+  const opt = e.target.closest('[data-opt]');
+  if (opt && !qAnswered) {
+    qAnswered = true;
+    const pick = Number(opt.dataset.opt);
+    const item = QUIZ_LIST[qIdx];
+    if (pick === item.ans) qScore++;
+    $('quizBody').querySelectorAll('.quiz-opt').forEach((b, i) => {
+      if (i === item.ans) b.classList.add('correct');
+      else if (i === pick) b.classList.add('wrong');
+    });
+    const exp = $('quizExp');
+    exp.textContent = (pick === item.ans ? '✓ সঠিক উত্তর! ' : '✕ ভুল হয়েছে। ') + (item.exp || '');
+    exp.hidden = false;
+    $('quizNext').hidden = false;
+    return;
+  }
+  if (e.target.id === 'quizNext') { qIdx++; renderQuiz(); }
+};
+renderQuiz();
+
+/* ---------- 9. Pomodoro Focus Timer ---------- */
+let pomoTotal = 25 * 60, pomoLeft = 25 * 60, pomoInterval = null;
+const RING_C = 326.7;
+function drawPomo() {
+  const m = Math.floor(pomoLeft / 60), s = pomoLeft % 60;
+  $('pomoDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  $('pomoRing').style.strokeDashoffset = RING_C * (1 - pomoLeft / pomoTotal);
+}
+function stopPomo() {
+  clearInterval(pomoInterval);
+  pomoInterval = null;
+  $('pomoStartBtn').textContent = '▶ শুরু করুন';
+}
+$('pomoModes').onclick = e => {
+  const b = e.target.closest('[data-min]');
+  if (!b) return;
+  stopPomo();
+  $('pomoModes').querySelectorAll('.pomo-mode').forEach(x => x.classList.toggle('active', x === b));
+  pomoTotal = Number(b.dataset.min) * 60;
+  pomoLeft = pomoTotal;
+  $('pomoLabel').textContent = b.dataset.min === '5' ? 'হালকা বিশ্রাম নিন' : 'মনোযোগ দিয়ে পড়ুন';
+  drawPomo();
+};
+$('pomoStartBtn').onclick = () => {
+  if (pomoInterval) { stopPomo(); return; }
+  $('pomoStartBtn').textContent = '⏸ বিরতি দিন';
+  pomoInterval = setInterval(() => {
+    if (pomoLeft > 0) { pomoLeft--; drawPomo(); }
+    else { stopPomo(); showToast('সময় শেষ! দারুণ কাজ করেছো 🎉'); }
+  }, 1000);
+};
+$('pomoResetBtn').onclick = () => { stopPomo(); pomoLeft = pomoTotal; drawPomo(); };
+drawPomo();
+
+/* ---------- 10. 2-Mode Smart GPA Calculator ---------- */
+function getGradeInfo(mark) {
+  if (mark >= 80) return { pt: 5.0, lg: 'A+' };
+  if (mark >= 70) return { pt: 4.0, lg: 'A' };
+  if (mark >= 60) return { pt: 3.5, lg: 'A-' };
+  if (mark >= 50) return { pt: 3.0, lg: 'B' };
+  if (mark >= 40) return { pt: 2.0, lg: 'C' };
+  if (mark >= 33) return { pt: 1.0, lg: 'D' };
+  return { pt: 0.0, lg: 'F' };
+}
+function finalLetter(gpa) {
+  if (gpa >= 5) return 'A+';
+  if (gpa >= 4) return 'A';
+  if (gpa >= 3.5) return 'A-';
+  if (gpa >= 3) return 'B';
+  if (gpa >= 2) return 'C';
+  if (gpa >= 1) return 'D';
+  return 'F';
+}
+
+document.querySelectorAll('.gpa-mode-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.gpa-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+    const isBoard = btn.dataset.gmode === 'board';
+    $('g').hidden = isBoard;
+    $('gBoard').hidden = !isBoard;
+  };
+});
+
+$('gpaSample').onclick = () => { $('marks').value = '85, 76, 82, 69, 91'; $('g').requestSubmit(); };
+$('gpaReset').onclick = () => { $('marks').value = ''; $('res').className = 'gpa-output'; $('res').innerHTML = ''; };
+
+$('g').onsubmit = e => {
+  e.preventDefault();
+  const vals = bnToEn($('marks').value).split(/[,।\s]+/).map(s => s.trim()).filter(Boolean).map(Number);
+  const out = $('res');
+  if (!vals.length || vals.some(x => Number.isNaN(x) || x < 0 || x > 100)) {
+    out.className = 'gpa-output show warn';
+    out.textContent = 'অনুগ্রহ করে ০ থেকে ১০০-এর মধ্যে সঠিক নম্বর দিন।';
+    return;
+  }
+  const grades = vals.map(getGradeInfo);
+  const failed = grades.some(x => x.pt === 0);
+  const gpa = failed ? 0 : grades.reduce((s, x) => s + x.pt, 0) / grades.length;
+  out.className = 'gpa-output show ' + (failed ? 'fail' : 'pass');
+  out.innerHTML = `
+    <div class="gpa-score-row">
+      <span class="gpa-big">${failed ? 'অকৃতকার্য (Fail)' : 'জিপিএ: ' + gpa.toFixed(2)}</span>
+      <span class="gpa-grade-pill">গ্রেড: ${failed ? 'F' : finalLetter(gpa)}</span>
+    </div>
+    <div class="gpa-bar"><span style="width:${(gpa / 5) * 100}%"></span></div>
+    <div class="gpa-chips">${vals.map((v, i) => `<span class="gpa-chip ${grades[i].pt === 0 ? 'is-f' : ''}">বিষয় ${enToBn(i + 1)}: ${enToBn(v)} (${grades[i].lg})</span>`).join('')}</div>`;
+};
+
+const DEFAULT_SUBS = ['বাংলা', 'ইংরেজি', 'গণিত', 'বিজ্ঞান / বিভাগীয় ১', 'ধর্ম / বিভাগীয় ২'];
+function addSubRow(name = '', mark = '') {
+  const row = document.createElement('div');
+  row.className = 'sub-row';
+  row.innerHTML = `<input type="text" placeholder="বিষয়ের নাম" value="${esc(name)}"><input type="text" class="sub-mark" placeholder="নম্বর (০–১০০)" value="${esc(mark)}"><button type="button" class="sub-del" title="মুছুন">×</button>`;
+  row.querySelector('.sub-del').onclick = () => { if ($('subRows').children.length > 1) row.remove(); };
+  $('subRows').appendChild(row);
+}
+function initBoardRows() {
+  $('subRows').innerHTML = '';
+  DEFAULT_SUBS.forEach(s => addSubRow(s, ''));
+  $('fourthMark').value = '';
+  $('resBoard').className = 'gpa-output';
+  $('resBoard').innerHTML = '';
+}
+$('addSubBtn').onclick = () => addSubRow('', '');
+$('boardReset').onclick = initBoardRows;
+initBoardRows();
+
+$('gBoard').onsubmit = e => {
+  e.preventDefault();
+  const rows = [...$('subRows').querySelectorAll('.sub-row')];
+  const entries = [];
+  for (const r of rows) {
+    const raw = bnToEn(r.querySelector('.sub-mark').value).trim();
+    if (!raw) continue;
+    const num = Number(raw);
+    if (Number.isNaN(num) || num < 0 || num > 100) {
+      $('resBoard').className = 'gpa-output show warn';
+      $('resBoard').textContent = 'সব নম্বর ০ থেকে ১০০-এর মধ্যে হতে হবে।';
+      return;
+    }
+    entries.push({ name: r.querySelector('input').value.trim() || 'বিষয়', num, info: getGradeInfo(num) });
+  }
+  if (!entries.length) {
+    $('resBoard').className = 'gpa-output show warn';
+    $('resBoard').textContent = 'অন্তত একটি বিষয়ের নম্বর লিখুন।';
+    return;
+  }
+  const fRaw = bnToEn($('fourthMark').value).trim();
+  let bonus = 0, fourthNote = '';
+  if (fRaw) {
+    const fNum = Number(fRaw);
+    if (Number.isNaN(fNum) || fNum < 0 || fNum > 100) {
+      $('resBoard').className = 'gpa-output show warn';
+      $('resBoard').textContent = '৪র্থ বিষয়ের নম্বর ০ থেকে ১০০-এর মধ্যে হতে হবে।';
+      return;
+    }
+    const fInfo = getGradeInfo(fNum);
+    bonus = Math.max(0, fInfo.pt - 2.0);
+    fourthNote = `৪র্থ বিষয় (${fInfo.lg}) থেকে বোনাস: +${bonus.toFixed(2)}`;
+  }
+  const failed = entries.some(x => x.info.pt === 0);
+  const rawGpa = failed ? 0 : (entries.reduce((s, x) => s + x.info.pt, 0) + bonus) / entries.length;
+  const finalGpa = Math.min(5.0, rawGpa);
+  const out = $('resBoard');
+  out.className = 'gpa-output show ' + (failed ? 'fail' : 'pass');
+  out.innerHTML = `
+    <div class="gpa-score-row">
+      <span class="gpa-big">${failed ? 'অকৃতকার্য (Fail)' : 'চূড়ান্ত জিপিএ: ' + finalGpa.toFixed(2)}</span>
+      <span class="gpa-grade-pill">গ্রেড: ${failed ? 'F' : finalLetter(finalGpa)}</span>
+    </div>
+    ${fourthNote ? `<div style="font-size:13px;margin-top:4px">${fourthNote}</div>` : ''}
+    <div class="gpa-bar"><span style="width:${(finalGpa / 5) * 100}%"></span></div>`;
+};
+
+/* ---------- 11. FAQ Accordion, Copy Address & Share ---------- */
+$('faqList').onclick = e => {
+  const q = e.target.closest('.faq-q');
+  if (q) q.closest('.faq-item').classList.toggle('open');
+};
+$('copyAddressBtn').onclick = () => copyText($('addressText').textContent.trim(), 'ঠিকানা কপি করা হয়েছে!');
+$('shareSiteBtn').onclick = async () => {
+  const shareData = { title: 'অগ্রগতি কোচিং সেন্টার', text: '১ম থেকে ১২শ শ্রেণি পর্যন্ত বিশ্বস্ত পাঠদান — অগ্রগতি কোচিং সেন্টার', url: window.location.href };
+  if (navigator.share) { try { await navigator.share(shareData); return; } catch (_) {} }
+  copyText(window.location.href, 'ওয়েবসাইটের লিংক কপি করা হয়েছে!');
+};
+
+/* Expose helpers for Firebase module sync */
+window.__updateSiteContent = (data) => {
+  if (!data) return;
+  if (Array.isArray(data.feeStructure) && data.feeStructure.length) { FEE_DATA = data.feeStructure; renderFees(); }
+  if (Array.isArray(data.routines) && data.routines.length) {
+    $('routineBody').innerHTML = data.routines.map(r => `<tr><td><span class="routine-cls">${esc(r.cls)}</span></td><td>${esc(r.batch)}</td><td>${esc(r.days)}</td><td class="routine-time">${esc(r.time)}</td><td>${esc(r.note || '')}</td></tr>`).join('');
+  }
+  if (Array.isArray(data.resources) && data.resources.length) { RESOURCES = data.resources; renderResources(); }
+  if (Array.isArray(data.quizzes) && data.quizzes.length) { QUIZ_LIST = data.quizzes; qIdx = 0; qScore = 0; renderQuiz(); }
+  if (Array.isArray(data.achievers) && data.achievers.length) {
+    $('achieverGrid').innerHTML = data.achievers.map(a => `<article class="achiever-card"><div class="achiever-top"><span class="achiever-badge">${esc(a.result)}</span><span class="achiever-year">${esc(a.exam || '')}</span></div><h4>${esc(a.name)}</h4></article>`).join('');
+  }
+  if (Array.isArray(data.teachers) && data.teachers.length) {
+    $('facultyGrid').innerHTML = data.teachers.map(t => `<div class="faculty-card"><div class="faculty-head"><div class="faculty-avatar">${esc((t.name || 'শ').charAt(0))}</div><div><h4>${esc(t.name)}</h4><span class="faculty-role">${esc(t.role || 'শিক্ষক')}</span></div></div><p class="faculty-sub">বিষয়: ${esc(t.subject || '')}</p></div>`).join('');
+  }
+  if (data.settings) {
+    if (data.settings.founderPhoto) $('founderPhoto').src = data.settings.founderPhoto;
+    if (data.settings.admitBadge) $('admitBadgeText').textContent = data.settings.admitBadge;
+    if (data.settings.heroAccent) $('heroAccentText').textContent = data.settings.heroAccent;
+    if (data.settings.phone1) {
+      $('hotlineLink').href = 'tel:' + data.settings.phone1;
+      $('hotlineLink').textContent = data.settings.phone1;
+      $('heroCallBtn').href = 'tel:' + data.settings.phone1;
+      $('heroCallBtn').textContent = '📞 কল করুন: ' + data.settings.phone1;
+      $('founderCallChip').href = 'tel:' + data.settings.phone1;
+      $('founderCallChip').textContent = '📞 ' + data.settings.phone1;
+      $('contactPhone1').href = 'tel:' + data.settings.phone1;
+      $('contactPhone1').textContent = '📞 ' + data.settings.phone1;
+    }
+    if (data.settings.phone2) {
+      $('contactPhone2').href = 'tel:' + data.settings.phone2;
+      $('contactPhone2').textContent = '📞 ' + data.settings.phone2;
+    }
+  }
+};
+
+window.__updateNotices = (list) => {
+  if (!Array.isArray(list) || !list.length) return;
+  const tagMap = { urgent: 'জরুরি', exam: 'পরীক্ষা', holiday: 'ছুটি', general: 'সাধারণ' };
+  $('noticeList').innerHTML = list.map(n => `
+    <div class="notice-row ${esc(n.type || 'general')}">
+      <div class="notice-main"><span class="notice-tag">${tagMap[n.type] || 'সাধারণ'}</span><span>${esc(n.title)}</span></div>
+      <span class="notice-date">${esc(n.date || '')}</span>
+    </div>`).join('');
+  const tickerHtml = list.map(n => `<a href="#notices" data-go-page="home" data-scroll="notices" class="ticker-item">${esc(n.title)}</a>`).join('<span class="ticker-sep">✦</span>');
+  $('tickerTrack').innerHTML = tickerHtml + '<span class="ticker-sep">✦</span>' + tickerHtml;
+};
+</script>
+
+<!-- ==================== FIREBASE ADMISSION & LIVE CONTENT SYNC ==================== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeFirestore, collection, doc, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const fbApp = initializeApp({
+  apiKey: "AIzaSyDpydGANZWIKIZP1iJ1kSjojbjBp9XOTqE",
+  authDomain: "agragati-d46eb.firebaseapp.com",
+  projectId: "agragati-d46eb",
+  storageBucket: "agragati-d46eb.firebasestorage.app",
+  messagingSenderId: "441229808185",
+  appId: "1:441229808185:web:1682ead4f5ccc5bcd9f3e8"
+});
+const db = initializeFirestore(fbApp, { experimentalAutoDetectLongPolling: true });
+
+/* Live sync notices & website content from Admin Panel */
+try {
+  onSnapshot(collection(db, 'notices'), snap => {
+    const items = snap.docs.map(d => d.data()).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    if (window.__updateNotices) window.__updateNotices(items);
+  }, () => {});
+  onSnapshot(doc(db, 'site_content', 'main'), snap => {
+    if (snap.exists() && window.__updateSiteContent) window.__updateSiteContent(snap.data());
+  }, () => {});
+} catch (_) {}
+
+/* Online Admission Form Submission */
+const admitForm = document.getElementById('admitForm');
+const statusEl = document.getElementById('o');
+const submitBtn = document.getElementById('admitSubmitBtn');
+const waBtn = document.getElementById('waAfterAdmit');
+
+admitForm.onsubmit = async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('n').value.trim();
+  const cls = document.getElementById('c').value;
+  const rawPhone = document.getElementById('m').value.trim();
+  const phone = rawPhone.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[^0-9+]/g, '');
+
+  if (phone.length < 11 || phone.length > 14) {
+    statusEl.className = 'form-status show error';
+    statusEl.textContent = 'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)।';
+    return;
+  }
+
+  submitBtn.disabled = true;
+  statusEl.className = 'form-status show loading';
+  statusEl.textContent = 'আপনার আবেদন পাঠানো হচ্ছে...';
+  waBtn.hidden = true;
+
+  const waText = `আসসালামু আলাইকুম। আমি অনলাইনে ভর্তির আবেদন করেছি।%0Aনাম: ${encodeURIComponent(name)}%0Aশ্রেণি: ${encodeURIComponent(cls)}%0Aমোবাইল: ${encodeURIComponent(phone)}`;
+  waBtn.href = `https://wa.me/8801337720491?text=${waText}`;
+
+  try {
+    await addDoc(collection(db, 'applications'), { name, cls, phone, at: serverTimestamp() });
+    admitForm.reset();
+    statusEl.className = 'form-status show success';
+    statusEl.textContent = '✓ আপনার আবেদন সফলভাবে জমা হয়েছে! আমরা দ্রুত আপনার নম্বরে যোগাযোগ করব।';
+    waBtn.hidden = false;
+  } catch (err) {
+    statusEl.className = 'form-status show error';
+    statusEl.textContent = `আবেদন জমা হয়নি (${err.code || 'নেটওয়ার্ক সমস্যা'})। নিচের হোয়াটসঅ্যাপ বাটনে পাঠান বা 01337720491 নম্বরে কল করুন।`;
+    waBtn.hidden = false;
+  }
+  submitBtn.disabled = false;
+};
+</script>
+</body>
+</html>
